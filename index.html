@@ -5,34 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#3b0764" />
-  <title>Sistem Kehadiran Digital - KAFA SK Sungai Soi</title>
+  <meta name="theme-color" content="#1e0b36" />
+  <title>PORTAL KEHADIRAN GURU DAN MURID - KAFA SEKOLAH KEBANGSAAN SUNGAI SOI</title>
   <style>
     :root {
-      /* Tema Ungu Diraja (Royal Purple) & Keemasan (Gold) Gaya Portal Rasmi KAFA SK Sungai Soi */
-      --bg-page: #f5f3ff;
-      --bg-gradient: linear-gradient(180deg, #ede9fe 0%, #faf5ff 50%, #fefce8 100%);
-      --bg-card: #ffffff;
-      --text-main: #1e1b4b;
-      --text-muted: #6b7280;
-      --border-soft: #e9d5ff;
+      /* Palet Korporat Eksekutif: Royal Deep Purple & Warm Champagne Gold */
+      --bg-canvas: #f3f1f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8f6fc;
+      --bg-gold-tint: #fefcf3;
 
-      --royal-purple-deep: #2e1065;
-      --royal-purple: #4c1d95;
-      --royal-purple-mid: #6d28d9;
-      --royal-purple-light: #7e22ce;
+      --purple-950: #1a0836;
+      --purple-900: #2e1065;
+      --purple-800: #4c1d95;
+      --purple-700: #6d28d9;
+      --purple-600: #7c3aed;
+      --purple-200: #ddd6fe;
+      --purple-100: #ede9fe;
 
-      --gold-primary: #d97706;
-      --gold-bright: #f59e0b;
-      --gold-yellow: #facc15;
-      --gold-champagne: #fef9c3;
-      --gold-border: #eab308;
+      --gold-600: #b45309;
+      --gold-500: #d97706;
+      --gold-400: #f59e0b;
+      --gold-300: #facc15;
+      --gold-100: #fef9c3;
 
-      --shadow-sm: 0 2px 10px rgba(76, 29, 149, 0.08);
-      --shadow-md: 0 8px 24px rgba(46, 16, 101, 0.16);
-      --radius-lg: 18px;
-      --radius-md: 13px;
-      --radius-sm: 9px;
+      --ink-900: #18122b;
+      --ink-700: #3f3a52;
+      --ink-500: #6b6480;
+      --ink-400: #948ea8;
+      --line-soft: #e6e1f2;
+
+      --shadow-xs: 0 1px 3px rgba(26, 8, 54, 0.05);
+      --shadow-sm: 0 4px 14px rgba(26, 8, 54, 0.07);
+      --shadow-md: 0 12px 28px rgba(26, 8, 54, 0.14);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -41,517 +50,934 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     html, body {
       max-width: 100%;
       overflow-x: hidden;
-      background: var(--bg-gradient);
-      background-attachment: fixed;
-      color: var(--text-main);
-      line-height: 1.38;
+      background-color: var(--bg-canvas);
+      color: var(--ink-900);
+      line-height: 1.42;
       padding-bottom: calc(84px + var(--safe-bottom));
     }
 
     /* ============================================================
-       HERO DASHBOARD HEADER (SUSUN ATUR BERPUSAT RASMI + JAWI)
+       1. EXECUTIVE CORPORATE HEADER (BERPUSAT + JAWI + EMBLEMS)
        ============================================================ */
-    .portal-hero {
+    .corp-hero {
       background:
-        radial-gradient(rgba(250, 204, 21, 0.14) 1px, transparent 1px),
-        linear-gradient(160deg, #240b4c 0%, #3b0764 52%, #581c87 100%);
-      background-size: 20px 20px, 100% 100%;
+        radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.14) 0%, transparent 65%),
+        linear-gradient(165deg, #1a0836 0%, #321269 54%, #4c1d95 100%);
       color: #ffffff;
-      padding: 18px 14px 36px 14px;
-      border-bottom: 3px solid var(--gold-yellow);
-      box-shadow: var(--shadow-md);
+      padding: 14px 16px 40px 16px;
+      border-bottom: 3px solid var(--gold-300);
       position: relative;
       text-align: center;
     }
 
-    .hero-inner {
-      max-width: 980px;
+    .corp-hero-inner {
+      max-width: 1040px;
       margin: 0 auto;
-      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .hero-top-actions {
+    /* Top Utility Bar */
+    .hero-utility-bar {
       width: 100%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      justify-content: space-between;
       gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.22);
     }
 
-    .btn-year-badge {
-      background: rgba(255, 255, 255, 0.14);
+    .utility-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-action {
+      background: rgba(255, 255, 255, 0.1);
       color: #fef08a;
-      border: 1.5px solid #facc15;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 5px 12px;
+      border: 1px solid rgba(250, 204, 21, 0.65);
       border-radius: 99px;
+      padding: 5px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      backdrop-filter: blur(4px);
+      min-height: 32px;
+      transition: all 0.15s ease;
     }
 
-    .btn-year-badge:active { transform: scale(0.96); }
+    .pill-action:hover { background: rgba(255, 255, 255, 0.18); }
+    .pill-action:active { transform: scale(0.97); }
 
-    .btn-report-gold {
+    .pill-gold-cta {
       background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
-      color: #2e1065;
-      border: 1.5px solid #fef9c3;
+      color: #1a0836;
+      border: 1px solid #fef9c3;
       border-radius: 99px;
-      padding: 5px 13px;
+      padding: 5px 14px;
       font-size: 0.74rem;
-      font-weight: 900;
+      font-weight: 800;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      cursor: pointer;
+      gap: 5px;
       min-height: 32px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
     }
 
-    .emblems-row {
+    .pill-gold-cta:active { transform: scale(0.97); }
+
+    /* Emblems Row */
+    .emblems-stage {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      margin: 0 auto 10px auto;
+      gap: 16px;
+      margin-bottom: 10px;
     }
 
-    .crest-circle-frame {
-      width: 82px;
-      height: 82px;
-      background: #ffffff;
+    .emblem-badge {
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
-      border: 3px solid var(--gold-yellow);
+      background: #ffffff;
+      border: 2.5px solid var(--gold-300);
       padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), 0 0 0 4px rgba(250, 204, 21, 0.2);
-      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(250, 204, 21, 0.16);
+      transition: transform 0.15s ease;
     }
 
-    .crest-circle-frame img,
-    .crest-circle-frame svg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
+    .emblem-badge:hover { transform: translateY(-1px); }
+    .emblem-badge img { width: 100%; height: 100%; object-fit: contain; }
 
-    @media (max-width: 420px) {
-      .emblems-row { gap: 10px; }
-      .crest-circle-frame { width: 72px; height: 72px; padding: 5px; }
-    }
-
-    .hero-jawi-title {
-      font-size: 1.48rem;
+    .hero-jawi {
+      font-size: 1.46rem;
       font-weight: 800;
       color: #fde047;
-      line-height: 1.35;
-      margin-bottom: 4px;
-      letter-spacing: 0.5px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
       direction: rtl;
+      line-height: 1.35;
+      margin-bottom: 3px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
     }
 
-    .hero-school-name {
-      font-size: 1.15rem;
+    .hero-title {
+      font-size: 1.14rem;
       font-weight: 900;
       color: #ffffff;
-      line-height: 1.25;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      margin-bottom: 3px;
+      line-height: 1.25;
     }
 
-    .hero-postcode {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #f3e8ff;
+    .hero-subtitle {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #e9d5ff;
+      margin-top: 2px;
       letter-spacing: 0.4px;
-      margin-bottom: 8px;
     }
 
-    .hero-meta-lines {
-      font-size: 0.76rem;
-      font-weight: 700;
+    .hero-credentials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 8px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #fef08a;
+    }
+
+    .cred-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      padding: 2px 10px;
+      border-radius: 99px;
+    }
+
+    .hero-head-bar {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #f3e8ff;
+      font-weight: 600;
+    }
+
+    .hero-head-bar strong {
       color: #fde047;
-      line-height: 1.5;
-      margin-bottom: 8px;
-    }
-
-    .hero-meta-lines span.sep {
-      margin: 0 5px;
-      color: #facc15;
-    }
-
-    .hero-head-teacher {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #fef9c3;
-      margin-bottom: 12px;
-    }
-
-    .hero-head-teacher strong {
-      color: #fde047;
-      font-weight: 900;
+      font-weight: 800;
       letter-spacing: 0.3px;
     }
 
-    .hero-banner-divider {
+    .hero-ribbon {
       width: 100%;
-      border-top: 1.5px solid rgba(250, 204, 21, 0.7);
-      border-bottom: 1.5px solid rgba(250, 204, 21, 0.7);
-      background: rgba(24, 6, 52, 0.45);
-      padding: 10px 10px;
-      margin-top: 2px;
-    }
-
-    .hero-portal-heading {
-      font-size: 0.98rem;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      line-height: 1.35;
-    }
-
-    .hero-portal-year {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: #fde047;
-      letter-spacing: 1px;
-      margin-top: 2px;
-    }
-
-    @media (max-width: 480px) {
-      .hero-jawi-title { font-size: 1.28rem; }
-      .hero-school-name { font-size: 1.02rem; }
-      .hero-meta-lines { font-size: 0.71rem; }
-      .hero-portal-heading { font-size: 0.88rem; }
-    }
-
-    /* MAIN CONTAINER BERTINDIH KEMAS PADA HERO (DASHBOARD CARD STYLE) */
-    .main-wrap {
-      max-width: 980px;
-      margin: -22px auto 0 auto;
-      padding: 0 12px;
-      position: relative;
-      z-index: 10;
-    }
-
-    /* KAD KAWALAN TARIKH & SESI (FLOATING PORTAL CARD) */
-    .portal-control-card {
-      background: #ffffff;
-      border: 1.5px solid #e9d5ff;
-      border-top: 3px solid var(--gold-bright);
-      border-radius: var(--radius-lg);
-      padding: 10px 12px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .control-top-bar {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(18, 5, 40, 0.55);
+      border: 1px solid rgba(250, 204, 21, 0.55);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      justify-content: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .date-box {
+    .hero-ribbon-text {
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+    }
+
+    .hero-ribbon-year {
+      background: var(--gold-300);
+      color: var(--purple-950);
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 480px) {
+      .emblem-badge { width: 68px; height: 68px; padding: 5px; }
+      .hero-jawi { font-size: 1.24rem; }
+      .hero-title { font-size: 0.98rem; }
+      .hero-ribbon-text { font-size: 0.82rem; }
+    }
+
+    /* ============================================================
+       2. SHELL & COMMAND BAR (FLOATING EXECUTIVE TOOLBAR)
+       ============================================================ */
+    .workspace-shell {
+      max-width: 1040px;
+      margin: -24px auto 0 auto;
+      padding: 0 12px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .command-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-soft);
+      border-top: 3px solid var(--gold-400);
+      border-radius: var(--radius-lg);
+      padding: 11px 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .command-card {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .command-left {
       display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .date-picker-pill {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #faf5ff;
-      border: 1.5px solid #d8b4fe;
-      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--purple-200);
+      border-radius: var(--radius-md);
       padding: 4px 10px;
-      flex: 1;
-      min-width: 165px;
+      min-height: 36px;
     }
 
-    .date-box input[type="date"] {
+    .date-picker-pill input[type="date"] {
       border: none;
       background: transparent;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
-      color: var(--royal-purple);
+      color: var(--purple-900);
       outline: none;
-      width: 100%;
-      min-height: 30px;
+      min-height: 28px;
     }
 
-    .control-btns {
-      display: flex;
+    .session-pill-status {
+      display: inline-flex;
       align-items: center;
-      gap: 5px;
-    }
-
-    .btn-chip {
-      border-radius: 99px;
-      padding: 5px 10px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      min-height: 32px;
-      white-space: nowrap;
-      border: 1px solid #d8b4fe;
-      background: #f3e8ff;
-      color: var(--royal-purple);
-    }
-
-    .btn-chip.gold {
-      background: #fef9c3;
-      border-color: #eab308;
-      color: #854d0e;
-    }
-
-    .session-status-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #f3e8ff 0%, #fef9c3 100%);
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, var(--purple-100) 0%, var(--gold-100) 100%);
       border: 1px solid #fde047;
-      font-size: 0.75rem;
-    }
-
-    .session-status-strip.non-kafa {
-      background: #f8fafc;
-      border-color: #cbd5e1;
-    }
-
-    .session-status-strip.holiday {
-      background: linear-gradient(90deg, #fef08a 0%, #fce7f3 100%);
-      border-color: #f59e0b;
-    }
-
-    .session-tag {
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 0.64rem;
-      font-weight: 900;
-      background: var(--royal-purple);
-      color: #fef08a;
-      white-space: nowrap;
-    }
-
-    .session-text {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--purple-900);
       flex: 1;
       min-width: 0;
-      font-weight: 700;
-      color: var(--royal-purple-deep);
+    }
+
+    .session-pill-status.non-kafa {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+
+    .session-pill-status.holiday {
+      background: linear-gradient(90deg, #fef08a 0%, #fce7f3 100%);
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+
+    .tag-solid {
+      background: var(--purple-800);
+      color: #fef08a;
+      font-size: 0.64rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .session-desc-trunc {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* KAD STATISTIK DASHBOARD RINGKAS (5 KAD SERAGAM) */
-    .stats-grid-5 {
+    .command-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    /* ============================================================
+       3. KPI METRIC CARDS (5 SERAGAM KORPORAT)
+       ============================================================ */
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    @media (max-width: 520px) {
-      .stats-grid-5 {
+    @media (max-width: 560px) {
+      .kpi-grid {
         grid-template-columns: repeat(3, 1fr);
       }
-      .stats-grid-5 .stat-card:first-child {
-        grid-column: span 1;
-      }
     }
 
-    .stat-card {
-      background: #ffffff;
-      border-radius: 13px;
-      padding: 8px 4px;
-      border: 1.5px solid #e9d5ff;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(76, 29, 149, 0.05);
+    .kpi-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-lg);
+      padding: 10px 8px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .stat-card.c-total { background: linear-gradient(180deg, #f3e8ff 0%, #ffffff 100%); border-color: #c084fc; color: #4c1d95; }
-    .stat-card.c-hadir { background: linear-gradient(180deg, #dcfce7 0%, #ffffff 100%); border-color: #86efac; color: #166534; }
-    .stat-card.c-sakit { background: linear-gradient(180deg, #ffedd5 0%, #ffffff 100%); border-color: #fdba74; color: #9a3412; }
-    .stat-card.c-cuti2 { background: linear-gradient(180deg, #fef9c3 0%, #ffffff 100%); border-color: #facc15; color: #854d0e; }
-    .stat-card.c-rasmi { background: linear-gradient(180deg, #fce7f3 0%, #ffffff 100%); border-color: #f9a8d4; color: #9d174d; }
+    .kpi-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3.5px;
+      background: var(--purple-700);
+    }
 
-    .stat-val { font-size: 1.2rem; font-weight: 900; line-height: 1.1; }
-    .stat-lbl { font-size: 0.66rem; font-weight: 800; margin-top: 2px; }
+    .kpi-box.k-hadir::before { background: #16a34a; }
+    .kpi-box.k-sakit::before { background: #ea580c; }
+    .kpi-box.k-cuti::before { background: #7c3aed; }
+    .kpi-box.k-rasmi::before { background: #d97706; }
 
-    /* BUTANG UMUM */
+    .kpi-num {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--ink-900);
+      line-height: 1.15;
+    }
+
+    .kpi-box.k-hadir .kpi-num { color: #15803d; }
+    .kpi-box.k-sakit .kpi-num { color: #c2410c; }
+    .kpi-box.k-cuti .kpi-num { color: #5b21b6; }
+    .kpi-box.k-rasmi .kpi-num { color: #b45309; }
+
+    .kpi-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--ink-500);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       4. SYSTEMATIC ACTION BUTTONS & TOOLBARS
+       ============================================================ */
     .btn {
       border: none;
-      border-radius: 10px;
-      padding: 7px 11px;
+      border-radius: var(--radius-md);
+      padding: 7px 12px;
       font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       min-height: 36px;
-      transition: transform 0.1s, opacity 0.15s;
+      transition: all 0.12s ease;
+      white-space: nowrap;
     }
 
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .btn-primary { background: linear-gradient(135deg, #5b21b6 0%, #7e22ce 100%); color: #fef08a; border: 1px solid #facc15; }
-    .btn-gold { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #ffffff; }
-    .btn-whatsapp { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; }
-    .btn-csv { background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%); color: #fef08a; border: 1px solid #facc15; }
-    .btn-print { background: #1e1b4b; color: #fef08a; border: 1px solid #eab308; }
-    .btn-download { background: #fef9c3; color: #78350f; border: 1.5px solid #facc15; }
-    .btn-soft { background: #ffffff; color: #4c1d95; border: 1.5px solid #d8b4fe; }
-    .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-    .btn-purple { background: #f3e8ff; color: #6b21a8; border: 1.5px solid #c084fc; }
-    .btn-rose { background: #fef9c3; color: #854d0e; border: 1.5px solid #eab308; }
+    .btn-primary {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
+      color: #fef08a;
+      border: 1px solid #facc15;
+      box-shadow: 0 2px 6px rgba(76, 29, 149, 0.2);
+    }
 
-    /* PANEL KANDUNGAN UTAMA */
-    .panel {
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+    }
+
+    .btn-outline {
       background: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      border: 1.5px solid #e9d5ff;
+      color: var(--purple-900);
+      border: 1.5px solid var(--purple-200);
+    }
+
+    .btn-outline:hover { background: var(--bg-subtle); border-color: var(--purple-600); }
+
+    .btn-subtle {
+      background: var(--purple-100);
+      color: var(--purple-900);
+      border: 1px solid var(--purple-200);
+    }
+
+    .btn-whatsapp { background: #059669; color: #ffffff; }
+    .btn-csv { background: var(--purple-800); color: #fef08a; border: 1px solid var(--gold-300); }
+    .btn-print { background: var(--purple-950); color: #fef08a; border: 1px solid var(--gold-400); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-amber { background: var(--gold-100); color: #854d0e; border: 1px solid #eab308; }
+
+    /* ============================================================
+       5. MAIN WORKSPACE PANEL
+       ============================================================ */
+    .workspace-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-xl);
+      padding: 14px;
       box-shadow: var(--shadow-sm);
     }
 
-    .panel-header {
+    .panel-top-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      padding-bottom: 9px;
-      margin-bottom: 9px;
-      border-bottom: 1.5px dashed #eab308;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid var(--line-soft);
+      flex-wrap: wrap;
     }
 
-    .panel-title {
-      font-size: 0.94rem;
-      font-weight: 900;
-      color: var(--royal-purple-deep);
-    }
-
-    .toolbar-row {
-      display: flex;
-      gap: 6px;
-      width: 100%;
-      margin-bottom: 8px;
-    }
-
-    .search-input, .select-input {
-      padding: 7px 11px;
-      border: 1.5px solid #d8b4fe;
-      border-radius: 10px;
-      font-size: 16px;
-      outline: none;
-      background: #faf5ff;
-      min-height: 38px;
-      color: var(--text-main);
-    }
-
-    .search-input { flex: 1; min-width: 140px; }
-    .search-input:focus, .select-input:focus { border-color: #7e22ce; background: #ffffff; }
-
-    /* KOTAK PILIHAN KELAS & GURU KELAS (GAYA SEMAKAN PORTAL) */
-    .class-portal-box {
-      background: linear-gradient(135deg, #f3e8ff 0%, #fefce8 100%);
-      border: 1.5px solid #eab308;
-      border-radius: var(--radius-md);
-      padding: 9px 10px;
-      margin-bottom: 8px;
+    .panel-heading-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 2px;
     }
 
-    .class-select-row {
+    .panel-heading {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--purple-950);
       display: flex;
-      gap: 6px;
       align-items: center;
+      gap: 7px;
     }
 
-    .class-dropdown-main {
+    .panel-sub {
+      font-size: 0.72rem;
+      color: var(--ink-500);
+      font-weight: 600;
+    }
+
+    .panel-actions-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Search & Filter Bar */
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box-wrap {
+      position: relative;
       flex: 1;
-      font-weight: 800;
-      color: #2e1065;
-      border: 1.5px solid #a855f7;
+      min-width: 200px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border: 1.5px solid var(--line-soft);
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      background: var(--bg-subtle);
+      color: var(--ink-900);
+      outline: none;
+      min-height: 38px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--purple-700);
       background: #ffffff;
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 16px;
-      min-height: 40px;
     }
 
-    .class-teacher-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.76rem;
-      color: #5b21b6;
-      font-weight: 800;
+    .search-ico {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      color: var(--ink-400);
+      pointer-events: none;
     }
 
-    .class-bar {
+    .status-pills-row {
       display: flex;
       overflow-x: auto;
       gap: 5px;
-      padding-bottom: 2px;
-      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
-    .class-bar::-webkit-scrollbar { display: none; }
+    .status-pills-row::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--line-soft);
+      background: var(--bg-subtle);
+      color: var(--ink-700);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 30px;
+    }
+
+    .filter-pill.active {
+      background: var(--purple-900);
+      color: #fef08a;
+      border-color: var(--gold-300);
+    }
+
+    /* ============================================================
+       6. SISTEMATIK & KEMAS: SUSUN ATUR KAD GURU (2-COLUMN DESKTOP / CLEAN CARD MOBILE)
+       ============================================================ */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .roster-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .person-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line-soft);
+      border-radius: var(--radius-lg);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      position: relative;
+    }
+
+    .person-card:hover {
+      border-color: var(--purple-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .person-card.selected-card {
+      border-color: var(--gold-500);
+      background: var(--bg-gold-tint);
+    }
+
+    /* Left Status Accent Bar */
+    .person-card.status-hadir { border-left: 5px solid #16a34a; }
+    .person-card.status-cuti_sakit, .person-card.status-sakit { border-left: 5px solid #ea580c; }
+    .person-card.status-cuti_crk, .person-card.status-urusan_keluarga { border-left: 5px solid #7c3aed; }
+    .person-card.status-tidak_hadir { border-left: 5px solid #db2777; }
+    .person-card.status-rasmi { border-left: 5px solid #d97706; }
+
+    /* Bahagian Atas Kad Guru: Avatar + Identiti Tersusun + Status + Menu */
+    .person-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .person-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .index-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple-900) 0%, var(--purple-700) 100%);
+      color: #fef08a;
+      border: 1.5px solid var(--gold-300);
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .person-details-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .person-fullname {
+      font-size: 0.87rem;
+      font-weight: 800;
+      color: var(--ink-900);
+      line-height: 1.28;
+      word-break: break-word;
+    }
+
+    .person-role-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.7rem;
+      color: var(--ink-500);
+      font-weight: 700;
+    }
+
+    .role-tag {
+      color: var(--purple-800);
+      background: var(--purple-100);
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-weight: 800;
+    }
+
+    .time-tag {
+      color: #15803d;
+      background: #dcfce7;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-weight: 800;
+    }
+
+    .person-card-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .badge-hadir { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-cuti_sakit, .badge-sakit { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .badge-cuti_crk, .badge-urusan_keluarga { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+    .badge-tidak_hadir { background: #fce7f3; color: #9d174d; border: 1px solid #f9a8d4; }
+    .badge-rasmi { background: #fef9c3; color: #854d0e; border: 1px solid #eab308; }
+    .badge-none { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+
+    .btn-card-action {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line-soft);
+      background: var(--bg-subtle);
+      color: var(--ink-700);
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .btn-card-action:hover { background: var(--purple-100); color: var(--purple-900); }
+
+    /* Baris Baki Cuti Guru Tersusun */
+    .leave-quota-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 5px 8px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-soft);
+    }
+
+    .quota-chip {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .quota-chip.sakit-ok { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .quota-chip.sakit-low { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .quota-chip.crk-ok { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
+    .quota-chip.crk-low { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    /* Segmented Action Control (4 Butang Kehadiran Strategik) */
+    .segmented-status-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--line-soft);
+    }
+
+    .seg-btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--ink-700);
+      font-size: 0.72rem;
+      font-weight: 800;
+      height: 36px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .seg-btn:active { transform: scale(0.96); }
+
+    @media (max-width: 390px) {
+      .seg-btn {
+        flex-direction: column;
+        gap: 1px;
+        height: 40px;
+        font-size: 0.65rem;
+      }
+    }
+
+    .seg-btn[data-status="hadir"]:hover { border-color: #86efac; background: #f0fdf4; }
+    .seg-btn[data-status="cuti_sakit"]:hover,
+    .seg-btn[data-status="sakit"]:hover { border-color: #fdba74; background: #fff7ed; }
+    .seg-btn[data-status="cuti_crk"]:hover,
+    .seg-btn[data-status="urusan_keluarga"]:hover { border-color: #c4b5fd; background: #f5f3ff; }
+    .seg-btn[data-status="tidak_hadir"]:hover { border-color: #f9a8d4; background: #fdf2f8; }
+    .seg-btn[data-status="rasmi"]:hover { border-color: #fde047; background: #fefce8; }
+
+    /* Active Segmented States */
+    .seg-btn.active-hadir {
+      background: linear-gradient(135deg, #15803d 0%, #166534 100%) !important;
+      color: #ffffff !important;
+      border-color: #14532d !important;
+      box-shadow: 0 2px 6px rgba(22, 101, 52, 0.28);
+    }
+    .seg-btn.active-cuti_sakit, .seg-btn.active-sakit {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+      color: #ffffff !important;
+      border-color: #9a3412 !important;
+      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.28);
+    }
+    .seg-btn.active-cuti_crk, .seg-btn.active-urusan_keluarga {
+      background: linear-gradient(135deg, #5b21b6 0%, #3b0764 100%) !important;
+      color: #fef08a !important;
+      border-color: #facc15 !important;
+      box-shadow: 0 2px 6px rgba(59, 7, 100, 0.3);
+    }
+    .seg-btn.active-tidak_hadir {
+      background: linear-gradient(135deg, #db2777 0%, #9d174d 100%) !important;
+      color: #ffffff !important;
+      border-color: #831843 !important;
+      box-shadow: 0 2px 6px rgba(157, 23, 77, 0.28);
+    }
+    .seg-btn.active-rasmi {
+      background: linear-gradient(135deg, #d97706 0%, #92400e 100%) !important;
+      color: #fef9c3 !important;
+      border-color: #facc15 !important;
+      box-shadow: 0 2px 6px rgba(146, 64, 14, 0.28);
+    }
+
+    /* Note Field */
+    .note-field-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .note-input {
+      width: 100%;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 15px;
+      height: 32px;
+      outline: none;
+      background: #fcfbfe;
+      color: var(--ink-900);
+    }
+
+    .note-input::placeholder { font-size: 0.73rem; color: var(--ink-400); }
+    .note-input:focus { border-color: var(--purple-600); background: #ffffff; }
+
+    /* ============================================================
+       7. CLASS SELECTOR CARD (MURID)
+       ============================================================ */
+    .class-executive-card {
+      background: linear-gradient(135deg, var(--purple-100) 0%, var(--bg-gold-tint) 100%);
+      border: 1.5px solid #eab308;
+      border-radius: var(--radius-lg);
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .class-selector-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .class-select-box {
+      flex: 1;
+      font-weight: 800;
+      color: var(--purple-950);
+      border: 1.5px solid var(--purple-600);
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 7px 10px;
+      font-size: 15px;
+      min-height: 40px;
+      outline: none;
+    }
+
+    .class-meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: var(--purple-900);
+    }
+
+    .class-chips-scroll {
+      display: flex;
+      overflow-x: auto;
+      gap: 5px;
+      scrollbar-width: none;
+    }
+    .class-chips-scroll::-webkit-scrollbar { display: none; }
 
     .class-chip {
       white-space: nowrap;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 99px;
-      border: 1px solid #c084fc;
+      border: 1px solid var(--purple-200);
       background: #ffffff;
       font-size: 0.72rem;
       font-weight: 800;
-      color: #4c1d95;
+      color: var(--purple-900);
       cursor: pointer;
       min-height: 30px;
     }
 
     .class-chip.active {
-      background: linear-gradient(135deg, #4c1d95 0%, #b45309 100%);
+      background: linear-gradient(135deg, var(--purple-900) 0%, var(--gold-600) 100%);
       color: #fef08a;
-      border-color: #facc15;
+      border-color: var(--gold-300);
     }
 
-    /* Indeks Abjad A-Z & Penapis Status */
     .alpha-bar {
       display: flex;
       overflow-x: auto;
       gap: 4px;
-      padding: 2px 0 6px 0;
-      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
       scrollbar-width: none;
     }
     .alpha-bar::-webkit-scrollbar { display: none; }
@@ -560,9 +986,9 @@
       min-width: 30px;
       height: 30px;
       border-radius: 8px;
-      border: 1px solid #d8b4fe;
-      background: #faf5ff;
-      color: #4c1d95;
+      border: 1px solid var(--line-soft);
+      background: var(--bg-subtle);
+      color: var(--purple-900);
       font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
@@ -570,351 +996,97 @@
     }
 
     .alpha-btn.active {
-      background: #5b21b6;
+      background: var(--purple-800);
       color: #fef08a;
-      border-color: #facc15;
+      border-color: var(--gold-300);
     }
 
-    .status-filter-bar {
-      display: flex;
-      overflow-x: auto;
-      gap: 5px;
-      padding-bottom: 6px;
-      margin-bottom: 6px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .status-filter-bar::-webkit-scrollbar { display: none; }
-
-    .sf-chip {
-      white-space: nowrap;
-      padding: 5px 10px;
-      border-radius: 99px;
-      border: 1px solid #d8b4fe;
-      background: #ffffff;
-      font-size: 0.71rem;
-      font-weight: 700;
-      color: #5b21b6;
-      cursor: pointer;
-      min-height: 31px;
-    }
-
-    .sf-chip.active {
-      background: #4c1d95;
-      color: #fef08a;
-      border-color: #facc15;
-    }
-
-    /* Bar Pilih Semua */
-    .bulk-select-bar {
+    .bulk-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      background: #fefce8;
+      gap: 8px;
+      background: var(--bg-gold-tint);
       border: 1.5px solid #eab308;
-      border-radius: 10px;
-      padding: 6px 10px;
-      margin-bottom: 8px;
-    }
-
-    .bulk-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #4c1d95;
+      border-radius: var(--radius-md);
+      padding: 7px 11px;
+      margin-bottom: 10px;
     }
 
     .bulk-checkbox {
-      width: 19px;
-      height: 19px;
-      accent-color: #5b21b6;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--purple-800);
       cursor: pointer;
       flex-shrink: 0;
     }
-
-    .bulk-actions { display: flex; gap: 5px; }
 
     /* ============================================================
-       KAD REKOD GURU & MURID (BARIS SEBARIS + 4 BUTANG SERAGAM)
+       8. FIXED EXECUTIVE BOTTOM NAVIGATION
        ============================================================ */
-    .record-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .record-card {
-      border: 1.5px solid #e9d5ff;
-      border-radius: 14px;
-      padding: 9px 10px;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      box-shadow: 0 2px 6px rgba(76, 29, 149, 0.04);
-    }
-
-    .record-card.selected-card {
-      border-color: #d97706;
-      background: #fefce8;
-    }
-
-    .record-card.status-hadir { border-left: 6px solid #16a34a; background: linear-gradient(90deg, #f0fdf4 0%, #ffffff 26%); }
-    .record-card.status-cuti_sakit { border-left: 6px solid #ea580c; background: linear-gradient(90deg, #fff7ed 0%, #ffffff 26%); }
-    .record-card.status-cuti_crk { border-left: 6px solid #6d28d9; background: linear-gradient(90deg, #faf5ff 0%, #ffffff 26%); }
-    .record-card.status-urusan_keluarga { border-left: 6px solid #6d28d9; background: linear-gradient(90deg, #faf5ff 0%, #ffffff 26%); }
-    .record-card.status-sakit { border-left: 6px solid #ea580c; background: linear-gradient(90deg, #fff7ed 0%, #ffffff 26%); }
-    .record-card.status-tidak_hadir { border-left: 6px solid #db2777; background: linear-gradient(90deg, #fdf2f8 0%, #ffffff 26%); }
-    .record-card.status-rasmi { border-left: 6px solid #d97706; background: linear-gradient(90deg, #fefce8 0%, #ffffff 26%); }
-
-    /* Baris 1: Nama Sebaris Tunggal */
-    .single-line-header {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      width: 100%;
-      min-width: 0;
-    }
-
-    .person-num {
-      min-width: 24px;
-      height: 24px;
-      padding: 0 4px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, #ede9fe 0%, #fef08a 100%);
-      border: 1px solid #d8b4fe;
-      color: #2e1065;
-      font-weight: 900;
-      font-size: 0.72rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .person-name-inline {
-      flex: 1;
-      min-width: 0;
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: #1e1b4b;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .status-badge {
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-weight: 800;
-      font-size: 0.65rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .badge-hadir { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .badge-cuti_sakit, .badge-sakit { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
-    .badge-cuti_crk, .badge-urusan_keluarga { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
-    .badge-tidak_hadir { background: #fce7f3; color: #9d174d; border: 1px solid #f9a8d4; }
-    .badge-rasmi { background: #fef9c3; color: #854d0e; border: 1px solid #eab308; }
-    .badge-none { background: #f3e8ff; color: #6b21a8; }
-
-    .btn-icon-sq {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid #d8b4fe;
-      background: #faf5ff;
-      color: #5b21b6;
-      font-size: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Baki Cuti Guru Sebaris */
-    .guru-sub-inline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      padding-left: 31px;
-      margin-top: -2px;
-    }
-
-    .leave-mini-badges {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: nowrap;
-      overflow: hidden;
-    }
-
-    .mini-badge {
-      font-size: 0.66rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .mini-badge.sakit-ok { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
-    .mini-badge.sakit-low { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-    .mini-badge.crk-ok { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
-    .mini-badge.crk-low { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-
-    /* BARIS 2: 4 BUTANG STATUS SEBARIS SERAGAM (TANPA BUTANG LAMBAT) */
-    .status-btn-row-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      width: 100%;
-    }
-
-    .st-btn {
-      border-radius: 10px;
-      padding: 5px 4px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      height: 38px;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      text-align: center;
-      line-height: 1.1;
-      min-width: 0;
-      transition: transform 0.1s, box-shadow 0.15s;
-    }
-
-    .st-btn:active { transform: scale(0.95); }
-
-    @media (max-width: 400px) {
-      .st-btn {
-        flex-direction: column;
-        gap: 1px;
-        height: 40px;
-        padding: 3px 2px;
-      }
-      .st-btn .st-txt { font-size: 0.64rem; }
-    }
-
-    .st-btn .st-ico { font-size: 0.88rem; line-height: 1; }
-    .st-btn .st-txt {
-      font-size: 0.72rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-
-    /* Warna Ungu & Emas Lembut Sedia Ada */
-    .st-btn[data-status="hadir"] { background: #f3e8ff; border: 1.5px solid #c084fc; color: #4c1d95; }
-    .st-btn[data-status="cuti_sakit"],
-    .st-btn[data-status="sakit"] { background: #ffedd5; border: 1.5px solid #fb923c; color: #9a3412; }
-    .st-btn[data-status="cuti_crk"],
-    .st-btn[data-status="urusan_keluarga"] { background: #ede9fe; border: 1.5px solid #a78bfa; color: #3b0764; }
-    .st-btn[data-status="tidak_hadir"] { background: #fce7f3; border: 1.5px solid #f472b6; color: #9d174d; }
-    .st-btn[data-status="rasmi"] { background: #fef9c3; border: 1.5px solid #eab308; color: #854d0e; }
-
-    /* Warna Aktif Penuh Ungu Diraja & Keemasan */
-    .st-btn.active-hadir { background: linear-gradient(135deg, #5b21b6 0%, #3b0764 100%) !important; color: #fef08a !important; border-color: #facc15 !important; box-shadow: 0 2px 8px rgba(91, 33, 182, 0.35); }
-    .st-btn.active-cuti_sakit, .st-btn.active-sakit { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important; color: #ffffff !important; border-color: #fed7aa !important; box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35); }
-    .st-btn.active-cuti_crk, .st-btn.active-urusan_keluarga { background: linear-gradient(135deg, #7e22ce 0%, #581c87 100%) !important; color: #fef08a !important; border-color: #facc15 !important; box-shadow: 0 2px 8px rgba(126, 34, 206, 0.35); }
-    .st-btn.active-tidak_hadir { background: linear-gradient(135deg, #db2777 0%, #9d174d 100%) !important; color: #ffffff !important; border-color: #fbcfe8 !important; box-shadow: 0 2px 8px rgba(219, 39, 119, 0.35); }
-    .st-btn.active-rasmi { background: linear-gradient(135deg, #d97706 0%, #92400e 100%) !important; color: #fef9c3 !important; border-color: #fde047 !important; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35); }
-
-    /* Baris 3: Catatan Ringkas */
-    .card-note-row {
-      display: flex;
-      align-items: center;
-      width: 100%;
-    }
-
-    .note-input {
-      width: 100%;
-      border: 1px solid #e9d5ff;
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 16px;
-      height: 32px;
-      outline: none;
-      background: #faf5ff;
-      color: var(--text-main);
-    }
-
-    .note-input::placeholder { font-size: 0.74rem; color: #9ca3af; }
-    .note-input:focus { border-color: #7e22ce; background: #ffffff; }
-
-    /* Navigasi Bawah Tetap Ungu & Keemasan */
-    .bottom-nav {
+    .corp-bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: linear-gradient(90deg, #2e1065 0%, #4c1d95 55%, #78350f 100%);
-      border-top: 2px solid #facc15;
+      background: linear-gradient(90deg, #1a0836 0%, #321269 55%, #581c87 100%);
+      border-top: 2.5px solid var(--gold-300);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 5px 6px calc(5px + var(--safe-bottom)) 6px;
+      padding: 6px 8px calc(6px + var(--safe-bottom)) 8px;
       z-index: 900;
-      box-shadow: 0 -4px 16px rgba(46, 16, 101, 0.25);
+      box-shadow: 0 -6px 20px rgba(26, 8, 54, 0.25);
     }
 
-    .bnav-item {
-      border: none;
+    .nav-tab {
+      border: 1px solid transparent;
       background: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
-      padding: 4px 2px;
+      padding: 5px 4px;
       border-radius: 12px;
-      color: #e9d5ff;
+      color: #ddd6fe;
       cursor: pointer;
-      min-height: 46px;
+      min-height: 48px;
+      transition: all 0.15s ease;
     }
 
-    .bnav-item .ico { font-size: 1.15rem; line-height: 1; }
-    .bnav-item .lbl { font-size: 0.68rem; font-weight: 800; }
-    .bnav-item.active {
-      background: rgba(254, 240, 138, 0.22);
-      border: 1px solid #facc15;
+    .nav-tab .ico { font-size: 1.15rem; line-height: 1; }
+    .nav-tab .lbl { font-size: 0.69rem; font-weight: 800; letter-spacing: 0.2px; }
+
+    .nav-tab.active {
+      background: rgba(250, 204, 21, 0.18);
+      border-color: var(--gold-300);
       color: #fef08a;
     }
 
-    /* Kalendar & Jadual */
+    /* ============================================================
+       9. CALENDAR & LEAVE TABLES
+       ============================================================ */
     .cal-summary-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    @media (min-width: 768px) {
-      .cal-summary-grid { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 720px) {
+      .cal-summary-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     .cal-sum-card {
-      background: #faf5ff;
-      border: 1.5px solid #d8b4fe;
-      border-radius: 12px;
-      padding: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
     }
 
-    .cal-sum-card h4 { font-size: 0.72rem; color: #5b21b6; font-weight: 700; }
-    .cal-sum-card .num { font-size: 1.15rem; font-weight: 900; color: #2e1065; margin-top: 2px; }
-    .cal-sum-card .sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; }
+    .cal-sum-card h4 { font-size: 0.7rem; color: var(--purple-800); font-weight: 800; text-transform: uppercase; }
+    .cal-sum-card .num { font-size: 1.12rem; font-weight: 900; color: var(--purple-950); margin-top: 2px; }
+    .cal-sum-card .sub { font-size: 0.68rem; color: var(--ink-500); margin-top: 2px; }
 
     .month-grid {
       display: grid;
@@ -927,16 +1099,17 @@
     @media (max-width: 520px) { .month-grid { grid-template-columns: 1fr; } }
 
     .month-card {
-      border: 1.5px solid #d8b4fe;
-      border-radius: 14px;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-lg);
       background: #ffffff;
       overflow: hidden;
+      box-shadow: var(--shadow-xs);
     }
 
     .month-card-header {
-      background: linear-gradient(90deg, #4c1d95 0%, #b45309 100%);
+      background: linear-gradient(90deg, var(--purple-900) 0%, var(--gold-600) 100%);
       color: #fef08a;
-      padding: 7px 10px;
+      padding: 7px 11px;
       font-size: 0.8rem;
       font-weight: 800;
       display: flex;
@@ -951,27 +1124,54 @@
       text-align: center;
     }
 
-    .mini-cal-table th { background: #f3e8ff; padding: 5px 0; font-weight: 800; color: #4c1d95; }
-    .mini-cal-table th.kafa-col { background: #fef9c3; color: #854d0e; }
-    .mini-cal-table td { height: 32px; border: 1px solid #f3e8ff; cursor: pointer; font-weight: 700; }
-    .mini-cal-table td.empty-cell { background: #faf5ff; cursor: default; }
-    .mini-cal-table td.day-kafa-aktif { background: #ede9fe; color: #3b0764; font-weight: 900; }
+    .mini-cal-table th { background: var(--bg-subtle); padding: 5px 0; font-weight: 800; color: var(--purple-900); }
+    .mini-cal-table th.kafa-col { background: var(--gold-100); color: #854d0e; }
+    .mini-cal-table td { height: 32px; border: 1px solid #f1eef9; cursor: pointer; font-weight: 700; }
+    .mini-cal-table td.empty-cell { background: #faf9fd; cursor: default; }
+    .mini-cal-table td.day-kafa-aktif { background: #ede9fe; color: #2e1065; font-weight: 900; }
     .mini-cal-table td.day-non-kafa { background: #ffffff; color: #64748b; }
     .mini-cal-table td.day-cuti-penggal { background: #fef9c3; color: #854d0e; }
     .mini-cal-table td.day-cuti-perayaan { background: #fce7f3; color: #9d174d; }
-    .mini-cal-table td.day-cuti-khas { background: #facc15; color: #2e1065; outline: 1.5px solid #5b21b6; }
-    .mini-cal-table td.day-selected { box-shadow: inset 0 0 0 2px #5b21b6; }
+    .mini-cal-table td.day-cuti-khas { background: #facc15; color: #1a0836; outline: 1.5px solid #4c1d95; }
+    .mini-cal-table td.day-selected { box-shadow: inset 0 0 0 2px #4c1d95; }
 
-    .leave-table-wrap { overflow-x: auto; }
-    .leave-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-    .leave-table th, .leave-table td { border: 1px solid #d8b4fe; padding: 7px 8px; text-align: left; }
-    .leave-table th { background: linear-gradient(90deg, #ede9fe 0%, #fef9c3 100%); color: #2e1065; font-weight: 800; }
+    .corp-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-md);
+    }
 
-    /* Modal & Bottom Sheet */
+    .corp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.79rem;
+    }
+
+    .corp-table th, .corp-table td {
+      border-bottom: 1px solid var(--line-soft);
+      padding: 9px 10px;
+      text-align: left;
+    }
+
+    .corp-table th {
+      background: linear-gradient(90deg, var(--purple-100) 0%, var(--gold-100) 100%);
+      color: var(--purple-950);
+      font-weight: 800;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .corp-table tr:last-child td { border-bottom: none; }
+
+    /* ============================================================
+       10. MODALS, BOTTOM SHEETS & TOAST
+       ============================================================ */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(46, 16, 101, 0.56);
+      background: rgba(26, 8, 54, 0.58);
+      backdrop-filter: blur(2px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -987,62 +1187,69 @@
     .modal-box {
       background: #ffffff;
       border-radius: 22px 22px 0 0;
-      border-top: 3px solid #facc15;
+      border-top: 3px solid var(--gold-300);
       width: 100%;
-      max-width: 520px;
-      padding: 16px 16px calc(18px + var(--safe-bottom)) 16px;
+      max-width: 540px;
+      padding: 16px 18px calc(20px + var(--safe-bottom)) 18px;
       box-shadow: var(--shadow-md);
       max-height: 88vh;
       overflow-y: auto;
     }
 
     @media (min-width: 640px) {
-      .modal-box { border-radius: 18px; border: 2px solid #facc15; padding: 20px; }
+      .modal-box { border-radius: 18px; border: 2px solid var(--gold-300); padding: 22px; }
     }
 
     .modal-handle {
-      width: 40px;
+      width: 42px;
       height: 4px;
-      background: #d8b4fe;
+      background: var(--purple-200);
       border-radius: 99px;
-      margin: 0 auto 10px auto;
+      margin: 0 auto 12px auto;
     }
 
     .modal-title {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 900;
       margin-bottom: 10px;
-      color: #2e1065;
+      color: var(--purple-950);
     }
 
     .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 0.78rem; font-weight: 700; color: #4c1d95; margin-bottom: 4px; }
+    .form-group label { display: block; font-size: 0.76rem; font-weight: 800; color: var(--purple-900); margin-bottom: 4px; }
     .form-group input, .form-group textarea, .form-group select {
       width: 100%;
       padding: 9px 11px;
-      border: 1.5px solid #d8b4fe;
-      border-radius: 10px;
-      font-size: 16px;
+      border: 1.5px solid var(--line-soft);
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      background: var(--bg-subtle);
+      color: var(--ink-900);
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--purple-700);
+      background: #ffffff;
     }
 
     .modal-footer {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
       flex-wrap: wrap;
     }
 
     .sheet-action-list { display: flex; flex-direction: column; gap: 8px; }
-    .sheet-action-btn { width: 100%; justify-content: flex-start; padding: 11px 14px; font-size: 0.86rem; min-height: 44px; }
+    .sheet-action-btn { width: 100%; justify-content: flex-start; padding: 11px 14px; font-size: 0.85rem; min-height: 44px; }
 
-    /* Toast */
     .toast {
       position: fixed;
-      top: 14px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(-120px);
-      background: linear-gradient(90deg, #2e1065 0%, #b45309 100%);
+      background: linear-gradient(90deg, #1a0836 0%, #b45309 100%);
       color: #fef08a;
       border: 1.5px solid #facc15;
       padding: 9px 18px;
@@ -1057,10 +1264,11 @@
     }
 
     .toast.show { transform: translateX(-50%) translateY(0); }
-
     .hidden { display: none !important; }
 
-    /* Cetakan A4 */
+    /* ============================================================
+       11. OFFICIAL A4 PRINT LAYOUT
+       ============================================================ */
     #print-area { display: none; }
     @media print {
       body { background: #ffffff !important; padding: 0 !important; }
@@ -1068,16 +1276,17 @@
       #print-area { display: block !important; color: #000000 !important; }
       .print-header {
         display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 14px;
+        text-align: center;
+        gap: 4px;
         border-bottom: 2px solid #000;
         padding-bottom: 10px;
         margin-bottom: 12px;
       }
-      .print-crest { width: 56px; height: 66px; }
-      .print-header h1 { font-size: 14pt; margin-bottom: 2px; }
-      .print-header p { font-size: 9.5pt; }
+      .print-crest { width: 54px; height: 54px; }
+      .print-header h1 { font-size: 13.5pt; margin-bottom: 2px; }
+      .print-header p { font-size: 9pt; }
       .print-summary {
         display: flex;
         flex-wrap: wrap;
@@ -1100,183 +1309,213 @@
 </head>
 <body>
 
-  <!-- HERO HEADER BERPUSAT RASMI (GAYA PORTAL KAFA SK SUNGAI SOI) -->
-  <header class="portal-hero no-print">
-    <div class="hero-inner">
-      <div class="hero-top-actions">
-        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn-year-badge" id="btnEditSessionYear" title="Klik untuk edit tahun sesi persekolahan">
+  <!-- EXECUTIVE CORPORATE HEADER -->
+  <header class="corp-hero no-print">
+    <div class="corp-hero-inner">
+      <div class="hero-utility-bar">
+        <div class="utility-group">
+          <button type="button" class="pill-action" id="btnEditSessionYear" title="Tukar Tahun Sesi">
             📅 SESI <span id="sessionYearText">2027</span> ✏️
           </button>
-          <button type="button" class="btn-year-badge" id="btnOpenEditSchool" title="Edit semua butiran sekolah, logo &amp; hari persekolahan">
-            🏫 Edit Sekolah ✏️
+          <button type="button" class="pill-action" id="btnOpenEditSchool" title="Edit Semua Butiran Sekolah">
+            🏫 Butiran Sekolah ✏️
           </button>
         </div>
-        <button type="button" class="btn-report-gold" id="btnOpenExportSheet">📤 Laporan</button>
+        <button type="button" class="pill-gold-cta" id="btnOpenExportSheet">📤 Laporan &amp; Eksport</button>
       </div>
 
-      <div class="emblems-row">
-        <div class="crest-circle-frame" id="jataContainer" title="Jata Negeri Pahang (Ketik untuk tukar)"></div>
-        <div class="crest-circle-frame" id="crestContainer" title="Lambang KAFA SK Sungai Soi (Ketik untuk tukar)"></div>
+      <div class="emblems-stage">
+        <div class="emblem-badge" id="jataContainer" title="Jata Negeri Pahang (Ketik untuk tukar)"></div>
+        <div class="emblem-badge" id="crestContainer" title="Lambang KAFA SK Sungai Soi (Ketik untuk tukar)"></div>
       </div>
       <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
       <input type="file" id="jataFileInput" accept="image/*" class="hidden" />
 
-      <div class="hero-jawi-title" id="schoolJawiDisplay" lang="ar">كافا سكوله كبڠساءن سوڠاي سوي</div>
-      <div class="hero-school-name" id="schoolNameDisplay">KAFA SEKOLAH KEBANGSAAN SUNGAI SOI</div>
-      <div class="hero-postcode" id="schoolAddressDisplay">25150 KUANTAN, PAHANG.</div>
+      <div class="hero-jawi" id="schoolJawiDisplay" lang="ar">كافا سكوله كبڠساءن سوڠاي سوي</div>
+      <div class="hero-title" id="schoolNameDisplay">KAFA SEKOLAH KEBANGSAAN SUNGAI SOI</div>
+      <div class="hero-subtitle" id="schoolAddressDisplay">25150 KUANTAN, PAHANG.</div>
 
-      <div class="hero-meta-lines">
-        <div>Email : <span id="schoolEmailDisplay">kafasksgsoi2024@gmail.com</span> <span class="sep">&bull;</span> KOD SEKOLAH : <span id="schoolCodeDisplay">CBA 4104</span> <span class="sep">&bull;</span></div>
-        <div>KOD UPKK : <span id="schoolUpkkDisplay">C04075</span></div>
+      <div class="hero-credentials">
+        <span class="cred-chip">✉️ <span id="schoolEmailDisplay">kafasksgsoi2024@gmail.com</span></span>
+        <span class="cred-chip">KOD SEKOLAH: <strong id="schoolCodeDisplay">CBA 4104</strong></span>
+        <span class="cred-chip">KOD UPKK: <strong id="schoolUpkkDisplay">C04075</strong></span>
       </div>
 
-      <div class="hero-head-teacher">
+      <div class="hero-head-bar">
         Ketua Guru: <strong id="schoolHeadTeacherDisplay">USTAZAH ASMAA BINTI SHAFIE</strong>
       </div>
 
-      <div class="hero-banner-divider">
-        <div class="hero-portal-heading" id="portalHeadingDisplay">PORTAL KEHADIRAN GURU DAN MURID</div>
-        <div class="hero-portal-year" id="heroBannerYearText">2027</div>
+      <div class="hero-ribbon">
+        <span class="hero-ribbon-text" id="portalHeadingDisplay">PORTAL KEHADIRAN GURU DAN MURID</span>
+        <span class="hero-ribbon-year" id="heroBannerYearText">2027</span>
       </div>
     </div>
   </header>
 
-  <main class="main-wrap no-print">
-    <!-- KAD KAWALAN TARIKH & STATUS SESI -->
-    <section class="portal-control-card">
-      <div class="control-top-bar">
-        <div class="date-box">
+  <main class="workspace-shell no-print">
+    <!-- FLOATING EXECUTIVE COMMAND BAR -->
+    <section class="command-card">
+      <div class="command-left">
+        <div class="date-picker-pill">
           <span>📅</span>
           <input type="date" id="attendanceDate" aria-label="Pilih Tarikh" />
         </div>
-        <div class="control-btns">
-          <button type="button" class="btn-chip" id="btnToday">Hari Ini</button>
-          <button type="button" class="btn-chip gold" id="btnToggleSpecialHoliday">✨ Cuti Khas</button>
+        <div class="session-pill-status" id="dayStatusBanner">
+          <span class="tag-solid" id="dayStatusBadge">HARI KAFA</span>
+          <span class="session-desc-trunc" id="dayStatusTitle">Memuatkan sesi persekolahan...</span>
+        </div>
+      </div>
+      <div class="command-right">
+        <button type="button" class="btn btn-subtle" id="btnToday">Hari Ini</button>
+        <button type="button" class="btn btn-amber" id="btnToggleSpecialHoliday">✨ Cuti Khas</button>
+      </div>
+    </section>
+
+    <!-- KPI DASHBOARD STRIP -->
+    <section class="kpi-grid" id="statsGrid">
+      <div class="kpi-box">
+        <div class="kpi-num" id="statTotal">0</div>
+        <div class="kpi-lbl" id="statLabelTotal">Jumlah</div>
+      </div>
+      <div class="kpi-box k-hadir">
+        <div class="kpi-num" id="statHadir">0</div>
+        <div class="kpi-lbl" id="statLabelHadir">Hadir</div>
+      </div>
+      <div class="kpi-box k-sakit">
+        <div class="kpi-num" id="statSakit">0</div>
+        <div class="kpi-lbl" id="statLabelSakit">Sakit (15H)</div>
+      </div>
+      <div class="kpi-box k-cuti">
+        <div class="kpi-num" id="statCuti2">0</div>
+        <div class="kpi-lbl" id="statLabelCuti2">CRK (7H)</div>
+      </div>
+      <div class="kpi-box k-rasmi">
+        <div class="kpi-num" id="statRasmi">0</div>
+        <div class="kpi-lbl" id="statLabelRasmi">Rasmi</div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PANEL 1: DIREKTORI & KEHADIRAN GURU KAFA
+         ============================================================ -->
+    <section class="workspace-panel" id="panelGuru">
+      <div class="panel-top-bar">
+        <div class="panel-heading-group">
+          <div class="panel-heading">👩‍🏫 Kehadiran Guru KAFA (<span id="guruCountHeader">11</span>)</div>
+          <div class="panel-sub">Rekod harian, masa daftar &amp; pemantauan baki cuti tahunan</div>
+        </div>
+        <div class="panel-actions-cluster">
+          <button type="button" class="btn btn-subtle" id="btnMarkAllGuru">✅ Semua Hadir</button>
+          <button type="button" class="btn btn-primary" id="btnOpenAddGuru">+ Tambah Guru</button>
+          <button type="button" class="btn btn-outline" id="btnResetGuruDefault" title="Pulihkan 11 Guru Asal">↺ Asal</button>
         </div>
       </div>
 
-      <div class="session-status-strip" id="dayStatusBanner">
-        <span class="session-tag" id="dayStatusBadge">HARI KAFA</span>
-        <span class="session-text" id="dayStatusTitle">Memuatkan sesi persekolahan...</span>
-      </div>
-    </section>
-
-    <!-- KAD STATISTIK DASHBOARD RINGKAS (5 KAD SERAGAM) -->
-    <section class="stats-grid-5" id="statsGrid">
-      <div class="stat-card c-total">
-        <div class="stat-val" id="statTotal">0</div>
-        <div class="stat-lbl" id="statLabelTotal">Jumlah</div>
-      </div>
-      <div class="stat-card c-hadir">
-        <div class="stat-val" id="statHadir">0</div>
-        <div class="stat-lbl" id="statLabelHadir">Hadir</div>
-      </div>
-      <div class="stat-card c-sakit">
-        <div class="stat-val" id="statSakit">0</div>
-        <div class="stat-lbl" id="statLabelSakit">Sakit (15H)</div>
-      </div>
-      <div class="stat-card c-cuti2">
-        <div class="stat-val" id="statCuti2">0</div>
-        <div class="stat-lbl" id="statLabelCuti2">CRK (7H)</div>
-      </div>
-      <div class="stat-card c-rasmi">
-        <div class="stat-val" id="statRasmi">0</div>
-        <div class="stat-lbl" id="statLabelRasmi">Rasmi</div>
-      </div>
-    </section>
-
-    <!-- PANEL 1: KEHADIRAN GURU KAFA -->
-    <section class="panel" id="panelGuru">
-      <div class="panel-header">
-        <div class="panel-title">👩‍🏫 Kehadiran Guru KAFA (11)</div>
-        <div style="display:flex; gap:5px;">
-          <button type="button" class="btn btn-soft" id="btnMarkAllGuru">✅ Semua Hadir</button>
-          <button type="button" class="btn btn-primary" id="btnOpenAddGuru">+ Guru</button>
+      <div class="filter-strip">
+        <div class="search-box-wrap">
+          <span class="search-ico">🔍</span>
+          <input type="text" class="search-input" id="searchGuru" placeholder="Cari nama penuh atau jawatan guru..." />
         </div>
       </div>
 
-      <div class="toolbar-row">
-        <input type="text" class="search-input" id="searchGuru" placeholder="🔍 Cari nama guru KAFA..." />
-        <button type="button" class="btn btn-soft" id="btnResetGuruDefault" title="Pulihkan 11 Guru Asal">↺ Asal</button>
+      <div class="status-pills-row" id="guruStatusFilterBar">
+        <button type="button" class="filter-pill active" data-gfilter="SEMUA">Semua Guru</button>
+        <button type="button" class="filter-pill" data-gfilter="BELUM">⏳ Belum Ditanda</button>
+        <button type="button" class="filter-pill" data-gfilter="hadir">✅ Hadir</button>
+        <button type="button" class="filter-pill" data-gfilter="cuti_sakit">🏥 Cuti Sakit</button>
+        <button type="button" class="filter-pill" data-gfilter="cuti_crk">🏖️ Cuti CRK</button>
+        <button type="button" class="filter-pill" data-gfilter="rasmi">👑 Kursus / Rasmi</button>
       </div>
 
-      <div class="record-list" id="guruListContainer"></div>
+      <div class="roster-grid" id="guruListContainer"></div>
     </section>
 
-    <!-- PANEL 2: KEHADIRAN MURID -->
-    <section class="panel hidden" id="panelMurid">
-      <div class="panel-header">
-        <div class="panel-title">🎒 Kehadiran Pelajar KAFA</div>
-        <div style="display:flex; gap:5px;">
-          <button type="button" class="btn btn-soft" id="btnMarkAllMurid">✅ Semua Hadir</button>
+    <!-- ============================================================
+         PANEL 2: DIREKTORI & KEHADIRAN MURID KAFA
+         ============================================================ -->
+    <section class="workspace-panel hidden" id="panelMurid">
+      <div class="panel-top-bar">
+        <div class="panel-heading-group">
+          <div class="panel-heading">🎒 Kehadiran Pelajar KAFA</div>
+          <div class="panel-sub">Pilih kelas, tandakan kehadiran &amp; urus perpindahan murid</div>
+        </div>
+        <div class="panel-actions-cluster">
+          <button type="button" class="btn btn-subtle" id="btnMarkAllMurid">✅ Semua Hadir</button>
           <button type="button" class="btn btn-primary" id="btnOpenAddMurid">+ Pelajar</button>
-          <button type="button" class="btn btn-soft" id="btnOpenStudentToolsSheet">⚙️ Urus</button>
+          <button type="button" class="btn btn-outline" id="btnOpenStudentToolsSheet">⚙️ Urus Kelas</button>
         </div>
       </div>
 
-      <!-- Kotak Pilihan Kelas & Guru Kelas -->
-      <div class="class-portal-box">
-        <div class="class-select-row">
-          <select class="class-dropdown-main" id="selectClassDropdown" aria-label="Pilih Kelas"></select>
-          <button type="button" class="btn btn-soft" id="btnEditClassTeacher" title="Tetapkan Guru Kelas">✏️ Guru</button>
+      <!-- Kad Pilihan Kelas & Guru Kelas -->
+      <div class="class-executive-card">
+        <div class="class-selector-row">
+          <select class="class-select-box" id="selectClassDropdown" aria-label="Pilih Kelas"></select>
+          <button type="button" class="btn btn-outline" id="btnEditClassTeacher" title="Tetapkan Guru Kelas">✏️ Guru Kelas</button>
         </div>
-        <div class="class-teacher-meta">
+        <div class="class-meta-strip">
           <span id="ctTeacherName">👩‍🏫 Guru Kelas: USTAZAH FARAHWAHIDA</span>
           <span id="ctClassCountBadge">30 Pelajar</span>
         </div>
-        <div class="class-bar" id="classFilterBar"></div>
+        <div class="class-chips-scroll" id="classFilterBar"></div>
       </div>
 
-      <!-- Carian & Indeks Abjad A-Z -->
-      <div class="toolbar-row" style="margin-bottom: 4px;">
-        <input type="text" class="search-input" id="searchMurid" placeholder="🔍 Cari nama murid..." />
+      <!-- Carian & Indeks Abjad -->
+      <div class="filter-strip">
+        <div class="search-box-wrap">
+          <span class="search-ico">🔍</span>
+          <input type="text" class="search-input" id="searchMurid" placeholder="Cari nama penuh murid..." />
+        </div>
       </div>
       <div class="alpha-bar" id="alphaFilterBar"></div>
 
-      <!-- Penapis Status (Tanpa Lambat) -->
-      <div class="status-filter-bar" id="studentStatusFilterBar">
-        <button type="button" class="sf-chip active" data-sfilter="SEMUA">Semua</button>
-        <button type="button" class="sf-chip" data-sfilter="BELUM">⏳ Belum Ditanda</button>
-        <button type="button" class="sf-chip" data-sfilter="hadir">✅ Hadir</button>
-        <button type="button" class="sf-chip" data-sfilter="urusan_keluarga">👨‍👩‍👧‍👦 Keluarga</button>
-        <button type="button" class="sf-chip" data-sfilter="sakit">🤒 Sakit</button>
-        <button type="button" class="sf-chip" data-sfilter="tidak_hadir">❌ Tidak Hadir</button>
+      <!-- Penapis Status Murid -->
+      <div class="status-pills-row" id="studentStatusFilterBar">
+        <button type="button" class="filter-pill active" data-sfilter="SEMUA">Semua</button>
+        <button type="button" class="filter-pill" data-sfilter="BELUM">⏳ Belum Ditanda</button>
+        <button type="button" class="filter-pill" data-sfilter="hadir">✅ Hadir</button>
+        <button type="button" class="filter-pill" data-sfilter="urusan_keluarga">👨‍👩‍👧‍👦 Keluarga</button>
+        <button type="button" class="filter-pill" data-sfilter="sakit">🤒 Sakit</button>
+        <button type="button" class="filter-pill" data-sfilter="tidak_hadir">❌ Tidak Hadir</button>
       </div>
 
-      <!-- Bar Pilih Semua -->
-      <div class="bulk-select-bar">
-        <div class="bulk-left">
+      <!-- Tindakan Pukal -->
+      <div class="bulk-toolbar">
+        <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:800; color:var(--purple-900);">
           <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
             <input type="checkbox" class="bulk-checkbox" id="chkSelectAllStudents" />
             <span>Pilih Semua</span>
           </label>
-          <span id="selectedCountLabel" style="color: #5b21b6;">(0)</span>
+          <span id="selectedCountLabel" style="color:var(--purple-700);">(0)</span>
         </div>
-        <div class="bulk-actions">
-          <button type="button" class="btn btn-purple" id="btnBulkTransfer" disabled>🔀 Pindah</button>
-          <button type="button" class="btn btn-rose" id="btnBulkBerhenti" disabled>🚪 Berhenti</button>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-subtle" id="btnBulkTransfer" disabled>🔀 Pindah</button>
+          <button type="button" class="btn btn-amber" id="btnBulkBerhenti" disabled>🚪 Berhenti</button>
         </div>
       </div>
 
-      <div class="record-list" id="muridListContainer"></div>
+      <div class="roster-grid" id="muridListContainer"></div>
     </section>
 
-    <!-- PANEL 3: KALENDAR AKADEMIK KAFA & CUTI KHAS -->
-    <section class="panel hidden" id="panelKalendar">
-      <div class="panel-header">
-        <div class="panel-title">🗓️ Kalendar KAFA (<span id="calHeaderYearSpan">2027</span>)</div>
-        <div style="display:flex; gap:5px;">
-          <button type="button" class="btn btn-soft" id="btnCalEditYear">✏️ Edit Tahun</button>
-          <button type="button" class="btn btn-rose" id="btnOpenAddSpecialHoliday">+ Cuti Khas</button>
+    <!-- ============================================================
+         PANEL 3: KALENDAR AKADEMIK KAFA & CUTI KHAS
+         ============================================================ -->
+    <section class="workspace-panel hidden" id="panelKalendar">
+      <div class="panel-top-bar">
+        <div class="panel-heading-group">
+          <div class="panel-heading">🗓️ Kalendar Akademik KAFA (<span id="calHeaderYearSpan">2027</span>)</div>
+          <div class="panel-sub">Ketik mana-mana tarikh kalendar untuk menetapkan Cuti Khas / Peristiwa</div>
+        </div>
+        <div class="panel-actions-cluster">
+          <button type="button" class="btn btn-outline" id="btnCalEditYear">✏️ Edit Tahun</button>
+          <button type="button" class="btn btn-primary" id="btnOpenAddSpecialHoliday">+ Cuti Khas</button>
         </div>
       </div>
 
       <div class="cal-summary-grid" id="calSummaryGrid"></div>
 
-      <div style="font-size:0.84rem; font-weight:800; color:#2e1065; margin:10px 0 6px 0;">✨ Senarai Cuti Khas / Peristiwa Sekolah (Boleh Edit)</div>
-      <div class="leave-table-wrap" style="margin-bottom:14px;">
-        <table class="leave-table">
+      <div style="font-size:0.84rem; font-weight:800; color:var(--purple-950); margin:12px 0 6px 0;">✨ Senarai Cuti Khas / Peristiwa Sekolah</div>
+      <div class="corp-table-wrap" style="margin-bottom:14px;">
+        <table class="corp-table">
           <thead>
             <tr>
               <th>Tarikh / Hari</th>
@@ -1288,9 +1527,9 @@
         </table>
       </div>
 
-      <div style="font-size:0.84rem; font-weight:800; color:#2e1065; margin:10px 0 6px 0;">📋 Jadual Penggal Persekolahan (Kumpulan B - Pahang)</div>
-      <div class="leave-table-wrap" style="margin-bottom:14px;">
-        <table class="leave-table">
+      <div style="font-size:0.84rem; font-weight:800; color:var(--purple-950); margin:12px 0 6px 0;">📋 Jadual Penggal Persekolahan (Kumpulan B - Pahang)</div>
+      <div class="corp-table-wrap" style="margin-bottom:14px;">
+        <table class="corp-table">
           <thead>
             <tr>
               <th>Penggal</th>
@@ -1302,27 +1541,31 @@
         </table>
       </div>
 
-      <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">*Ketik mana-mana tarikh pada kalendar di bawah untuk set/edit Cuti Khas:</div>
       <div class="month-grid" id="calMonthsGrid"></div>
     </section>
 
-    <!-- PANEL 4: BAKI CUTI GURU -->
-    <section class="panel hidden" id="panelBakiCuti">
-      <div class="panel-header">
-        <div class="panel-title">📅 Baki Cuti Guru (<span id="leaveYearLabel">2027</span>)</div>
-        <button type="button" class="btn btn-soft" id="btnLeaveEditYear">✏️ Edit Tahun</button>
+    <!-- ============================================================
+         PANEL 4: REKOD & BAKI CUTI GURU
+         ============================================================ -->
+    <section class="workspace-panel hidden" id="panelBakiCuti">
+      <div class="panel-top-bar">
+        <div class="panel-heading-group">
+          <div class="panel-heading">📅 Rekod &amp; Baki Cuti Guru (<span id="leaveYearLabel">2027</span>)</div>
+          <div class="panel-sub">Kuota Tahunan: Cuti Sakit (15 Hari) • Cuti CRK (7 Hari)</div>
+        </div>
+        <div class="panel-actions-cluster">
+          <button type="button" class="btn btn-outline" id="btnLeaveEditYear">✏️ Edit Tahun</button>
+        </div>
       </div>
-      <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px; font-weight:600;">
-        Kuota Tahunan: <strong>Cuti Sakit (15 Hari)</strong> • <strong>Cuti CRK (7 Hari)</strong>
-      </div>
-      <div class="leave-table-wrap">
-        <table class="leave-table">
+
+      <div class="corp-table-wrap">
+        <table class="corp-table">
           <thead>
             <tr>
-              <th>Nama Guru</th>
+              <th>Nama Guru &amp; Jawatan</th>
               <th>Sakit (15H)</th>
               <th>CRK (7H)</th>
-              <th>Laras</th>
+              <th style="width:74px;">Laras</th>
             </tr>
           </thead>
           <tbody id="leaveSummaryBody"></tbody>
@@ -1331,21 +1574,21 @@
     </section>
   </main>
 
-  <!-- NAVIGASI BAWAH TETAP UNGU & KEEMASAN -->
-  <nav class="bottom-nav no-print" aria-label="Menu Utama">
-    <button type="button" class="bnav-item active" id="tabGuru" onclick="window.__kafaSwitchTab && window.__kafaSwitchTab('guru')">
+  <!-- EXECUTIVE FIXED BOTTOM NAV -->
+  <nav class="corp-bottom-nav no-print" aria-label="Navigasi Utama">
+    <button type="button" class="nav-tab active" id="tabGuru" onclick="window.__kafaSwitchTab && window.__kafaSwitchTab('guru')">
       <span class="ico">👩‍🏫</span>
-      <span class="lbl">Guru (11)</span>
+      <span class="lbl">Guru (<span id="navGuruCount">11</span>)</span>
     </button>
-    <button type="button" class="bnav-item" id="tabMurid" onclick="window.__kafaSwitchTab && window.__kafaSwitchTab('murid')">
+    <button type="button" class="nav-tab" id="tabMurid" onclick="window.__kafaSwitchTab && window.__kafaSwitchTab('murid')">
       <span class="ico">🎒</span>
       <span class="lbl">Murid</span>
     </button>
-    <button type="button" class="bnav-item" id="tabKalendar" onclick="window.__kafaSwitchTab && window.__kafaSwitchTab('kalendar')">
+    <button type="button" class="nav-tab" id="tabKalendar" onclick="window.__kafaSwitchTab && window.__kafaSwitchTab('kalendar')">
       <span class="ico">🗓️</span>
       <span class="lbl">Kalendar</span>
     </button>
-    <button type="button" class="bnav-item" id="tabBakiCuti" onclick="window.__kafaSwitchTab && window.__kafaSwitchTab('baki_cuti')">
+    <button type="button" class="nav-tab" id="tabBakiCuti" onclick="window.__kafaSwitchTab && window.__kafaSwitchTab('baki_cuti')">
       <span class="ico">📅</span>
       <span class="lbl">Baki Cuti</span>
     </button>
@@ -1356,8 +1599,8 @@
     <div class="modal-box">
       <div class="modal-handle"></div>
       <div class="modal-title">🏫 Edit Semua Butiran Sekolah</div>
-      <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
-        Kemaskini maklumat rasmi sekolah, jata/logo, tahun sesi, serta hari persekolahan KAFA. Perubahan akan dikemas kini pada paparan portal, laporan WhatsApp, dan cetakan PDF A4.
+      <p style="font-size:0.78rem; color:var(--ink-500); margin-bottom:10px;">
+        Kemaskini maklumat rasmi sekolah, jata/logo, tahun sesi, serta hari persekolahan KAFA. Perubahan diselaraskan pada paparan portal, laporan WhatsApp, dan cetakan PDF A4.
       </p>
 
       <div class="form-group">
@@ -1423,16 +1666,16 @@
       <div class="form-group">
         <label>Jata &amp; Lambang Sekolah</label>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-soft" id="btnModalUploadJata">🖼️ Tukar Jata</button>
-          <button type="button" class="btn btn-soft" id="btnModalUploadLogo">🖼️ Tukar Logo Sekolah</button>
-          <button type="button" class="btn btn-rose" id="btnModalResetEmblems">↺ Jata &amp; Logo Asal</button>
+          <button type="button" class="btn btn-outline" id="btnModalUploadJata">🖼️ Tukar Jata</button>
+          <button type="button" class="btn btn-outline" id="btnModalUploadLogo">🖼️ Tukar Logo Sekolah</button>
+          <button type="button" class="btn btn-amber" id="btnModalResetEmblems">↺ Jata &amp; Logo Asal</button>
         </div>
       </div>
 
       <div class="modal-footer" style="justify-content:space-between;">
         <button type="button" class="btn btn-danger" id="btnResetSchoolDefaults">↺ Tetapan Asal</button>
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-soft" data-close="modalEditSchool">Batal</button>
+          <button type="button" class="btn btn-outline" data-close="modalEditSchool">Batal</button>
           <button type="button" class="btn btn-primary" id="btnSaveSchoolDetails">Simpan Butiran</button>
         </div>
       </div>
@@ -1444,23 +1687,23 @@
     <div class="modal-box">
       <div class="modal-handle"></div>
       <div class="modal-title">📅 Tukar / Edit Tahun Sesi KAFA</div>
-      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+      <p style="font-size:0.8rem; color:var(--ink-500); margin-bottom:10px;">
         Pilih atau masukkan tahun sesi persekolahan untuk menyelaraskan kalendar, rekod kehadiran, dan baki cuti guru.
       </p>
       <div class="form-group">
-        <label>Tahun Sesi Persekolahan (Contoh: 2026, 2027, 2028)</label>
+        <label>Tahun Sesi Persekolahan</label>
         <input type="number" id="inputSessionYear" min="2020" max="2040" value="2027" />
       </div>
       <div class="form-group">
         <label>Pilih Pantas Tahun:</label>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-soft quick-year-btn" data-qyear="2026">2026</button>
+          <button type="button" class="btn btn-outline quick-year-btn" data-qyear="2026">2026</button>
           <button type="button" class="btn btn-primary quick-year-btn" data-qyear="2027">2027</button>
-          <button type="button" class="btn btn-soft quick-year-btn" data-qyear="2028">2028</button>
+          <button type="button" class="btn btn-outline quick-year-btn" data-qyear="2028">2028</button>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-soft" data-close="modalEditSessionYear">Batal</button>
+        <button type="button" class="btn btn-outline" data-close="modalEditSessionYear">Batal</button>
         <button type="button" class="btn btn-primary" id="btnSaveSessionYear">Simpan Tahun</button>
       </div>
     </div>
@@ -1475,12 +1718,12 @@
         <button type="button" class="btn btn-whatsapp sheet-action-btn" id="btnWhatsapp">📲 Salin Laporan WhatsApp</button>
         <button type="button" class="btn btn-csv sheet-action-btn" id="btnCsv">📊 Muat Turun Rekod CSV (Excel)</button>
         <button type="button" class="btn btn-print sheet-action-btn" id="btnPrint">🖨️ Cetak / Simpan PDF Rasmi (A4)</button>
-        <button type="button" class="btn btn-soft sheet-action-btn" id="btnSheetEditSchool">🏫 Edit Semua Butiran Sekolah &amp; Logo</button>
-        <button type="button" class="btn btn-download sheet-action-btn" id="btnDownloadHtml">💾 Muat Turun Fail index.html</button>
-        <button type="button" class="btn btn-rose sheet-action-btn" id="btnRestoreFullDefaults">🔄 Pulihkan Semua Rekod Asal (11 Guru, 306 Pelajar &amp; Kalendar)</button>
+        <button type="button" class="btn btn-outline sheet-action-btn" id="btnSheetEditSchool">🏫 Edit Semua Butiran Sekolah &amp; Logo</button>
+        <button type="button" class="btn btn-amber sheet-action-btn" id="btnDownloadHtml">💾 Muat Turun Fail index.html</button>
+        <button type="button" class="btn btn-danger sheet-action-btn" id="btnRestoreFullDefaults">🔄 Pulihkan Semua Rekod Asal (11 Guru, 306 Pelajar &amp; Kalendar)</button>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-soft" style="width:100%;" data-close="modalExportSheet">Tutup</button>
+        <button type="button" class="btn btn-outline" style="width:100%;" data-close="modalExportSheet">Tutup</button>
       </div>
     </div>
   </div>
@@ -1491,12 +1734,12 @@
       <div class="modal-handle"></div>
       <div class="modal-title">⚙️ Pengurusan Kelas &amp; Pelajar</div>
       <div class="sheet-action-list">
-        <button type="button" class="btn btn-soft sheet-action-btn" id="btnSheetEditTeacher">✏️ Tetapkan / Tukar Guru Kelas</button>
-        <button type="button" class="btn btn-soft sheet-action-btn" id="btnSheetManageClass">🏫 Tambah / Padam Kelas</button>
-        <button type="button" class="btn btn-rose sheet-action-btn" id="btnSheetBerhentiArchive">📁 Arkib Pelajar Berhenti (<span id="berhentiCountBadge">0</span>)</button>
+        <button type="button" class="btn btn-outline sheet-action-btn" id="btnSheetEditTeacher">✏️ Tetapkan / Tukar Guru Kelas</button>
+        <button type="button" class="btn btn-outline sheet-action-btn" id="btnSheetManageClass">🏫 Tambah / Padam Kelas</button>
+        <button type="button" class="btn btn-amber sheet-action-btn" id="btnSheetBerhentiArchive">📁 Arkib Pelajar Berhenti (<span id="berhentiCountBadge">0</span>)</button>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-soft" style="width:100%;" data-close="modalStudentToolsSheet">Tutup</button>
+        <button type="button" class="btn btn-outline" style="width:100%;" data-close="modalStudentToolsSheet">Tutup</button>
       </div>
     </div>
   </div>
@@ -1508,16 +1751,16 @@
       <div class="modal-title" id="singleMenuStudentName">Tindakan Pelajar</div>
       <input type="hidden" id="singleMenuStudentId" />
       <div class="sheet-action-list">
-        <button type="button" class="btn btn-purple sheet-action-btn" id="btnSingleMenuTransfer">🔀 Pindah Kelas Pelajar Ini</button>
-        <button type="button" class="btn btn-rose sheet-action-btn" id="btnSingleMenuBerhenti">🚪 Rekod Pelajar Berhenti / Keluar</button>
+        <button type="button" class="btn btn-subtle sheet-action-btn" id="btnSingleMenuTransfer">🔀 Pindah Kelas Pelajar Ini</button>
+        <button type="button" class="btn btn-amber sheet-action-btn" id="btnSingleMenuBerhenti">🚪 Rekod Pelajar Berhenti / Keluar</button>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-soft" style="width:100%;" data-close="modalSingleStudentMenu">Batal</button>
+        <button type="button" class="btn btn-outline" style="width:100%;" data-close="modalSingleStudentMenu">Batal</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL TAMBAH GURU -->
+  <!-- MODAL TAMBAH / EDIT GURU -->
   <div class="modal-backdrop no-print" id="modalAddGuru">
     <div class="modal-box">
       <div class="modal-handle"></div>
@@ -1531,8 +1774,32 @@
         <input type="text" id="inputGuruRole" value="Guru KAFA" />
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-soft" data-close="modalAddGuru">Batal</button>
+        <button type="button" class="btn btn-outline" data-close="modalAddGuru">Batal</button>
         <button type="button" class="btn btn-primary" id="btnSaveGuru">Simpan Guru</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT PROFIL GURU INDIVIDU -->
+  <div class="modal-backdrop no-print" id="modalEditGuruProfile">
+    <div class="modal-box">
+      <div class="modal-handle"></div>
+      <div class="modal-title">✏️ Kemaskini Maklumat Guru</div>
+      <input type="hidden" id="editGuruId" />
+      <div class="form-group">
+        <label>Nama Penuh Guru</label>
+        <input type="text" id="editGuruNameInput" />
+      </div>
+      <div class="form-group">
+        <label>Jawatan / Peranan</label>
+        <input type="text" id="editGuruRoleInput" />
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" class="btn btn-danger" id="btnDeleteGuruFromModal">🗑️ Padam Guru</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-outline" data-close="modalEditGuruProfile">Batal</button>
+          <button type="button" class="btn btn-primary" id="btnSaveGuruProfile">Simpan</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1542,7 +1809,7 @@
     <div class="modal-box">
       <div class="modal-handle"></div>
       <div class="modal-title">Pelarasan Cuti Terdahulu Guru</div>
-      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;" id="adjustTeacherNameLabel"></p>
+      <p style="font-size:0.8rem; color:var(--ink-500); margin-bottom:10px;" id="adjustTeacherNameLabel"></p>
       <input type="hidden" id="adjustTeacherId" />
       <div class="form-group">
         <label>Cuti Sakit Terdahulu (Maksimum 15 Hari)</label>
@@ -1553,7 +1820,7 @@
         <input type="number" id="inputInitCrk" min="0" max="7" value="0" />
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-soft" data-close="modalAdjustLeave">Batal</button>
+        <button type="button" class="btn btn-outline" data-close="modalAdjustLeave">Batal</button>
         <button type="button" class="btn btn-primary" id="btnSaveAdjustLeave">Simpan</button>
       </div>
     </div>
@@ -1573,7 +1840,7 @@
         <textarea id="inputMuridNames" rows="5" placeholder="Contoh:&#10;MUHAMMAD AMMAR BIN ZULKIFLI&#10;NUR AISYAH HUMAIRA BINTI AHMAD"></textarea>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-soft" data-close="modalAddMurid">Batal</button>
+        <button type="button" class="btn btn-outline" data-close="modalAddMurid">Batal</button>
         <button type="button" class="btn btn-primary" id="btnSaveMurid">Simpan Pelajar</button>
       </div>
     </div>
@@ -1584,14 +1851,14 @@
     <div class="modal-box">
       <div class="modal-handle"></div>
       <div class="modal-title">🔀 Pindah Kelas Pelajar</div>
-      <p id="transferStudentDesc" style="font-size:0.84rem; font-weight:700; color:#2e1065; margin-bottom:10px;"></p>
+      <p id="transferStudentDesc" style="font-size:0.84rem; font-weight:700; color:var(--purple-950); margin-bottom:10px;"></p>
       <div class="form-group">
         <label>Pilih Kelas Destinasi Baharu</label>
         <select id="selectTargetTransferClass"></select>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-soft" data-close="modalTransferMurid">Batal</button>
-        <button type="button" class="btn btn-purple" id="btnConfirmTransfer">Sahkan Pindah</button>
+        <button type="button" class="btn btn-outline" data-close="modalTransferMurid">Batal</button>
+        <button type="button" class="btn btn-subtle" id="btnConfirmTransfer">Sahkan Pindah</button>
       </div>
     </div>
   </div>
@@ -1611,8 +1878,8 @@
         <input type="text" id="inputBerhentiReason" value="Berhenti KAFA" />
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-soft" data-close="modalBerhentiMurid">Batal</button>
-        <button type="button" class="btn btn-rose" id="btnConfirmBerhenti">Sahkan Berhenti</button>
+        <button type="button" class="btn btn-outline" data-close="modalBerhentiMurid">Batal</button>
+        <button type="button" class="btn btn-amber" id="btnConfirmBerhenti">Sahkan Berhenti</button>
       </div>
     </div>
   </div>
@@ -1634,7 +1901,7 @@
     <div class="modal-box">
       <div class="modal-handle"></div>
       <div class="modal-title">✏️ Tetapkan / Tukar Guru Kelas</div>
-      <p id="editClassTeacherClassLabel" style="font-size:0.86rem; font-weight:800; color:#2e1065; margin-bottom:10px;"></p>
+      <p id="editClassTeacherClassLabel" style="font-size:0.86rem; font-weight:800; color:var(--purple-950); margin-bottom:10px;"></p>
       <div class="form-group">
         <label>Pilih daripada Senarai Guru KAFA</label>
         <select id="selectClassTeacherPreset"></select>
@@ -1644,7 +1911,7 @@
         <input type="text" id="inputClassTeacherCustom" placeholder="Contoh: USTAZAH FARAHWAHIDA" />
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-soft" data-close="modalEditClassTeacher">Batal</button>
+        <button type="button" class="btn btn-outline" data-close="modalEditClassTeacher">Batal</button>
         <button type="button" class="btn btn-primary" id="btnSaveClassTeacher">Simpan</button>
       </div>
     </div>
@@ -1691,7 +1958,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-danger hidden" id="btnDeleteSpecialHolidayModal">🗑️ Padam</button>
-        <button type="button" class="btn btn-soft" data-close="modalSpecialHoliday">Batal</button>
+        <button type="button" class="btn btn-outline" data-close="modalSpecialHoliday">Batal</button>
         <button type="button" class="btn btn-primary" id="btnSaveSpecialHoliday">Simpan</button>
       </div>
     </div>
@@ -1699,7 +1966,7 @@
 
   <!-- AREA CETAKAN RASMI A4 -->
   <div id="print-area">
-    <div class="print-header" style="flex-direction:column; text-align:center; gap:4px;">
+    <div class="print-header">
       <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin:0 auto;">
         <div class="print-crest" id="printJataContainer"></div>
         <div class="print-crest" id="printCrestContainer"></div>
@@ -1756,7 +2023,7 @@
         upkkCode: "C04075",
         headTeacher: "USTAZAH ASMAA BINTI SHAFIE",
         portalHeading: "PORTAL KEHADIRAN GURU DAN MURID",
-        kafaWeekdays: [1, 2, 4] // Isnin, Selasa, Khamis
+        kafaWeekdays: [1, 2, 4]
       };
 
       const DEFAULT_GURU_LIST = [
@@ -1857,6 +2124,17 @@
         return days[new Date(y, m - 1, d).getDay()];
       }
 
+      let memoryStorageFallback = {};
+      function safeGetItem(k) {
+        try { return window.localStorage ? window.localStorage.getItem(k) : (memoryStorageFallback[k] || null); }
+        catch (e) { return memoryStorageFallback[k] || null; }
+      }
+      function safeSetItem(k, v) {
+        memoryStorageFallback[k] = v;
+        try { if (window.localStorage) window.localStorage.setItem(k, v); }
+        catch (e) {}
+      }
+
       function getDefaultState() {
         return {
           customLogo: "",
@@ -1872,16 +2150,7 @@
       }
 
       function loadState() {
-        const legacyKeys = [
-          STORAGE_KEY,
-          "kafa_skss_kehadiran_v9",
-          "kafa_skss_kehadiran_v8",
-          "kafa_skss_kehadiran_v7",
-          "kafa_skss_kehadiran_v6",
-          "kafa_skss_kehadiran_v5",
-          "kafa_skss_kehadiran_v4",
-          "kafa_skss_kehadiran_v3"
-        ];
+        const legacyKeys = [STORAGE_KEY, "kafa_skss_kehadiran_v9", "kafa_skss_kehadiran_v8", "kafa_skss_kehadiran_v7"];
         try {
           let raw = null;
           for (const k of legacyKeys) {
@@ -1897,7 +2166,6 @@
             if (!Array.isArray(parsed.classes) || !parsed.classes.length) {
               parsed.classes = JSON.parse(JSON.stringify(DEFAULT_CLASSES));
             } else {
-              // Ensure classes are objects {name, teacher}
               parsed.classes = parsed.classes.map(c => typeof c === "string" ? { name: c, teacher: "" } : c);
             }
             if (!Array.isArray(parsed.muridList) || !parsed.muridList.length) {
@@ -1911,6 +2179,9 @@
               parsed.schoolInfo = JSON.parse(JSON.stringify(DEFAULT_SCHOOL_INFO));
             } else {
               parsed.schoolInfo = Object.assign({}, DEFAULT_SCHOOL_INFO, parsed.schoolInfo);
+              if (parsed.schoolInfo.jawiName === "كافا سكوله كبغساءن سوغاي سوي") {
+                parsed.schoolInfo.jawiName = DEFAULT_SCHOOL_INFO.jawiName;
+              }
               if (!Array.isArray(parsed.schoolInfo.kafaWeekdays) || !parsed.schoolInfo.kafaWeekdays.length) {
                 parsed.schoolInfo.kafaWeekdays = [1, 2, 4];
               }
@@ -1930,22 +2201,13 @@
       let currentTab = "guru";
       let currentDate = getTodayISO();
       let selectedClass = state.classes[0] ? state.classes[0].name : "3 SYAFIE";
+      let selectedGuruStatusFilter = "SEMUA";
       let selectedStudentStatusFilter = "SEMUA";
       let selectedAlphaFilter = "SEMUA";
       let selectedStudentIds = new Set();
       let pendingTransferIds = [];
       let pendingBerhentiIds = [];
 
-      let memoryStorageFallback = {};
-      function safeGetItem(k) {
-        try { return window.localStorage ? window.localStorage.getItem(k) : (memoryStorageFallback[k] || null); }
-        catch (e) { return memoryStorageFallback[k] || null; }
-      }
-      function safeSetItem(k, v) {
-        memoryStorageFallback[k] = v;
-        try { if (window.localStorage) window.localStorage.setItem(k, v); }
-        catch (e) { /* Ignore sandboxed iframe localStorage SecurityError */ }
-      }
       function saveState() {
         safeSetItem(STORAGE_KEY, JSON.stringify(state));
       }
@@ -1986,7 +2248,6 @@
         if (elHead) elHead.textContent = info.headTeacher || "-";
         if (elHeading) elHeading.textContent = info.portalHeading || DEFAULT_SCHOOL_INFO.portalHeading;
 
-        // Update print header & signature
         const pJawi = document.getElementById("printSchoolJawi");
         const pName = document.getElementById("printSchoolName");
         const pMeta = document.getElementById("printSchoolMeta");
@@ -2058,7 +2319,7 @@
         const info = classifyDate(currentDate);
         const banner = document.getElementById("dayStatusBanner");
         const badge = document.getElementById("dayStatusBadge");
-        banner.className = "session-status-strip";
+        banner.className = "session-pill-status";
 
         if (info.type === "non_kafa") banner.classList.add("non-kafa");
         else if (info.type !== "school_day") banner.classList.add("holiday");
@@ -2104,6 +2365,9 @@
 
       function updateStats() {
         const dayRec = getDayRecord(currentDate);
+        document.getElementById("guruCountHeader").textContent = state.guruList.length;
+        document.getElementById("navGuruCount").textContent = state.guruList.length;
+
         if (currentTab !== "murid") {
           const list = state.guruList;
           let hadir = 0, sakit = 0, crk = 0, rasmi = 0;
@@ -2115,7 +2379,7 @@
             else if (st === "rasmi") rasmi++;
           });
           document.getElementById("statTotal").textContent = list.length;
-          document.getElementById("statLabelTotal").textContent = "Guru";
+          document.getElementById("statLabelTotal").textContent = "Jumlah Guru";
           document.getElementById("statHadir").textContent = hadir;
           document.getElementById("statLabelHadir").textContent = "Hadir";
           document.getElementById("statSakit").textContent = sakit;
@@ -2136,7 +2400,7 @@
             else if (st === "tidak_hadir") tidak++;
           });
           document.getElementById("statTotal").textContent = list.length;
-          document.getElementById("statLabelTotal").textContent = selectedClass === "SEMUA" ? "Murid" : selectedClass;
+          document.getElementById("statLabelTotal").textContent = selectedClass === "SEMUA" ? "Jumlah Murid" : selectedClass;
           document.getElementById("statHadir").textContent = hadir;
           document.getElementById("statLabelHadir").textContent = "Hadir";
           document.getElementById("statSakit").textContent = sakit;
@@ -2148,16 +2412,26 @@
         }
       }
 
-      /* SENARAI GURU (BARIS SEBARIS + 4 BUTANG TANPA LAMBAT) */
+      /* ============================================================
+         DIREKTORI GURU: SUSUN ATUR NAMA KEMAS & BUTANG STRATEGIK
+         ============================================================ */
       function renderGuruList() {
         const container = document.getElementById("guruListContainer");
         const query = document.getElementById("searchGuru").value.trim().toLowerCase();
         const dayRec = getDayRecord(currentDate);
         const yearStr = String(state.sessionYear || currentDate.split("-")[0]);
 
-        const filtered = state.guruList.filter(g => g.name.toLowerCase().includes(query));
+        const filtered = state.guruList.filter(g => {
+          const matchText = g.name.toLowerCase().includes(query) || (g.role || "").toLowerCase().includes(query);
+          const st = dayRec.guru[g.id]?.status || "";
+          let matchStatus = true;
+          if (selectedGuruStatusFilter === "BELUM") matchStatus = st === "";
+          else if (selectedGuruStatusFilter !== "SEMUA") matchStatus = st === selectedGuruStatusFilter;
+          return matchText && matchStatus;
+        });
+
         if (!filtered.length) {
-          container.innerHTML = `<div style="text-align:center; padding:24px; color:#6b7280;">Tiada rekod guru ditemui.</div>`;
+          container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--ink-500); font-weight:600;">Tiada rekod guru ditemui dalam tapisan semasa.</div>`;
           updateStats();
           return;
         }
@@ -2167,45 +2441,52 @@
           const st = rec.status || "";
           const stInfo = GURU_STATUS[st];
           const badgeHtml = stInfo
-            ? `<span class="status-badge ${stInfo.badge}">${stInfo.label}</span>`
-            : `<span class="status-badge badge-none">Belum</span>`;
-          const timeStr = rec.time ? `🕒 ${rec.time}` : "";
+            ? `<span class="status-pill ${stInfo.badge}">${stInfo.label}</span>`
+            : `<span class="status-pill badge-none">Belum</span>`;
+          const timeHtml = rec.time ? `<span class="time-tag">🕒 ${rec.time}</span>` : "";
           const leave = getTeacherLeaveStats(guru, yearStr);
 
           return `
-            <div class="record-card ${st ? `status-${st}` : ""}" data-id="${guru.id}">
-              <div class="single-line-header">
-                <span class="person-num">${idx + 1}</span>
-                <div class="person-name-inline" title="${escapeHtml(guru.name)}">${escapeHtml(guru.name)}</div>
-                ${badgeHtml}
-                <button type="button" class="btn-icon-sq" title="Padam Guru" data-action="delete-guru" data-id="${guru.id}">🗑️</button>
-              </div>
-
-              <div class="guru-sub-inline">
-                <div class="leave-mini-badges">
-                  <span class="mini-badge ${leave.remSakit <= 3 ? 'sakit-low' : 'sakit-ok'}">Sakit: ${leave.usedSakit}/15 (Baki ${leave.remSakit})</span>
-                  <span class="mini-badge ${leave.remCrk <= 2 ? 'crk-low' : 'crk-ok'}">CRK: ${leave.usedCrk}/7 (Baki ${leave.remCrk})</span>
+            <div class="person-card ${st ? `status-${st}` : ""}" data-id="${guru.id}">
+              <div class="person-card-top">
+                <div class="person-identity">
+                  <div class="index-avatar">${idx + 1}</div>
+                  <div class="person-details-stack">
+                    <div class="person-fullname">${escapeHtml(guru.name)}</div>
+                    <div class="person-role-line">
+                      <span class="role-tag">${escapeHtml(guru.role || "Guru KAFA")}</span>
+                      ${timeHtml}
+                    </div>
+                  </div>
                 </div>
-                <span style="font-weight:700; white-space:nowrap;">${timeStr}</span>
+                <div class="person-card-meta-right">
+                  ${badgeHtml}
+                  <button type="button" class="btn-card-action" title="Edit Profil / Padam Guru" data-action="edit-guru-profile" data-id="${guru.id}">✏️</button>
+                </div>
               </div>
 
-              <div class="status-btn-row-4">
-                <button type="button" class="st-btn ${st === 'hadir' ? 'active-hadir' : ''}" data-action="status" data-type="guru" data-id="${guru.id}" data-status="hadir">
-                  <span class="st-ico">✅</span><span class="st-txt">Hadir</span>
+              <div class="leave-quota-strip">
+                <span class="quota-chip ${leave.remSakit <= 3 ? 'sakit-low' : 'sakit-ok'}">🏥 Sakit: ${leave.usedSakit}/15 (Baki ${leave.remSakit})</span>
+                <span class="quota-chip ${leave.remCrk <= 2 ? 'crk-low' : 'crk-ok'}">🏖️ CRK: ${leave.usedCrk}/7 (Baki ${leave.remCrk})</span>
+              </div>
+
+              <div class="segmented-status-bar">
+                <button type="button" class="seg-btn ${st === 'hadir' ? 'active-hadir' : ''}" data-action="status" data-type="guru" data-id="${guru.id}" data-status="hadir">
+                  <span>✅</span><span>Hadir</span>
                 </button>
-                <button type="button" class="st-btn ${st === 'cuti_sakit' ? 'active-cuti_sakit' : ''}" data-action="status" data-type="guru" data-id="${guru.id}" data-status="cuti_sakit">
-                  <span class="st-ico">🏥</span><span class="st-txt">Sakit</span>
+                <button type="button" class="seg-btn ${st === 'cuti_sakit' ? 'active-cuti_sakit' : ''}" data-action="status" data-type="guru" data-id="${guru.id}" data-status="cuti_sakit">
+                  <span>🏥</span><span>Sakit</span>
                 </button>
-                <button type="button" class="st-btn ${st === 'cuti_crk' ? 'active-cuti_crk' : ''}" data-action="status" data-type="guru" data-id="${guru.id}" data-status="cuti_crk">
-                  <span class="st-ico">🏖️</span><span class="st-txt">CRK</span>
+                <button type="button" class="seg-btn ${st === 'cuti_crk' ? 'active-cuti_crk' : ''}" data-action="status" data-type="guru" data-id="${guru.id}" data-status="cuti_crk">
+                  <span>🏖️</span><span>CRK</span>
                 </button>
-                <button type="button" class="st-btn ${st === 'rasmi' ? 'active-rasmi' : ''}" data-action="status" data-type="guru" data-id="${guru.id}" data-status="rasmi">
-                  <span class="st-ico">👑</span><span class="st-txt">Rasmi</span>
+                <button type="button" class="seg-btn ${st === 'rasmi' ? 'active-rasmi' : ''}" data-action="status" data-type="guru" data-id="${guru.id}" data-status="rasmi">
+                  <span>👑</span><span>Rasmi</span>
                 </button>
               </div>
 
-              <div class="card-note-row">
-                <input type="text" class="note-input" placeholder="Catatan / No. MC..." value="${escapeHtml(rec.note || '')}" data-action="note" data-type="guru" data-id="${guru.id}" />
+              <div class="note-field-wrap">
+                <input type="text" class="note-input" placeholder="Catatan rasmi / No. rujukan MC..." value="${escapeHtml(rec.note || '')}" data-action="note" data-type="guru" data-id="${guru.id}" />
               </div>
             </div>
           `;
@@ -2223,10 +2504,13 @@
           const leave = getTeacherLeaveStats(guru, yearStr);
           return `
             <tr>
-              <td><strong>${idx + 1}. ${escapeHtml(guru.name)}</strong></td>
-              <td><span class="mini-badge ${leave.remSakit <= 3 ? 'sakit-low' : 'sakit-ok'}">${leave.usedSakit}/15 (Baki ${leave.remSakit})</span></td>
-              <td><span class="mini-badge ${leave.remCrk <= 2 ? 'crk-low' : 'crk-ok'}">${leave.usedCrk}/7 (Baki ${leave.remCrk})</span></td>
-              <td><button type="button" class="btn btn-soft" style="padding:4px 8px; min-height:32px; font-size:0.72rem;" data-action="adjust-leave" data-id="${guru.id}">⚙️</button></td>
+              <td>
+                <div style="font-weight:800; color:var(--ink-900);">${idx + 1}. ${escapeHtml(guru.name)}</div>
+                <div style="font-size:0.7rem; color:var(--ink-500); font-weight:600;">${escapeHtml(guru.role || "Guru KAFA")}</div>
+              </td>
+              <td><span class="quota-chip ${leave.remSakit <= 3 ? 'sakit-low' : 'sakit-ok'}">${leave.usedSakit}/15 (Baki ${leave.remSakit})</span></td>
+              <td><span class="quota-chip ${leave.remCrk <= 2 ? 'crk-low' : 'crk-ok'}">${leave.usedCrk}/7 (Baki ${leave.remCrk})</span></td>
+              <td><button type="button" class="btn btn-outline" style="padding:4px 9px; min-height:32px; font-size:0.72rem;" data-action="adjust-leave" data-id="${guru.id}">⚙️</button></td>
             </tr>
           `;
         }).join("");
@@ -2326,7 +2610,9 @@
         }
       }
 
-      /* SENARAI MURID (BARIS SEBARIS + 4 BUTANG TANPA LAMBAT) */
+      /* ============================================================
+         DIREKTORI MURID: SUSUN ATUR NAMA KEMAS & BUTANG STRATEGIK
+         ============================================================ */
       function renderMuridList() {
         renderClassControls();
         const container = document.getElementById("muridListContainer");
@@ -2336,7 +2622,7 @@
         updateBulkSelectionUI(filtered);
 
         if (!filtered.length) {
-          container.innerHTML = `<div style="text-align:center; padding:24px; color:#6b7280;">Tiada pelajar aktif dalam tapisan ini.</div>`;
+          container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--ink-500); font-weight:600;">Tiada pelajar aktif dalam tapisan semasa.</div>`;
           updateStats();
           return;
         }
@@ -2347,39 +2633,44 @@
           const stInfo = MURID_STATUS[st];
           const isSelected = selectedStudentIds.has(murid.id);
           const badgeHtml = stInfo
-            ? `<span class="status-badge ${stInfo.badge}">${stInfo.label}</span>`
-            : `<span class="status-badge badge-none">Belum</span>`;
-          const classTag = selectedClass === "SEMUA"
-            ? `<span class="status-badge" style="background:#fef9c3; color:#854d0e; border:1px solid #eab308;">${escapeHtml(murid.kelas)}</span>`
-            : "";
+            ? `<span class="status-pill ${stInfo.badge}">${stInfo.label}</span>`
+            : `<span class="status-pill badge-none">Belum</span>`;
 
           return `
-            <div class="record-card ${st ? `status-${st}` : ""} ${isSelected ? "selected-card" : ""}" data-id="${murid.id}">
-              <div class="single-line-header">
-                <input type="checkbox" class="bulk-checkbox student-select-chk" data-id="${murid.id}" ${isSelected ? "checked" : ""} aria-label="Pilih ${escapeHtml(murid.name)}" />
-                <span class="person-num">${idx + 1}</span>
-                <div class="person-name-inline" title="${escapeHtml(murid.name)}">${escapeHtml(murid.name)}</div>
-                ${classTag}
-                ${badgeHtml}
-                <button type="button" class="btn-icon-sq" title="Pindah Kelas / Berhenti" data-action="open-single-menu" data-id="${murid.id}">⋮</button>
+            <div class="person-card ${st ? `status-${st}` : ""} ${isSelected ? "selected-card" : ""}" data-id="${murid.id}">
+              <div class="person-card-top">
+                <div class="person-identity">
+                  <input type="checkbox" class="bulk-checkbox student-select-chk" style="margin-top:8px;" data-id="${murid.id}" ${isSelected ? "checked" : ""} aria-label="Pilih ${escapeHtml(murid.name)}" />
+                  <div class="index-avatar">${idx + 1}</div>
+                  <div class="person-details-stack">
+                    <div class="person-fullname">${escapeHtml(murid.name)}</div>
+                    <div class="person-role-line">
+                      <span class="role-tag">🏫 ${escapeHtml(murid.kelas)}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="person-card-meta-right">
+                  ${badgeHtml}
+                  <button type="button" class="btn-card-action" title="Pindah Kelas / Berhenti" data-action="open-single-menu" data-id="${murid.id}">⋮</button>
+                </div>
               </div>
 
-              <div class="status-btn-row-4">
-                <button type="button" class="st-btn ${st === 'hadir' ? 'active-hadir' : ''}" data-action="status" data-type="murid" data-id="${murid.id}" data-status="hadir">
-                  <span class="st-ico">✅</span><span class="st-txt">Hadir</span>
+              <div class="segmented-status-bar">
+                <button type="button" class="seg-btn ${st === 'hadir' ? 'active-hadir' : ''}" data-action="status" data-type="murid" data-id="${murid.id}" data-status="hadir">
+                  <span>✅</span><span>Hadir</span>
                 </button>
-                <button type="button" class="st-btn ${st === 'urusan_keluarga' ? 'active-urusan_keluarga' : ''}" data-action="status" data-type="murid" data-id="${murid.id}" data-status="urusan_keluarga">
-                  <span class="st-ico">👨‍👩‍👧‍👦</span><span class="st-txt">Keluarga</span>
+                <button type="button" class="seg-btn ${st === 'urusan_keluarga' ? 'active-urusan_keluarga' : ''}" data-action="status" data-type="murid" data-id="${murid.id}" data-status="urusan_keluarga">
+                  <span>👨‍👩‍👧‍👦</span><span>Keluarga</span>
                 </button>
-                <button type="button" class="st-btn ${st === 'sakit' ? 'active-sakit' : ''}" data-action="status" data-type="murid" data-id="${murid.id}" data-status="sakit">
-                  <span class="st-ico">🤒</span><span class="st-txt">Sakit</span>
+                <button type="button" class="seg-btn ${st === 'sakit' ? 'active-sakit' : ''}" data-action="status" data-type="murid" data-id="${murid.id}" data-status="sakit">
+                  <span>🤒</span><span>Sakit</span>
                 </button>
-                <button type="button" class="st-btn ${st === 'tidak_hadir' ? 'active-tidak_hadir' : ''}" data-action="status" data-type="murid" data-id="${murid.id}" data-status="tidak_hadir">
-                  <span class="st-ico">❌</span><span class="st-txt">T. Hadir</span>
+                <button type="button" class="seg-btn ${st === 'tidak_hadir' ? 'active-tidak_hadir' : ''}" data-action="status" data-type="murid" data-id="${murid.id}" data-status="tidak_hadir">
+                  <span>❌</span><span>T. Hadir</span>
                 </button>
               </div>
 
-              <div class="card-note-row">
+              <div class="note-field-wrap">
                 <input type="text" class="note-input" placeholder="Catatan ringkas..." value="${escapeHtml(rec.note || '')}" data-action="note" data-type="murid" data-id="${murid.id}" />
               </div>
             </div>
@@ -2415,24 +2706,24 @@
         }
 
         document.getElementById("calSummaryGrid").innerHTML = `
-          <div class="cal-sum-card" style="background:#f3e8ff; border-color:#c084fc;">
+          <div class="cal-sum-card">
             <h4>Hari Sekolah KAFA (${year})</h4>
             <div class="num">${totalKafaActiveDays} Hari</div>
             <div class="sub">~${(totalKafaActiveDays / 3).toFixed(1)} Minggu</div>
           </div>
-          <div class="cal-sum-card" style="background:#fef9c3; border-color:#facc15;">
-            <h4 style="color:#854d0e;">Pecahan Hari</h4>
-            <div class="num" style="font-size:0.95rem; color:#78350f;">Isn:${totalIsnin} • Sel:${totalSelasa} • Kha:${totalKhamis}</div>
-            <div class="sub">3 hari seminggu</div>
+          <div class="cal-sum-card">
+            <h4>Pecahan Hari</h4>
+            <div class="num" style="font-size:0.95rem;">Isn:${totalIsnin} • Sel:${totalSelasa} • Kha:${totalKhamis}</div>
+            <div class="sub">Jadual mingguan KAFA</div>
           </div>
-          <div class="cal-sum-card" style="background:#ede9fe; border-color:#a78bfa;">
+          <div class="cal-sum-card">
             <h4>Cuti Khas Sekolah</h4>
             <div class="num">${(state.specialHolidays || []).filter(s => s.date.startsWith(String(year))).length} Rekod</div>
             <div class="sub">${totalSpecialOnKafa} hari KAFA</div>
           </div>
-          <div class="cal-sum-card" style="background:#fef3c7; border-color:#f59e0b;">
-            <h4 style="color:#854d0e;">Kumpulan Negeri</h4>
-            <div class="num" style="color:#78350f; font-size:1rem;">Kumpulan B</div>
+          <div class="cal-sum-card">
+            <h4>Kumpulan Negeri</h4>
+            <div class="num" style="font-size:1rem;">Kumpulan B</div>
             <div class="sub">Pahang (SK Sungai Soi)</div>
           </div>
         `;
@@ -2440,14 +2731,14 @@
         const specialBody = document.getElementById("specialHolidaysTableBody");
         const yearSpecials = (state.specialHolidays || []).filter(s => s.date.startsWith(String(year))).sort((a, b) => a.date.localeCompare(b.date));
         if (!yearSpecials.length) {
-          specialBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#6b7280;">Tiada Cuti Khas direkodkan untuk tahun ${year}.</td></tr>`;
+          specialBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--ink-500);">Tiada Cuti Khas direkodkan untuk tahun ${year}.</td></tr>`;
         } else {
           specialBody.innerHTML = yearSpecials.map(item => `
             <tr>
-              <td><strong>${item.date}</strong><br><small>${getMalayDayName(item.date)}</small></td>
-              <td><strong>${escapeHtml(item.title)}</strong>${item.note ? `<br><small style="color:#6b7280;">${escapeHtml(item.note)}</small>` : ""}</td>
+              <td><strong>${item.date}</strong><br><small style="color:var(--ink-500);">${getMalayDayName(item.date)}</small></td>
+              <td><strong>${escapeHtml(item.title)}</strong>${item.note ? `<br><small style="color:var(--ink-500);">${escapeHtml(item.note)}</small>` : ""}</td>
               <td>
-                <button type="button" class="btn btn-soft" style="padding:4px 7px; min-height:32px; font-size:0.72rem;" data-action="edit-special-holiday" data-date="${item.date}">✏️</button>
+                <button type="button" class="btn btn-outline" style="padding:4px 7px; min-height:32px; font-size:0.72rem;" data-action="edit-special-holiday" data-date="${item.date}">✏️</button>
                 <button type="button" class="btn btn-danger" style="padding:4px 7px; min-height:32px; font-size:0.72rem;" data-action="delete-special-holiday" data-date="${item.date}">🗑️</button>
               </td>
             </tr>
@@ -2465,10 +2756,10 @@
               if (classifyDate(iso).type === "school_day") kafaCount++;
               cur.setDate(cur.getDate() + 1);
             }
-            return `<tr><td><strong>${t.name}</strong></td><td>${t.start} - ${t.end}</td><td><strong style="color:#5b21b6;">${kafaCount} hari</strong></td></tr>`;
+            return `<tr><td><strong>${t.name}</strong></td><td>${t.start} - ${t.end}</td><td><strong style="color:var(--purple-800);">${kafaCount} hari</strong></td></tr>`;
           }).join("");
         } else {
-          termBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#6b7280;">Kalendar sesi ${year} disusun mengikut hari KAFA (Isnin, Selasa &amp; Khamis).</td></tr>`;
+          termBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--ink-500);">Kalendar sesi ${year} disusun mengikut hari persekolahan KAFA yang ditetapkan.</td></tr>`;
         }
 
         const monthsGrid = document.getElementById("calMonthsGrid");
@@ -2800,14 +3091,14 @@
         const list = getBerhentiStudents();
         const container = document.getElementById("berhentiArchiveList");
         if (!list.length) {
-          container.innerHTML = `<div style="text-align:center; padding:20px; color:#6b7280;">Tiada rekod pelajar berhenti.</div>`;
+          container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--ink-500);">Tiada rekod pelajar berhenti.</div>`;
           return;
         }
         container.innerHTML = list.map((m, idx) => `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px; border:1px solid #f59e0b; background:#fefce8; border-radius:10px;">
             <div>
-              <div style="font-weight:800; font-size:0.84rem; color:#2e1065;">${idx + 1}. ${escapeHtml(m.name)}</div>
-              <div style="font-size:0.74rem; color:#6b7280;">${escapeHtml(m.kelas)} • ${escapeHtml(m.berhentiDate || "-")} (${escapeHtml(m.berhentiReason || "-")})</div>
+              <div style="font-weight:800; font-size:0.84rem; color:var(--purple-950);">${idx + 1}. ${escapeHtml(m.name)}</div>
+              <div style="font-size:0.74rem; color:var(--ink-500);">${escapeHtml(m.kelas)} • ${escapeHtml(m.berhentiDate || "-")} (${escapeHtml(m.berhentiReason || "-")})</div>
             </div>
             <button type="button" class="btn btn-primary" style="padding:5px 10px; min-height:34px; font-size:0.75rem;" data-action="restore-berhenti" data-id="${m.id}">↺ Pulih</button>
           </div>
@@ -2820,10 +3111,10 @@
         box.innerHTML = state.classes.map(clsObj => {
           const count = activeStudents.filter(m => m.kelas === clsObj.name).length;
           return `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:#faf5ff; border-radius:9px; border:1px solid #d8b4fe; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:var(--bg-subtle); border-radius:9px; border:1px solid var(--line-soft); gap:8px;">
               <div>
-                <div style="font-weight:800; font-size:0.84rem; color:#2e1065;">${escapeHtml(clsObj.name)} (${count})</div>
-                <div style="font-size:0.74rem; color:#6d28d9;">${escapeHtml(clsObj.teacher || "Tiada guru kelas")}</div>
+                <div style="font-weight:800; font-size:0.84rem; color:var(--purple-950);">${escapeHtml(clsObj.name)} (${count})</div>
+                <div style="font-size:0.74rem; color:var(--purple-700);">${escapeHtml(clsObj.teacher || "Tiada guru kelas")}</div>
               </div>
               <button type="button" class="btn btn-danger" style="padding:4px 8px; min-height:32px; font-size:0.74rem;" data-action="delete-class" data-class="${escapeHtml(clsObj.name)}">Padam</button>
             </div>
@@ -2945,7 +3236,6 @@
           const val = Number(document.getElementById("inputSessionYear").value);
           if (!val || val < 2020 || val > 2050) return showToast("⚠️ Sila masukkan tahun yang sah.");
           state.sessionYear = val;
-          // Laraskan tahun pada dateInput jika berbeza
           const parts = currentDate.split("-");
           if (parts.length === 3) {
             currentDate = `${val}-${parts[1]}-${parts[2]}`;
@@ -3026,6 +3316,16 @@
         document.getElementById("searchGuru").addEventListener("input", renderGuruList);
         document.getElementById("searchMurid").addEventListener("input", renderMuridList);
 
+        document.getElementById("guruStatusFilterBar").addEventListener("click", (e) => {
+          const chip = e.target.closest(".filter-pill");
+          if (chip) {
+            selectedGuruStatusFilter = chip.getAttribute("data-gfilter");
+            document.querySelectorAll("#guruStatusFilterBar .filter-pill").forEach(c => c.classList.remove("active"));
+            chip.classList.add("active");
+            renderGuruList();
+          }
+        });
+
         document.getElementById("btnMarkAllGuru").addEventListener("click", () => markAllPresent("guru"));
         document.getElementById("btnMarkAllMurid").addEventListener("click", () => markAllPresent("murid"));
 
@@ -3055,6 +3355,36 @@
           renderGuruList();
           renderLeaveSummaryTable();
           showToast(`✅ ${lines.length} guru ditambah.`);
+        });
+
+        // Edit Profil Guru Individu
+        document.getElementById("btnSaveGuruProfile").addEventListener("click", () => {
+          const gid = document.getElementById("editGuruId").value;
+          const newName = document.getElementById("editGuruNameInput").value.trim();
+          const newRole = document.getElementById("editGuruRoleInput").value.trim() || "Guru KAFA";
+          if (!newName) return showToast("⚠️ Nama guru tidak boleh kosong.");
+          const guru = state.guruList.find(g => g.id === gid);
+          if (guru) {
+            guru.name = newName.toUpperCase();
+            guru.role = newRole;
+            saveState();
+            closeModal("modalEditGuruProfile");
+            renderGuruList();
+            renderLeaveSummaryTable();
+            showToast("✅ Maklumat guru dikemas kini.");
+          }
+        });
+
+        document.getElementById("btnDeleteGuruFromModal").addEventListener("click", () => {
+          const gid = document.getElementById("editGuruId").value;
+          if (confirm("Padam guru ini daripada senarai?")) {
+            state.guruList = state.guruList.filter(g => g.id !== gid);
+            saveState();
+            closeModal("modalEditGuruProfile");
+            renderGuruList();
+            renderLeaveSummaryTable();
+            showToast("🗑️ Rekod guru dipadam.");
+          }
         });
 
         document.getElementById("btnSaveAdjustLeave").addEventListener("click", () => {
@@ -3097,10 +3427,10 @@
         });
 
         document.getElementById("studentStatusFilterBar").addEventListener("click", (e) => {
-          const chip = e.target.closest(".sf-chip");
+          const chip = e.target.closest(".filter-pill");
           if (chip) {
             selectedStudentStatusFilter = chip.getAttribute("data-sfilter");
-            document.querySelectorAll("#studentStatusFilterBar .sf-chip").forEach(c => c.classList.remove("active"));
+            document.querySelectorAll("#studentStatusFilterBar .filter-pill").forEach(c => c.classList.remove("active"));
             chip.classList.add("active");
             renderMuridList();
           }
@@ -3292,13 +3622,14 @@
 
           if (action === "status") {
             setAttendanceStatus(btn.getAttribute("data-type"), btn.getAttribute("data-id"), btn.getAttribute("data-status"));
-          } else if (action === "delete-guru") {
+          } else if (action === "edit-guru-profile") {
             const id = btn.getAttribute("data-id");
-            if (confirm("Padam guru ini?")) {
-              state.guruList = state.guruList.filter(g => g.id !== id);
-              saveState();
-              renderGuruList();
-              renderLeaveSummaryTable();
+            const guru = state.guruList.find(g => g.id === id);
+            if (guru) {
+              document.getElementById("editGuruId").value = guru.id;
+              document.getElementById("editGuruNameInput").value = guru.name;
+              document.getElementById("editGuruRoleInput").value = guru.role || "Guru KAFA";
+              openModal("modalEditGuruProfile");
             }
           } else if (action === "open-single-menu") {
             const id = btn.getAttribute("data-id");
