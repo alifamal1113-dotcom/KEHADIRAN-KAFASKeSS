@@ -1233,6 +1233,325 @@
     .toast.show { transform: translateX(-50%) translateY(0); }
     .hidden { display: none !important; }
 
+
+    /* ============================================================
+       MOBILE-FIRST RESPONSIVE OPTIMIZATION (MESRA TELEFON PINTAR)
+       ============================================================ */
+    @media (max-width: 767px) {
+      .workspace-shell {
+        padding: 0 8px;
+        margin-top: -20px;
+      }
+
+      .hero-utility-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .utility-group {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .pill-action, .pill-gold-cta {
+        min-height: 38px;
+        font-size: 0.76rem;
+        padding: 6px 12px;
+      }
+
+      .command-card {
+        padding: 10px;
+      }
+
+      .command-left {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+
+      .date-picker-pill {
+        width: 100%;
+        justify-content: space-between;
+        min-height: 44px;
+      }
+
+      .date-picker-pill input[type="date"] {
+        font-size: 16px;
+        flex: 1;
+        text-align: right;
+      }
+
+      .session-pill-status {
+        width: 100%;
+        min-height: 38px;
+        font-size: 0.78rem;
+      }
+
+      .command-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        gap: 8px;
+      }
+
+      .command-right .btn {
+        width: 100%;
+        min-height: 42px;
+        font-size: 0.8rem;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+      }
+
+      .kpi-grid .kpi-box:nth-child(1),
+      .kpi-grid .kpi-box:nth-child(2) {
+        grid-column: span 3;
+      }
+
+      .kpi-grid .kpi-box:nth-child(3),
+      .kpi-grid .kpi-box:nth-child(4),
+      .kpi-grid .kpi-box:nth-child(5) {
+        grid-column: span 2;
+      }
+
+      .kpi-num {
+        font-size: 1.24rem;
+      }
+
+      .workspace-panel {
+        padding: 12px 10px;
+        border-radius: 16px;
+      }
+
+      .panel-top-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .panel-actions-cluster {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        width: 100%;
+      }
+
+      .panel-actions-cluster .btn:first-child {
+        grid-column: span 2;
+      }
+
+      .panel-actions-cluster .btn {
+        min-height: 42px;
+        font-size: 0.8rem;
+      }
+
+      .search-input,
+      .class-select-box,
+      .note-input,
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        font-size: 16px !important; /* Halang auto-zoom pada iOS Safari */
+      }
+
+      .search-input {
+        min-height: 44px;
+      }
+
+      .filter-pill, .class-chip {
+        min-height: 36px;
+        padding: 6px 13px;
+        font-size: 0.78rem;
+      }
+
+      .alpha-btn {
+        min-width: 36px;
+        height: 36px;
+        font-size: 0.78rem;
+      }
+
+      .class-select-box {
+        min-height: 44px;
+      }
+
+      .class-selector-row .btn {
+        min-height: 44px;
+        padding: 8px 12px;
+      }
+
+      .class-meta-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        font-size: 0.8rem;
+      }
+
+      .bulk-toolbar {
+        flex-wrap: wrap;
+        padding: 8px 10px;
+      }
+
+      .bulk-toolbar .btn {
+        min-height: 38px;
+        padding: 6px 12px;
+      }
+
+      /* Paparan Kad Mesra Telefon Tanpa Skrol Melintang */
+      .corp-roster-table-wrap {
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      .corp-roster-table,
+      .corp-roster-table tbody {
+        display: block;
+        width: 100%;
+      }
+
+      .corp-roster-table thead {
+        display: none;
+      }
+
+      /* Kad Guru */
+      #guruListContainer .corp-roster-table tbody tr {
+        display: grid;
+        grid-template-columns: 1fr 44px;
+        gap: 8px;
+        background: #ffffff;
+        border: 1.5px solid var(--line-soft);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 10px;
+        box-shadow: var(--shadow-xs);
+        position: relative;
+      }
+
+      #guruListContainer .corp-roster-table tbody tr.status-hadir { border-left: 5px solid #16a34a; }
+      #guruListContainer .corp-roster-table tbody tr.status-cuti_sakit { border-left: 5px solid #ea580c; }
+      #guruListContainer .corp-roster-table tbody tr.status-cuti_crk { border-left: 5px solid #7c3aed; }
+      #guruListContainer .corp-roster-table tbody tr.status-rasmi { border-left: 5px solid #d97706; }
+
+      #guruListContainer .corp-roster-table td {
+        display: block;
+        padding: 0;
+        box-shadow: none !important;
+        max-width: 100%;
+        min-width: 0;
+      }
+
+      #guruListContainer .corp-roster-table td:nth-child(1) { grid-column: 1 / 2; }
+      #guruListContainer .corp-roster-table td:nth-child(4) { grid-column: 2 / 3; justify-self: end; }
+      #guruListContainer .corp-roster-table td:nth-child(2) { grid-column: 1 / -1; }
+      #guruListContainer .corp-roster-table td:nth-child(3) { grid-column: 1 / -1; }
+
+      .tbl-quota-stack {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tbl-quota-stack .quota-chip {
+        flex: 1;
+        font-size: 0.72rem;
+        padding: 5px 8px;
+      }
+
+      .tbl-quota-stack .quota-chip br { display: none; }
+
+      /* Kad Murid */
+      #muridListContainer .corp-roster-table tbody tr {
+        display: grid;
+        grid-template-columns: 28px 1fr 44px;
+        align-items: start;
+        gap: 8px;
+        background: #ffffff;
+        border: 1.5px solid var(--line-soft);
+        border-radius: 14px;
+        padding: 12px 10px;
+        margin-bottom: 10px;
+        box-shadow: var(--shadow-xs);
+      }
+
+      #muridListContainer .corp-roster-table tbody tr.status-hadir { border-left: 5px solid #16a34a; }
+      #muridListContainer .corp-roster-table tbody tr.status-sakit { border-left: 5px solid #ea580c; }
+      #muridListContainer .corp-roster-table tbody tr.status-urusan_keluarga { border-left: 5px solid #7c3aed; }
+      #muridListContainer .corp-roster-table tbody tr.status-tidak_hadir { border-left: 5px solid #db2777; }
+
+      #muridListContainer .corp-roster-table td {
+        display: block;
+        padding: 0;
+        box-shadow: none !important;
+        max-width: 100%;
+        min-width: 0;
+      }
+
+      #muridListContainer .corp-roster-table td:nth-child(1) { grid-column: 1 / 2; padding-top: 2px; }
+      #muridListContainer .corp-roster-table td:nth-child(2) { grid-column: 2 / 3; }
+      #muridListContainer .corp-roster-table td:nth-child(4) { grid-column: 3 / 4; justify-self: end; }
+      #muridListContainer .corp-roster-table td:nth-child(3) { grid-column: 1 / -1; }
+
+      .tbl-person-name {
+        font-size: 0.9rem;
+        line-height: 1.32;
+      }
+
+      .tbl-person-role {
+        font-size: 0.76rem;
+      }
+
+      .segmented-status-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        padding: 5px;
+      }
+
+      .seg-btn {
+        height: 42px;
+        font-size: 0.78rem;
+        border-radius: 8px;
+        gap: 5px;
+      }
+
+      .note-input {
+        height: 40px;
+        margin-top: 8px;
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+
+      .btn-card-action {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+
+      .bulk-checkbox {
+        width: 22px;
+        height: 22px;
+      }
+
+      .corp-bottom-nav {
+        padding: 6px 6px calc(8px + var(--safe-bottom)) 6px;
+      }
+
+      .nav-tab {
+        min-height: 54px;
+      }
+
+      .nav-tab .ico {
+        font-size: 1.25rem;
+      }
+
+      .nav-tab .lbl {
+        font-size: 0.73rem;
+      }
+    }
+
     /* ============================================================
        11. OFFICIAL A4 PRINT LAYOUT
        ============================================================ */
@@ -1292,8 +1611,8 @@
       </div>
 
       <div class="emblems-stage">
-        <div class="emblem-badge" id="jataContainer" title="Jata Negeri Pahang (Ketik untuk tukar)"></div>
         <div class="emblem-badge" id="crestContainer" title="Lambang KAFA SK Sungai Soi (Ketik untuk tukar)"></div>
+        <div class="emblem-badge" id="jataContainer" title="Jata Negeri Pahang (Ketik untuk tukar)"></div>
       </div>
       <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
       <input type="file" id="jataFileInput" accept="image/*" class="hidden" />
@@ -1935,8 +2254,8 @@
   <div id="print-area">
     <div class="print-header">
       <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin:0 auto;">
-        <div class="print-crest" id="printJataContainer"></div>
         <div class="print-crest" id="printCrestContainer"></div>
+        <div class="print-crest" id="printJataContainer"></div>
       </div>
       <div id="printSchoolJawi" style="font-size:13pt; font-weight:bold;">كافا سكوله كبڠساءن سوڠاي سوي</div>
       <h1 id="printSchoolName">KAFA SEKOLAH KEBANGSAAN SUNGAI SOI</h1>
