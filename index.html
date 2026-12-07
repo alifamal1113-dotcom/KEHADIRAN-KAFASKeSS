@@ -2452,9 +2452,24 @@
               parsed.classes = JSON.parse(JSON.stringify(DEFAULT_CLASSES));
             } else {
               parsed.classes = parsed.classes.map(c => typeof c === "string" ? { name: c, teacher: "" } : c);
+              DEFAULT_CLASSES.forEach(defCls => {
+                const found = parsed.classes.find(c => c.name === defCls.name);
+                if (!found) {
+                  parsed.classes.push(JSON.parse(JSON.stringify(defCls)));
+                } else if (!found.teacher && defCls.teacher) {
+                  found.teacher = defCls.teacher;
+                }
+              });
             }
             if (!Array.isArray(parsed.muridList) || !parsed.muridList.length) {
               parsed.muridList = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+            } else {
+              const existingIds = new Set(parsed.muridList.map(m => m.id));
+              DEFAULT_STUDENTS.forEach(defSt => {
+                if (!existingIds.has(defSt.id)) {
+                  parsed.muridList.push(JSON.parse(JSON.stringify(defSt)));
+                }
+              });
             }
             if (!parsed.records || typeof parsed.records !== "object") parsed.records = {};
             if (typeof parsed.customLogo !== "string") parsed.customLogo = "";
@@ -2464,7 +2479,7 @@
               parsed.schoolInfo = JSON.parse(JSON.stringify(DEFAULT_SCHOOL_INFO));
             } else {
               parsed.schoolInfo = Object.assign({}, DEFAULT_SCHOOL_INFO, parsed.schoolInfo);
-              if (parsed.schoolInfo.jawiName === "كافا سكوله كبغساءن سوغاي سوي") {
+              if (parsed.schoolInfo.jawiName === "كافا سكوله كبڠساءن سوغاي سوي") {
                 parsed.schoolInfo.jawiName = DEFAULT_SCHOOL_INFO.jawiName;
               }
               if (!Array.isArray(parsed.schoolInfo.kafaWeekdays) || !parsed.schoolInfo.kafaWeekdays.length) {
@@ -3633,9 +3648,10 @@
             state.guruList = JSON.parse(JSON.stringify(DEFAULT_GURU_LIST));
             state.classes = JSON.parse(JSON.stringify(DEFAULT_CLASSES));
             state.muridList = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
-            if (!state.specialHolidays || !state.specialHolidays.length) {
-              state.specialHolidays = JSON.parse(JSON.stringify(DEFAULT_SPECIAL_HOLIDAYS));
-            }
+            state.specialHolidays = JSON.parse(JSON.stringify(DEFAULT_SPECIAL_HOLIDAYS));
+            state.customJata = "";
+            state.customLogo = "";
+            sortClassesList();
             selectedClass = state.classes[0].name;
             selectedAlphaFilter = "SEMUA";
             selectedStudentIds.clear();
