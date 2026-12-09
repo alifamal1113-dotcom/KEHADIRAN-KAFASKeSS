@@ -2746,7 +2746,7 @@ function doPost(e) {
 
       const SYNC_URL_KEY = "kafa_skss_cloud_sync_url_v1";
       // Jika anda mahu pautan server terus auto-sambung tanpa parameter URL, tampal URL /exec di bawah:
-      const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwrbe3v_CA9tqM1nwcj-AzHUCxSwpnm_IVMnUX7yoUqoxllnLvHfYdxOGeNXd41HmgA/exec";
+      const DEFAULT_CLOUD_SYNC_URL = "";
 
       function getCloudSyncUrl() {
         try {
@@ -4578,6 +4578,59 @@ function doPost(e) {
         try { renderLeaveSummaryTable(); } catch (err) { console.error(err); }
         try { renderMuridList(); } catch (err) { console.error(err); }
       }
+
+      // Lapisan delegasi peristiwa global sandaran (menjamin semua butang & tab tetap bertindak balas)
+      document.addEventListener("click", function (e) {
+        try {
+          const tabBtn = e.target.closest("#tabGuru, #tabMurid, #tabKalendar, #tabBakiCuti");
+          if (tabBtn) {
+            const id = tabBtn.id;
+            if (id === "tabGuru") switchTab("guru");
+            else if (id === "tabMurid") switchTab("murid");
+            else if (id === "tabKalendar") switchTab("kalendar");
+            else if (id === "tabBakiCuti") switchTab("baki_cuti");
+            return;
+          }
+
+          const closeBtn = e.target.closest("[data-close]");
+          if (closeBtn) {
+            closeModal(closeBtn.getAttribute("data-close"));
+            return;
+          }
+
+          const triggerBtn = e.target.closest("#btnEditSessionYear, #btnCalEditYear, #btnLeaveEditYear, #heroBannerYearBtn, #btnOpenEditSchool, #btnOpenCloudSync, #btnOpenExportSheet, #btnQuickSyncBar, #btnQuickCopySyncLinkBar, #btnToday, #btnToggleSpecialHoliday");
+          if (triggerBtn) {
+            const tid = triggerBtn.id;
+            if (tid === "btnEditSessionYear" || tid === "btnCalEditYear" || tid === "btnLeaveEditYear" || tid === "heroBannerYearBtn") {
+              openSessionYearModal();
+            } else if (tid === "btnOpenEditSchool") {
+              openEditSchoolModal();
+            } else if (tid === "btnOpenCloudSync" && typeof openCloudSyncModal === "function") {
+              openCloudSyncModal();
+            } else if (tid === "btnOpenExportSheet") {
+              openModal("modalExportSheet");
+            } else if (tid === "btnQuickSyncBar" && typeof window.__kafaQuickSync === "function") {
+              window.__kafaQuickSync();
+            } else if (tid === "btnQuickCopySyncLinkBar" && typeof window.__kafaCopySyncLink === "function") {
+              window.__kafaCopySyncLink();
+            } else if (tid === "btnToday") {
+              currentDate = getTodayISO();
+              const di = document.getElementById("attendanceDate");
+              if (di) di.value = currentDate;
+              updateDayBanner();
+              renderGuruList();
+              renderMuridList();
+              renderLeaveSummaryTable();
+              if (currentTab === "kalendar") renderCalendarPanel();
+              showToast("📅 Tarikh hari ini.");
+            } else if (tid === "btnToggleSpecialHoliday") {
+              openSpecialHolidayModal(currentDate);
+            }
+          }
+        } catch (err) {
+          console.error("Fallback click handler error:", err);
+        }
+      }, true);
 
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
       else init();
