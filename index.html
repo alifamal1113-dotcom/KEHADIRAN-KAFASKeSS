@@ -915,11 +915,10 @@
 
     .class-chips-scroll {
       display: flex;
-      overflow-x: auto;
-      gap: 5px;
-      scrollbar-width: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
     }
-    .class-chips-scroll::-webkit-scrollbar { display: none; }
 
     .class-chip {
       white-space: nowrap;
@@ -1600,11 +1599,14 @@
     <div class="corp-hero-inner">
       <div class="hero-utility-bar">
         <div class="utility-group">
-          <button type="button" class="pill-action" id="btnEditSessionYear" title="Tukar Tahun Sesi">
+          <button type="button" class="pill-action" id="btnEditSessionYear" onclick="window.__kafaOpenSessionYear && window.__kafaOpenSessionYear()" title="Edit Tahun Sesi Persekolahan">
             📅 SESI <span id="sessionYearText">2027</span> ✏️
           </button>
-          <button type="button" class="pill-action" id="btnOpenEditSchool" title="Edit Semua Butiran Sekolah">
+          <button type="button" class="pill-action" id="btnOpenEditSchool" onclick="window.__kafaOpenEditSchool && window.__kafaOpenEditSchool()" title="Edit Semua Butiran Sekolah">
             🏫 Butiran Sekolah ✏️
+          </button>
+          <button type="button" class="pill-action" id="btnOpenCloudSync" onclick="window.__kafaOpenCloudSync && window.__kafaOpenCloudSync()" title="Segerak Awan & Salin Pautan Guru">
+            <span id="cloudSyncBadgeDot">🟢</span> <span id="cloudSyncBadgeText">Segerak &amp; Pautan</span>
           </button>
         </div>
         <button type="button" class="pill-gold-cta" id="btnOpenExportSheet">📤 Laporan &amp; Eksport</button>
@@ -1633,7 +1635,9 @@
 
       <div class="hero-ribbon">
         <span class="hero-ribbon-text" id="portalHeadingDisplay">PORTAL KEHADIRAN GURU DAN MURID</span>
-        <span class="hero-ribbon-year" id="heroBannerYearText">2027</span>
+        <button type="button" class="hero-ribbon-year" id="heroBannerYearBtn" onclick="window.__kafaOpenSessionYear && window.__kafaOpenSessionYear()" style="border:none; cursor:pointer;" title="Ketik untuk Edit Tahun Sesi">
+          <span id="heroBannerYearText">2027</span> ✏️
+        </button>
       </div>
     </div>
   </header>
@@ -1651,9 +1655,11 @@
           <span class="session-desc-trunc" id="dayStatusTitle">Memuatkan sesi persekolahan...</span>
         </div>
       </div>
-      <div class="command-right">
+      <div class="command-right" style="flex-wrap:wrap;">
         <button type="button" class="btn btn-subtle" id="btnToday">Hari Ini</button>
         <button type="button" class="btn btn-amber" id="btnToggleSpecialHoliday">✨ Cuti Khas</button>
+        <button type="button" class="btn btn-outline" id="btnQuickSyncBar" onclick="window.__kafaQuickSync && window.__kafaQuickSync()" title="Segerakkan Data Sekarang">🔄 Segerak</button>
+        <button type="button" class="btn btn-primary" id="btnQuickCopySyncLinkBar" onclick="window.__kafaCopySyncLink && window.__kafaCopySyncLink()" title="Salin Pautan Segerak untuk Guru">🔗 Pautan Segerak</button>
       </div>
     </section>
 
@@ -1972,25 +1978,28 @@
   <div class="modal-backdrop no-print" id="modalEditSessionYear">
     <div class="modal-box">
       <div class="modal-handle"></div>
-      <div class="modal-title">📅 Tukar / Edit Tahun Sesi KAFA</div>
+      <div class="modal-title">📅 Edit Tahun Sesi Persekolahan KAFA</div>
       <p style="font-size:0.8rem; color:var(--ink-500); margin-bottom:10px;">
-        Pilih atau masukkan tahun sesi persekolahan untuk menyelaraskan kalendar, rekod kehadiran, dan baki cuti guru.
+        Pilih tahun pantas atau taip mana-mana tahun sesi (contoh: 2026, 2027, 2028, 2029, 2030). Kalendar akademik, tarikh hari KAFA, dan baki cuti guru akan bertukar mengikut tahun yang dipilih.
       </p>
       <div class="form-group">
-        <label>Tahun Sesi Persekolahan</label>
-        <input type="number" id="inputSessionYear" min="2020" max="2040" value="2027" />
+        <label>Taip atau Edit Tahun Sesi</label>
+        <input type="number" id="inputSessionYear" min="2020" max="2050" value="2027" style="font-size:18px; font-weight:800;" />
       </div>
       <div class="form-group">
-        <label>Pilih Pantas Tahun:</label>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <label>Pilih Pantas Tahun Sesi:</label>
+        <div id="quickYearButtonsRow" style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline quick-year-btn" data-qyear="2025">2025</button>
           <button type="button" class="btn btn-outline quick-year-btn" data-qyear="2026">2026</button>
-          <button type="button" class="btn btn-primary quick-year-btn" data-qyear="2027">2027</button>
+          <button type="button" class="btn btn-outline quick-year-btn" data-qyear="2027">2027</button>
           <button type="button" class="btn btn-outline quick-year-btn" data-qyear="2028">2028</button>
+          <button type="button" class="btn btn-outline quick-year-btn" data-qyear="2029">2029</button>
+          <button type="button" class="btn btn-outline quick-year-btn" data-qyear="2030">2030</button>
         </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" data-close="modalEditSessionYear">Batal</button>
-        <button type="button" class="btn btn-primary" id="btnSaveSessionYear">Simpan Tahun</button>
+        <button type="button" class="btn btn-primary" id="btnSaveSessionYear">💾 Simpan &amp; Tukar Tahun</button>
       </div>
     </div>
   </div>
@@ -2004,6 +2013,7 @@
         <button type="button" class="btn btn-whatsapp sheet-action-btn" id="btnWhatsapp">📲 Salin Laporan WhatsApp</button>
         <button type="button" class="btn btn-csv sheet-action-btn" id="btnCsv">📊 Muat Turun Rekod CSV (Excel)</button>
         <button type="button" class="btn btn-print sheet-action-btn" id="btnPrint">🖨️ Cetak / Simpan PDF Rasmi (A4)</button>
+        <button type="button" class="btn btn-primary sheet-action-btn" id="btnSheetCloudSync">☁️ Tetapan Sync Awan (Kongsi Semua Guru)</button>
         <button type="button" class="btn btn-outline sheet-action-btn" id="btnSheetEditSchool">🏫 Edit Semua Butiran Sekolah &amp; Logo</button>
         <button type="button" class="btn btn-amber sheet-action-btn" id="btnDownloadHtml">💾 Muat Turun Fail index.html</button>
         <button type="button" class="btn btn-danger sheet-action-btn" id="btnRestoreFullDefaults">🔄 Pulihkan Semua Rekod Asal (11 Guru, 306 Pelajar &amp; Kalendar)</button>
@@ -2250,6 +2260,112 @@
     </div>
   </div>
 
+  <!-- MODAL SYNC AWAN / GOOGLE SHEETS BERPUSAT -->
+  <div class="modal-backdrop no-print" id="modalCloudSync">
+    <div class="modal-box">
+      <div class="modal-handle"></div>
+      <div class="modal-title">☁️ Sync Awan Berpusat (Semua Guru &amp; Pelayan)</div>
+      <p style="font-size:0.78rem; color:var(--ink-500); margin-bottom:10px;">
+        Sambungkan portal ke pangkalan data <strong>Google Sheets Apps Script</strong> supaya semua guru (telefon &amp; komputer) serta mana-mana server memaparkan data kehadiran, pelajar, dan cuti yang <strong>100% sama secara automatik</strong>.
+      </p>
+
+      <div style="background:var(--bg-subtle); border:1px solid var(--purple-200); border-radius:10px; padding:9px 11px; margin-bottom:10px; font-size:0.76rem;">
+        <div>Status Sambungan: <strong id="cloudSyncStatusDetail" style="color:var(--purple-900);">Mod Tempatan Sahaja</strong></div>
+        <div style="color:var(--ink-500); margin-top:2px;">Segerak Terakhir: <span id="cloudLastSyncTime">-</span></div>
+        <div style="margin-top:4px;">📊 Pangkalan Data: <a href="https://docs.google.com/spreadsheets/d/1WFB1Z_f_u-f8wLsLEzgROAPr-tPDGAlNR5AsAJAqwVw/edit?gid=0#gid=0" target="_blank" rel="noopener" style="color:var(--purple-800); font-weight:800; text-decoration:underline;">BORANG KEHADIRAN GURU DAN MURID 2027</a></div>
+      </div>
+
+      <div class="form-group">
+        <label>Pautan Web App Google Apps Script (URL /exec)</label>
+        <input type="url" id="inputCloudSyncUrl" value="https://script.google.com/macros/s/AKfycbwrbe3v_CA9tqM1nwcj-AzHUCxSwpnm_IVMnUX7yoUqoxllnLvHfYdxOGeNXd41HmgA/exec" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="btn btn-primary" id="btnSaveCloudSyncUrl">💾 Simpan &amp; Sambung</button>
+        <button type="button" class="btn btn-subtle" id="btnManualSyncNow">🔄 Sync Sekarang</button>
+        <button type="button" class="btn btn-amber" id="btnCopyShareGuruLink">🔗 Salin Pautan Guru</button>
+      </div>
+
+      <details style="background:#fefce8; border:1px solid #eab308; border-radius:10px; padding:8px 10px; margin-bottom:8px; font-size:0.75rem;">
+        <summary style="font-weight:800; color:#854d0e; cursor:pointer;">📋 Panduan &amp; Kod Google Apps Script (Sekali Sahaja)</summary>
+        <ol style="margin:8px 0 8px 18px; line-height:1.5; color:var(--ink-700);">
+          <li>Buka <strong>Google Sheets</strong> baharu → klik menu <strong>Extensions &gt; Apps Script</strong>.</li>
+          <li>Padam kod asal, salin &amp; tampal kod di bawah, kemudian tekan <strong>Save</strong>.</li>
+          <li>Klik <strong>Deploy &gt; New deployment &gt; Web app</strong>.</li>
+          <li>Tetapkan <em>Execute as:</em> <strong>Me</strong> dan <em>Who has access:</em> <strong>Anyone</strong> → klik <strong>Deploy</strong>.</li>
+          <li>Salin <strong>Web app URL</strong> (<code>.../exec</code>), tampal di kotak atas, dan klik <strong>Salin Pautan Guru</strong> untuk dikongsi ke grup WhatsApp guru!</li>
+        </ol>
+        <button type="button" class="btn btn-outline" id="btnCopyGasCode" style="width:100%; margin-bottom:6px;">📋 Salin Kod Apps Script (Code.gs)</button>
+        <textarea id="gasScriptCodeBox" readonly rows="6" style="width:100%; font-family:monospace; font-size:11px; padding:6px; border-radius:6px; border:1px solid #cbd5e1; background:#ffffff;">function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('PORTAL_DATA') || ss.insertSheet('PORTAL_DATA');
+  var maxRows = sheet.getLastRow();
+  var jsonStr = '';
+  for (var r = 1; r <= maxRows; r++) {
+    jsonStr += String(sheet.getRange(r, 1).getValue() || '');
+  }
+  var out = jsonStr ? jsonStr : JSON.stringify({ empty: true });
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    var incoming = JSON.parse(raw);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName('PORTAL_DATA') || ss.insertSheet('PORTAL_DATA');
+    var maxRows = sheet.getLastRow();
+    var existingStr = '';
+    for (var r = 1; r <= maxRows; r++) {
+      existingStr += String(sheet.getRange(r, 1).getValue() || '');
+    }
+    var merged = incoming;
+    if (existingStr) {
+      try {
+        var existing = JSON.parse(existingStr);
+        if (existing && typeof existing === 'object' && !existing.empty) {
+          merged = Object.assign({}, existing, incoming);
+          merged.records = Object.assign({}, existing.records || {});
+          if (incoming.records) {
+            Object.keys(incoming.records).forEach(function(dt) {
+              if (!merged.records[dt]) merged.records[dt] = { guru: {}, murid: {} };
+              merged.records[dt].guru = Object.assign({}, merged.records[dt].guru || {}, incoming.records[dt].guru || {});
+              merged.records[dt].murid = Object.assign({}, merged.records[dt].murid || {}, incoming.records[dt].murid || {});
+            });
+          }
+          if (Array.isArray(incoming.guruList) && incoming.guruList.length) merged.guruList = incoming.guruList;
+          if (Array.isArray(incoming.classes) && incoming.classes.length) merged.classes = incoming.classes;
+          if (Array.isArray(incoming.muridList) && incoming.muridList.length) merged.muridList = incoming.muridList;
+          if (Array.isArray(incoming.specialHolidays)) merged.specialHolidays = incoming.specialHolidays;
+        }
+      } catch (err) {}
+    }
+    merged.updatedAt = new Date().toISOString();
+    var finalStr = JSON.stringify(merged);
+    sheet.clearContents();
+    var chunkSize = 45000;
+    var row = 1;
+    for (var i = 0; i < finalStr.length; i += chunkSize) {
+      sheet.getRange(row, 1).setValue(finalStr.substring(i, i + chunkSize));
+      row++;
+    }
+    sheet.getRange(1, 2).setValue('Dikemaskini: ' + merged.updatedAt);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, updatedAt: merged.updatedAt })).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}</textarea>
+      </details>
+
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" class="btn btn-danger" id="btnDisconnectCloudSync">Putus Sync</button>
+        <button type="button" class="btn btn-outline" data-close="modalCloudSync">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <!-- AREA CETAKAN RASMI A4 -->
   <div id="print-area">
     <div class="print-header">
@@ -2294,7 +2410,7 @@
 
   <div class="toast no-print" id="toastBox"></div>
 
-  <script id="seed-classes-data" type="application/json">[{"name": "3 SYAFIE", "teacher": "USTAZAH FARAHWAHIDA"}, {"name": "3 HANAFI", "teacher": "USTAZAH ASMAA"}, {"name": "3 HAMBALI", "teacher": "USTAZAH NORIDA"}, {"name": "4 HAMBALI", "teacher": ""}, {"name": "4 HANAFI", "teacher": ""}, {"name": "4 SYAFIE", "teacher": ""}, {"name": "5 HAMBALI", "teacher": ""}, {"name": "5 SYAFIE", "teacher": ""}, {"name": "5 MALIKI", "teacher": ""}, {"name": "5 HANAFI", "teacher": ""}]</script>
+  <script id="seed-classes-data" type="application/json">[{"name": "3 SYAFIE", "teacher": "USTAZAH FARAHWAHIDA"}, {"name": "3 HANAFI", "teacher": "USTAZAH ASMAA"}, {"name": "3 HAMBALI", "teacher": "USTAZAH NORIDA"}, {"name": "4 SYAFIE", "teacher": ""}, {"name": "4 HANAFI", "teacher": ""}, {"name": "4 HAMBALI", "teacher": ""}, {"name": "5 SYAFIE", "teacher": ""}, {"name": "5 HANAFI", "teacher": ""}, {"name": "5 MALIKI", "teacher": ""}, {"name": "5 HAMBALI", "teacher": ""}]</script>
   <script id="seed-students-data" type="application/json">[{"id": "m_1", "name": "ADELIA NUR HADIRAH BINTI MUHAMMAD LUTFI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_2", "name": "AISY MEDINA BINTI MOHD AMIR AMRIE", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_3", "name": "AISYAH HUMAIRA BINTI MUHD NUR HAKIMIE", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_4", "name": "ANNUR DAMIAA BINTI MUHAMAD AKMAL HAKIM", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_5", "name": "DANIE EUSOFF BIN MOHD RIDZUAN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_6", "name": "DHIYAT IFFAT NAWFAL BIN M0HD SAIFUL", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_7", "name": "HANNAN FARRAR BINTI MOHD AMIR", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_8", "name": "INDAH NUR ZULAIKHA BINTI ALIYAS", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_9", "name": "MUAYYAD UZAIR BIN MUKMIN ALI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_10", "name": "MUHAMMAD ADEEF IZZ RIFQI BIN MOHAMMAD SHUKRI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_11", "name": "MUHAMMAD AFIQ IMAN BIN MOHD ASROM", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_12", "name": "MUHAMMAD ALFAWWAZ BIN MOHAMAD HAFIZAN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_13", "name": "MUHAMMAD ALFAYYAD BIN MOHAMAD HAFIZAN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_14", "name": "MUHAMMAD AMMAR YUSUF BIN ZULKIFLI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_15", "name": "MUHAMMAD ARASH ARYAN BIN MOHD AMINUDIN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_16", "name": "MUHAMMAD AZAM BIN MOHD.AZHAN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_17", "name": "MUHAMMAD HAFIY ZIQRI BIN ZULFAZLI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_18", "name": "MUHAMMAD IRFAN SOLEHIN BIN MOHD ALHADHI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_19", "name": "MUHAMMAD YUSUF ASHRAF BIN MOHAMAD FAUZI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_20", "name": "NUR AISY HADIRAH BINTI ZAKARIA", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_21", "name": "NUR HAFIY KHAYRA BINTI MOHD SYAFIEE", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_22", "name": "NUR HAYRA FARISYA BINTI MOHD HAFIZUDDIN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_23", "name": "NUR IRDINA RUMAISHA BINTI MOHAMED RIZAL", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_24", "name": "NUR KHALISHA RAIHANAH BINTI MOHD HAMIDI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_25", "name": "NUR NAURAH MEDINA BINTI MOHD SHADZRUL AZUAN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_26", "name": "NURHAURA FIKRIYANI BINTI MUHAMMAD FIKRI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_27", "name": "NURSYIFFA AISYAH BINTI ASFZAN AQMAL", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_28", "name": "NURUL HUDA BINTI NOR HADI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_29", "name": "PUTERA UMAR ANAQI BIN MOHD SHALIZAN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_30", "name": "WAN MUHAMMAD WAZIF BIN WAN MOHD AL-AFIS", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_31", "name": "AINUR TASNEEM BINTI KHAIRUL IKHWAN", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_32", "name": "AMNA SOFEA BINTI HAFIZZUL AMRI", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_33", "name": "AYREEN MARISSA BINTI ASHRAF FIRDHAUS", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_34", "name": "AZ-ZAYNA NUR FAQEEHA BINTI MOHD HANIFA", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_35", "name": "DARWISY ANAQI BIN MOHAMAD EZUAN", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_36", "name": "HAYYAN ANAQI BIN MOHAMAD HAIZAM", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_37", "name": "MUHAMMAD AARIZ ARRYAN BIN MOHD RUSDAN", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_38", "name": "MUHAMMAD AKIF BIN AWANG", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_39", "name": "MUHAMMAD AMMAR MIKHAIL BIN ANAS", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_40", "name": "MUHAMMAD AMSYAR FAKHRULLAH BIN NASRULLAH", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_41", "name": "MUHAMMAD FAIQ FAWWAZ BIN MOHD RIZAL HASSANI", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_42", "name": "MUHAMMAD IQBAL HAQ BIN MOHD ZULHAFIZ", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_43", "name": "MUHAMMAD MIKHAIL BIN MOHD AZMI", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_44", "name": "MUHAMMAD SYAHNAZ ZUFAIRY BIN MOHD HAHRIZAL", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_45", "name": "MUHAMMAD UMAR ASHRAF BIN ABDUL RAHMAN", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_46", "name": "NUR AISY MIKAYLA BINTI MOHD HELMI", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_47", "name": "NUR HANIS ZULAIKHA BINTI KHAIRUL NIZAM", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_48", "name": "NUR IFRA MIKAYLA BINTI MOHD ROSDI", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_49", "name": "NUR IZZARA SOFIA BINTI MUHAMMAD HAFIZ", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_50", "name": "NUR MEDINA MIKAYLA BINTI NASRUL NAIM", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_51", "name": "NUR SYAKILA HUMAIRA BINTI MOHD ROHAIZAL", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_52", "name": "NUR ZULAIKHA EDINA BINTI MOHAMAD YUSOF", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_53", "name": "PUTERI NUR HANNAN UFAIRA BINTI UMAR ABDUL AZIZ", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_54", "name": "RIYYADH MUKHRIZ BIN AHMAD FAIZAL", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_55", "name": "TENGKU ARSYAD BIN TENGKU OMAR IHSAN", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_56", "name": "TUAN ADHWA HASEEF BIN TUAN MOHD AIMAN", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_57", "name": "WAN AAIRA HANA BINTI WAN AZIZOL", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_58", "name": "WAN HUMAIRA TASNEEM BINTI WAN OMAR", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_59", "name": "ZAHRATUL SYIFA' HIJRAHTULLAH BINTI MOHD FAJAR HIJRAHTULLAH", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_60", "name": "AALI THAQIF BIN MUHAMMAD AZRIFIKA", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_61", "name": "ADRA MARYAM BINTI MUHAMMAD ADAM", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_62", "name": "AMSYAR ARYAN BIN MOHD MAZLI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_63", "name": "ARIF BIN AFIF", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_64", "name": "BAHIRAH FATANAH BIN MUHAMMAD RAMLEE", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_65", "name": "DHIA NUR SYIFAA BINTI MOHD ELYAS", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_66", "name": "HAIKAL ARSYAD BIN MOHD SHAHFIFI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_67", "name": "HANNAN HAYFA BINTI MOHD FIKRI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_68", "name": "HASSAN DANIAL BIN MOHD AZIZIL ALIMIN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_69", "name": "INARA AISYAH BINTI MOHAMAD SAIFUL ANUAR", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_70", "name": "IZZAH SUMAYYAH BINTI MOHD ROSMAN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_71", "name": "LUTH RAYYAN BIN MUHAMMAD AMIRUL FIRDAUS", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_72", "name": "MOHAMAD SAIF ANAS BIN MOHAMMAD SHAHREEN ANUAR", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_73", "name": "MUHAMMAD ALIFF BIN ZULKIFLI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_74", "name": "MUHAMMAD AMMAR HAKIM BIN HUZAIRI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_75", "name": "MUHAMMAD QAYYUM ERMAN BIN ABDUL ROFAR", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_76", "name": "MUHAMMAD RAIF RIFQI BIN ROZAMi", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_77", "name": "MUHAMMAD SAQEEF ARIQIN BIN MOHAMAD SAZWAN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_78", "name": "MUHAMMAD YUSUF BIN MOHAMAD FAIZAL", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_79", "name": "MUHAMMAD ZAID HARITHSHAH BIN KAMARULSHAM", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_80", "name": "NOAH MIKHAEL AHMAD SUKRI BIN ABDUL HAKIM", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_81", "name": "NOUR ADNI BINTI MOHD AZRUL", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_82", "name": "NUR ADWAA AUREYLIA BINTI MOHD AZRI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_83", "name": "NUR AIMATUL ALFIA BINTI ALIF AZWAN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_84", "name": "NUR ALMIRA RAISSA BINTI MOHD AZHARI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_85", "name": "NUR ARISSA SYAFIRA BINTI AHMAD KHAIRUDDIN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_86", "name": "NUR IMANI BINTI ZAINAL FARID", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_87", "name": "QIRANIA NAY AYRA BINTI MOHD FARHAN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_88", "name": "SITI KHADEEJA BINTI MUHAMMAD FADZUAN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_89", "name": "MUHAMMAD ALIEF IDHAM BIN MOHD MARZUKI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_90", "name": "AISYAA QHAIRA BINTI MUHAMAD SHAHRUL SYUKRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_91", "name": "AISYAH NUR HUMAIRA BINTI HASBULLAH SUHAIMI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_92", "name": "ALEENA AISYAH BINTI NORSAHARULAZWA", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_93", "name": "IMAN SOFIA BINTI MOHAMMAD AMIRUL FIRDAUS", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_94", "name": "KAMIL QAID FIRASSALAM BIN KAMIL NASUHA", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_95", "name": "KHAYRA ALISHA BINTI ZULKIFLI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_96", "name": "MARYAM SOFIA BINTI URWAH AS SAYUTHY", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_97", "name": "MUHAMMAD AIDIL ZAFRAN BIN MOHD SAFUAN", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_98", "name": "MUHAMMAD AZRI AZIZI BIN ALIAS", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_99", "name": "MUHAMMAD FARIS ASYRAF BIN ZULKEFLI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_100", "name": "MUHAMMAD FARIS NAUFAL BIN MOHD KHAIRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_101", "name": "MUHAMMAD FIRAS HARRAZ BIN MOHD ZULFAZLI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_102", "name": "MUHAMMAD HADIF AMSYAR BIN ABDUL RAHMAN", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_103", "name": "MUHAMMAD KHAIRINNUAIM BIN MOHAMAD ZAMRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_104", "name": "MUHAMMAD KHAIRUL SYAHMI BIN MOHD KHAIRULNIZAM", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_105", "name": "MUHAMMAD LUTH HAFIZ ZULKIFLI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_106", "name": "MUHAMMAD UMAR RAYYAN BIN MOHD ROSASRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_107", "name": "MUHAMMAD UWAIS BIN MOHD SYAWALLUDIN", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_108", "name": "MUHAMMAD ZUL FARHAN BIN MUHAMMAD ZUL FATTAAH", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_109", "name": "NUR ESHAL BINTI MOHD FAIZAL", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_110", "name": "NUR FATHIAH IRDINA BINTI MOHAMAD HAFIZ", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_111", "name": "NUR IFFAT AMANI BINTI NUR IZUDDIN", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_112", "name": "NUR JANNAH KAIYYISA BINTI MOHD KHAIRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_113", "name": "NUR JANNAH KHALILAH BINTI MOHD KHAIRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_114", "name": "NUR NADIA HUSNA BINTI MUHAMMAD ZAMRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_115", "name": "NUR NAJLA ARDEENA BINTI MOHD IZWAN FIKRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_116", "name": "NUR SAFFA RAYHANA BINTI MUHD NURSYAHMI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_117", "name": "NUR ZHAFEERAH HANAN BINTI AZIZ", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_118", "name": "PUTERI NUR AISYAH BINTI ZULHISAM", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_119", "name": "PUTRA AHNAF RIYADH BIN MOHD SYAFIRUL ADNAN", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_120", "name": "RAZEEN IRSYAD BIN MOHAMAD ZULKAINAL", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_121", "name": "SAQEEF ZYAD BIN MOHD AKMAL", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_122", "name": "SOFIA ARISSA BINTI MOHD SYAHRIL AMRIE", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_123", "name": "WAN AFIQ IRFAN BIN WAN KAMARUL RAFIQ", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_124", "name": "ADEEBA NUR SUMAYYAH BINTI MOHD ANUARUL FAIZ", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_125", "name": "AHMAD NURSHAHZHARIFF BIN AHMAD NURSHAHMRI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_126", "name": "AISHA ZARA ZALIYA BINTI AHAYMEE SHAH", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_127", "name": "AMMARA EL MEDINA BINTI MOHAMMAD HAZWAN HAFIZUDDIN", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_128", "name": "ANGGUN MIKAYLA BINTI MOHD SHAHRUZZAMAN", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_129", "name": "ARISSA IRDINA BINTI AZWARDI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_130", "name": "AUNA LUTHFA BINTI AHMAD AZAREEY", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_131", "name": "MALEK BIN MUHAMMAD ADHAM", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_132", "name": "MARYAM KHALIDA BINTI M SANI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_133", "name": "MEOR WAZIR AD DARWISH BIN MEOR AHMAD ARIFF", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_134", "name": "MIQAILA AMIRA RAIHANNA BINTI ABDUL RAHIM", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_135", "name": "MUAZ UKASYAH BIN MUKMIN ALI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_136", "name": "MUHAMAD FARIS DANISH BIN MD. DARUS", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_137", "name": "MUHAMMAD AIDAN SOLIHIN BIN MOHD ALIAS", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_138", "name": "MUHAMMAD AMRIN QHALIFF BIN MOHD AZMAN", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_139", "name": "MUHAMMAD HAIDAR HAKEEM BIN MOHD HAFIZI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_140", "name": "MUHAMMAD HAZIQ BIN MOHD AZRUL", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_141", "name": "MUHAMMAD MIZAN HARRAZ BIN KHAIRUL AZRI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_142", "name": "MUHAMMAD SHAUQI BIN MOHD SHAH FIZZAT", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_143", "name": "MUHAMMAD ZAIM ADHWA BIN MOHAMAD AMRI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_144", "name": "NIK MUHAMMAD ILMAN BIN NIK MOHD SARIFUDIN", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_145", "name": "NOR AMANI MAISARAH BT MOHD NAZIR", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_146", "name": "NUR ADIRA RAMADHINA BINTI MOHD FIRDAUS", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_147", "name": "NUR AINUL MARDHIAH BINTI ABDULLAH", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_148", "name": "NUR AISYAH HUMAIRA BINTI ANAS", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_149", "name": "NUR AYRA MEDINA BT ABDUL QAYYUM", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_150", "name": "NUR AYRA RIZQAH BINTI JAMALUDDIN", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_151", "name": "NUR HUMAIRA BINTI AWANG", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_152", "name": "NUR JANNAHTUL MARDHIAH BINTI MOHD FAISAL", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_153", "name": "NUR MARDHIYAH BINTI MALEK ANUAR", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_154", "name": "NUR SAHIRA RAMADHANI BINTI ABDUL RAHMAN", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_155", "name": "NURAINA AN NISAA' BINTI MOHD HAIZADIRUL", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_156", "name": "NURHUMAIRA FIKRIYATI BINTI ABDUL ADL", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_157", "name": "NURUL DANIA RAISYA BINTI MOHAMAD SUHAIDI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_158", "name": "RAISHA HASNA BINTI FAKHRUL ANWAR", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_159", "name": "ADEEQ NAJWAN BIN MOHAMAD AIDIL SHAHRUL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_160", "name": "AHMAD AIMI ARIF AMMAR BIN HAMIZAL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_161", "name": "MUHAMMAD AMMAR DANIYAL BIN NOR AZAM", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_162", "name": "AMMAR MIKAIL BIN MOHD RIZUAN", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_163", "name": "AQIEF FIRASH BIN ABD SHUKOR", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_164", "name": "AYDAN EUSOFF BIN AHMAD YUSSAINI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_165", "name": "HARUN DARWISY BIN MOHD AZIZIL ALIMIN", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_166", "name": "DANIAL ABDUL WAFI BIN MOHD EFFENDY", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_167", "name": "MUHAMMAD AFIF DARWISY BIN MAIZATULAXMAMI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_168", "name": "MUHAMMAD AIDIL ILHAM BIN MOHD IDZLAN AZLAN", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_169", "name": "MUHAMMAD AMMAR AMSYAR BIN SUKRI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_170", "name": "MUHAMMAD AQIL HAIKAL BIN OMAR", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_171", "name": "MUHAMMAD EILYAS BIN MOHD NOR HIZWAN", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_172", "name": "MUHAMMAD UWAIS MIKAIL BIN MOHD HADZMIE", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_173", "name": "MUHAMMAD YUSUF BIN FAIROL GHAZANI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_174", "name": "NOR FATEH MIKAIL BIN NOR AZFARRIZAL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_175", "name": "RIZQI NUR HAYYAN BIN MOHD A ROHIM", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_176", "name": "SHEIKH AMIRUL AQIL BIN SHEIKH AHMAD NAZRI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_177", "name": "IMAN IMANI ABDUL HAKIM", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_178", "name": "IRDINA AISYAH BINTI FAIZUL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_179", "name": "IZZ RAYSHA RAMADHANI BINTI MOHD NURHADI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_180", "name": "KHAYLA ARISHA BINTI JOHAN TASDIQI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_181", "name": "KHAYLA AYESHA BINTI JOHAN TASDIQI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_182", "name": "MIKAYLA AIESYAH BINTI MOHD FIRDOUS", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_183", "name": "NUR 'AISYAH ADAWIYAH BINTI MOHD KHAIRIL ADHWA'", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_184", "name": "NUR ALYA QAISARA BINTI CHE MOHD AZUAN", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_185", "name": "NUR DARWISYAH QAISARA BINTI ABDUL FALZAL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_186", "name": "NUR IRDINA AMANINA BINTI MOHD HAFIZUL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_187", "name": "NUR MAYA ALISHA BINTI ABDUL RAZZAQ", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_188", "name": "NUR NAWRA QADEEJA BINTI AHMAD FAUZI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_189", "name": "NUR SUMAYYAH BINTI ROSLI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_190", "name": "NUR SYAFIQAH AMANI BINTI MOHD ASROL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_191", "name": "NURUL HIDAYATI HUSNA BINTI AL MALEK", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_192", "name": "SITI NUR AMMARA ZAHRA BINTI MOHD SYUKRI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_193", "name": "AISY SYAHMIHADI BIN ZAKARIA", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_194", "name": "AMNA HAANIY BINTI AHMAD AZAREEY", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_195", "name": "AQIL ZIQRI BIN MOHD NASIR", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_196", "name": "AYDI ZAREER BIN AZUARDI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_197", "name": "DHIA UMAIRAH BINTI MOHAMAD SAIFUL", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_198", "name": "HARRAZ ILHAM BIN AMIR ZAIRI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_199", "name": "KHAIIZ AMSYAR BIN KHAIRYL BAZLILAH", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_200", "name": "MARYAM ADLINA BINTI MOHAMAD AZLI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_201", "name": "MOHAMAD RAQIB BIN MOHD RAFIDI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_202", "name": "MOHAMAD SYAHMI NAUFAL BIN MOHD AZEMAN", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_203", "name": "MUHAMMAD ALIF DANIAL BIN MOHD AZHARI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_204", "name": "MUHAMMAD AMSYAR RAMADAN BIN MOHD AZRUL EFFENDI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_205", "name": "MUHAMMAD IMAN FARIS BIN ROSTAM", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_206", "name": "MUHAMMAD MUAZ BIN MOHD NOR HIZWAN", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_207", "name": "MUHAMMAD SUFI SUFYAN BIN SHARIMI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_208", "name": "MUHAMMAD UMAR FATTAH BIN MOHD SYAWALLUDIN", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_209", "name": "MUHAMMAD ZAIM HARRAZ BIN ZAMHANA", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_210", "name": "NORUL FATIN IFFAH BINTI AHMAD FAIZWAN", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_211", "name": "NUR AISYAH BINTI MOHD SAIFUDDIN", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_212", "name": "NUR AMNA NASUHA BINTI MOHD SHAHRIL ADHA", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_213", "name": "NUR LUTHFIA BINTI MOHD DZULFAHMI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_214", "name": "NUR RANIA HUMAYRA BINTI YUSRI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_215", "name": "NUR WAZIRAH HUWAIDA BINTI MOHAMED NIZAM", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_216", "name": "NURALESYA ZAHRA BINTI MOHAMAD NASEER", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_217", "name": "REEFHAN AHMAD BIN LUTFI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_218", "name": "SITI NUR AMANDA ZAHRA BINTI ABDULLAH", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_219", "name": "SYIFA' NURQISYA BINTI MOHAMMAD ZULKIFLI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_220", "name": "UKKASYAH BIN JOHAN TASDIQI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_221", "name": "WAN MUHAMMAD AL FURQAN BIN WAN MOHD AL-AFIS", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_222", "name": "ADZ RAIHANNA NASUHA BT KAMIL NASUHA", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_223", "name": "AHMAD HARRAZ BIN AHMAD FADZLI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_224", "name": "AIN NUR QIESHA BINTI MUHAMAD HURAIRAH ADHA", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_225", "name": "AMMAR MUQRI BIN NOR AZLAN", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_226", "name": "AQIL TALHA BIN ROSMI RIZAL", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_227", "name": "AZ-ZUHAA NUR MILLIY BINTI MOHD HANIFA", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_228", "name": "AZZIM QHAIDIR BIN MOHAMAD AIDIL SHAHRUL", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_229", "name": "HAFIY ZAIM BIN MOHD HAMIDI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_230", "name": "KHAIRUL NAU'FAL RAMADHAN BIN KHAIRUL NIZAM", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_231", "name": "MARYAM SABRINA BINTI MOHD SABRI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_232", "name": "MAYA FIDELIA BINTI MUHAMMAD FIRDAUS", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_233", "name": "MIKHAAILA IZANDRA BINTI HAIRUL ANUAR", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_234", "name": "MOHAMAD SAIF AMMAR BIN MOHAMAD SHAHREEN ANUAR", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_235", "name": "MUHAMMAD AFFAN EIMAN BIN AHMAD FAHMI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_236", "name": "MUHAMMAD AKIF BIN SYAH LOKMAN LUDZA", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_237", "name": "MUHAMMAD ARIQ BAIHAQI BIN MOHD TIRMIZI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_238", "name": "MUHAMMAD DAHIN AL IBAD BIN AL KHOTOB", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_239", "name": "MUHAMMAD FAROUQ HIJRAHTULLAH BIN MOHD FAJAR HIJRAHTULLAH", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_240", "name": "MUHAMMAD FIRASH ADHANI BIN MOHD FADILAH", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_241", "name": "MUHAMMAD HAZIQ ISKANDAR BIN ISMAIL", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_242", "name": "MUHAMMAD IRSYAD AL HAKIM BIN MOHD ALIF", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_243", "name": "NOAH KARL RIDZQI BIN MOHD RIDZUAN", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_244", "name": "NOR AISYAH BINTI AHMAD NOR FAKARUDDIN", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_245", "name": "NUR AFIFA FITIYA BINTI NAJMUDDIN", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_246", "name": "NUR AISYA HUMAIRAH BINTI SAIFULNIZAM", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_247", "name": "NUR AISYAH SOFIA BINTI MOHD AZRI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_248", "name": "NUR AULIA IZZATUNNISA BINTI MOHD ASROM", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_249", "name": "NUR DARWISYAH QASIH BINTI ADBUL FALZAL", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_250", "name": "NUR SYAMIMIE AIRIS BINTI AZMAN", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_251", "name": "SITI DAMIA TASNEEM BINTI MOHD ZIKRULLAH", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_252", "name": "ZARA NUR SUMAYYAH BINTI MOHD ZUWAIRIE ZAILANI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_253", "name": "ALHAM RIFQI BIN AHMAD KUSYAIRI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_254", "name": "AYRA SAFIYA BINTI MOHAMAD NADZRIE", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_255", "name": "DANEAL MIKAIL BIN MOHAMMAD DANEAL AZWAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_256", "name": "FATHIYAH HUSNA BINTI MOHAMAD HAFIZAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_257", "name": "IDRIS MIKHAEL BIN MOHD NOORZAIDI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_258", "name": "MARSYA BINTI MUHAMAD ZAIFUL ASMI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_259", "name": "MOHAMAD ISKANDAR PUTRA BIN MOHAMAD SIRRI RAHMAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_260", "name": "MOHAMAD SHARHAN BIN MOHD SHUKRI SAIFULDIN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_261", "name": "MUHAMMAD ADAM RAYYAN BIN ANAS", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_262", "name": "MUHAMMAD AIDIL SHAHQIL BIN MOHD RIDUAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_263", "name": "MUHAMMAD AMMAR AMSYAR BIN MOHD AFFENDI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_264", "name": "MUHAMMAD FATHULLAH FAWWAZ BIN MOHD RIZAL HASSANI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_265", "name": "MUHAMMAD IMAN FIRDAUS BIN MUHAMAD HAMDAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_266", "name": "MUHAMMAD MUAZ HARRAZ BIN MOHD HAFIZUL", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_267", "name": "MUHAMMAD NAZRUL FAlZ BIN KHAIRUL MOHD AL HAFIZ", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_268", "name": "MUHAMMAD RAYYAN RAFIQQI BIN ROZAMI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_269", "name": "MUHAMMAD RIDWAN BIN FAIROL GHAZANI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_270", "name": "NUR AFRINA SOFIA BINTI MUHAMMAD NUR SYANIM", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_271", "name": "NUR ELENA ZULEYKHA BINTI ABDUL AZIZ", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_272", "name": "NUR IRIS MEDINA BINTI MOHAMAD YUSOF", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_273", "name": "NUR MIHRIMAH AL AZWA BINTI MUHAMMAD ADHAM", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_274", "name": "NUR QAISARA BATRISYIA BINTI MOHD ZULKIFLI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_275", "name": "NUR RAANIYA HUMAYRAA BINTI SHAZLAN FAISH", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_276", "name": "PUTERI DZAKIRA AFTANI BINTI MOHD SHALIZAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_277", "name": "SHEIKH KHALISH HAKEEM BIN SHEIKH HADIZAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_278", "name": "SYED ZAKWAN RIFQI BIN SYED PUTERA NUR HISYAM", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_279", "name": "WAN MUHAMMAD FIRAS BIN WAN MOHD FAIZAL", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_280", "name": "ADAM JOE MIKHAEL BIN ABDUL KHAFIDH", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_281", "name": "ADDEENA MU'AZARAH BINTI MOHD AFIQ", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_282", "name": "AMAL HAKEEMAH BINTI AHMAD TAKHAIRI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_283", "name": "AMEERUL HAADZIQ QISMIL BIN SAIFULAZRI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_284", "name": "ANGGUN AZAHRA BINTI MOHD KHAIRUDDIN", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_285", "name": "FAREESSA NUR EDREENA BINTI MOHAMMAD SABREE", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_286", "name": "FATIMATUZZAHRA SOFEA BINTI BADARUDDIN", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_287", "name": "HAIZAARA BINTI HASHIMY", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_288", "name": "HAZEQAH AMANY BINTI MOHAMAD AKRAM", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_289", "name": "KAYLA AISYA IRDINA BINTI MOHAMAD SYAKIR SAFWAT", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_290", "name": "MUHAMMAD ADIB IZZ ZIKRI BIN MOHAMMAD SHUKRI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_291", "name": "MUHAMMAD AMIR HAKIM BIN MUHAMMAD LUTFI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_292", "name": "MUHAMMAD AMMAR RIFQI BIN BAIHAQY", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_293", "name": "MUHAMMAD HAZIQ BIN MOHD AZMI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_294", "name": "MUHAMMAD UMAR SHAMIL BIN HISHAM", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_295", "name": "MUHAMMAD ZHARIF SUFI BIN ZULKEFLI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_296", "name": "NUR AMNA ZAFRA BINTI MOHAMAD IKHWAN", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_297", "name": "NUR ARISSA BINTI KHAIRUL ABIDIN", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_298", "name": "NUR HUMAIRAH BINTI MUHAMMAD HANIFF", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_299", "name": "NUR ILYANA BINTI AZHAR", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_300", "name": "NUR LIYANA HAZIQAH BINTI MUHAMMAD FAIZ", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_301", "name": "NUR LIYANA SYAKIRAH BINTI MUHAMMAD FAIZ", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_302", "name": "NUR MUAZARA ULFA BINTI ABDUL MUKMIN", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_303", "name": "NUR ZAIRA SYAFINA BINTI ZULKIFLI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_304", "name": "UMMI KALSUM MAISARA BINTI MOHD AZHAR", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_305", "name": "WAN HUMAIRA RAISSA BINTI WAN OMAR", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_306", "name": "ZULFA MARYAM BINTI QUMEYZA SAFWAN", "kelas": "5 HANAFI", "status": "aktif"}]</script>
   <script>
     (function () {
@@ -2329,40 +2445,153 @@
       const DEFAULT_CLASSES = JSON.parse(document.getElementById("seed-classes-data").textContent);
       const DEFAULT_STUDENTS = JSON.parse(document.getElementById("seed-students-data").textContent);
 
-      const KPM_TERMS_2027 = [
-        { id: "p1_f1", name: "Penggal 1 (Fasa 1)", start: "2027-01-04", end: "2027-03-05", kpmDays: 39 },
-        { id: "p1_f2", name: "Penggal 1 (Fasa 2)", start: "2027-03-15", end: "2027-05-21", kpmDays: 45 },
-        { id: "p2_f1", name: "Penggal 2 (Fasa 1)", start: "2027-06-07", end: "2027-08-27", kpmDays: 58 },
-        { id: "p2_f2", name: "Penggal 2 (Fasa 2)", start: "2027-09-06", end: "2027-12-03", kpmDays: 61 }
-      ];
-
-      const KPM_BREAKS_2027 = [
-        { name: "Cuti Penggal 1, Tahun 2027", start: "2027-03-06", end: "2027-03-14", days: 9 },
-        { name: "Cuti Pertengahan Tahun 2027", start: "2027-05-22", end: "2027-06-06", days: 16 },
-        { name: "Cuti Penggal 2, Tahun 2027", start: "2027-08-28", end: "2027-09-05", days: 9 },
-        { name: "Cuti Akhir Persekolahan Tahun 2027", start: "2027-12-04", end: "2027-12-31", days: 28 }
-      ];
-
-      const KPM_FESTIVE_2027 = {
-        "2027-02-05": "Cuti Tambahan KPM (Tahun Baharu Cina)",
-        "2027-02-06": "Cuti Tahun Baharu Cina",
-        "2027-02-07": "Cuti Tahun Baharu Cina",
-        "2027-02-09": "Cuti Tambahan KPM (Tahun Baharu Cina)",
-        "2027-02-10": "Cuti Tambahan KPM (Tahun Baharu Cina)",
-        "2027-02-11": "Cuti Tambahan KPM (Tahun Baharu Cina)",
-        "2027-02-12": "Cuti Tambahan KPM (Tahun Baharu Cina)",
-        "2027-03-10": "Cuti Hari Raya Puasa (Dalam Cuti Penggal 1)",
-        "2027-03-11": "Cuti Hari Raya Puasa (Dalam Cuti Penggal 1)",
-        "2027-05-17": "Cuti Hari Raya Korban",
-        "2027-05-18": "Cuti Tambahan KPM (Hari Raya Korban)",
-        "2027-05-19": "Cuti Tambahan KPM (Hari Raya Korban)",
-        "2027-05-20": "Cuti Hari Wesak",
-        "2027-05-21": "Cuti Tambahan KPM (Hari Wesak)",
-        "2027-10-27": "Cuti Tambahan KPM (Hari Deepavali)",
-        "2027-10-28": "Cuti Hari Deepavali",
-        "2027-10-29": "Cuti Tambahan KPM (Hari Deepavali)",
-        "2027-12-25": "Cuti Hari Krismas (Dalam Cuti Akhir Persekolahan)"
+      const KPM_CALENDAR_BY_YEAR = {
+        2026: {
+          terms: [
+            { id: "p1_f1", name: "Penggal 1 (Fasa 1)", start: "2026-01-12", end: "2026-03-20" },
+            { id: "p1_f2", name: "Penggal 1 (Fasa 2)", start: "2026-03-30", end: "2026-05-22" },
+            { id: "p2_f1", name: "Penggal 2 (Fasa 1)", start: "2026-06-08", end: "2026-08-28" },
+            { id: "p2_f2", name: "Penggal 2 (Fasa 2)", start: "2026-09-07", end: "2026-12-04" }
+          ],
+          breaks: [
+            { name: "Cuti Awal Tahun 2026", start: "2026-01-01", end: "2026-01-11" },
+            { name: "Cuti Penggal 1, Tahun 2026", start: "2026-03-21", end: "2026-03-29" },
+            { name: "Cuti Pertengahan Tahun 2026", start: "2026-05-23", end: "2026-06-07" },
+            { name: "Cuti Penggal 2, Tahun 2026", start: "2026-08-29", end: "2026-09-06" },
+            { name: "Cuti Akhir Persekolahan Tahun 2026", start: "2026-12-05", end: "2026-12-31" }
+          ],
+          festive: {
+            "2026-02-16": "Cuti Tambahan KPM (Tahun Baharu Cina)",
+            "2026-02-17": "Cuti Tahun Baharu Cina",
+            "2026-02-18": "Cuti Tahun Baharu Cina",
+            "2026-02-19": "Cuti Tambahan KPM (Tahun Baharu Cina)",
+            "2026-03-19": "Cuti Tambahan KPM (Hari Raya Puasa)",
+            "2026-03-20": "Cuti Tambahan KPM (Hari Raya Puasa)",
+            "2026-03-21": "Cuti Hari Raya Puasa",
+            "2026-03-22": "Cuti Hari Raya Puasa",
+            "2026-05-01": "Cuti Hari Pekerja",
+            "2026-05-27": "Cuti Hari Raya Korban (Dalam Cuti Pertengahan Tahun)",
+            "2026-05-31": "Cuti Hari Wesak",
+            "2026-06-01": "Cuti Keputeraan YDPA & Ganti Wesak",
+            "2026-06-17": "Cuti Awal Muharram (Maal Hijrah)",
+            "2026-07-30": "Cuti Hari Keputeraan Sultan Pahang",
+            "2026-08-25": "Cuti Maulidur Rasul",
+            "2026-08-31": "Cuti Hari Kebangsaan",
+            "2026-09-16": "Cuti Hari Malaysia",
+            "2026-11-08": "Cuti Hari Deepavali",
+            "2026-11-09": "Cuti Tambahan KPM (Hari Deepavali)",
+            "2026-12-25": "Cuti Hari Krismas"
+          }
+        },
+        2027: {
+          terms: [
+            { id: "p1_f1", name: "Penggal 1 (Fasa 1)", start: "2027-01-04", end: "2027-03-05" },
+            { id: "p1_f2", name: "Penggal 1 (Fasa 2)", start: "2027-03-15", end: "2027-05-21" },
+            { id: "p2_f1", name: "Penggal 2 (Fasa 1)", start: "2027-06-07", end: "2027-08-27" },
+            { id: "p2_f2", name: "Penggal 2 (Fasa 2)", start: "2027-09-06", end: "2027-12-03" }
+          ],
+          breaks: [
+            { name: "Cuti Awal Tahun 2027", start: "2027-01-01", end: "2027-01-03" },
+            { name: "Cuti Penggal 1, Tahun 2027", start: "2027-03-06", end: "2027-03-14" },
+            { name: "Cuti Pertengahan Tahun 2027", start: "2027-05-22", end: "2027-06-06" },
+            { name: "Cuti Penggal 2, Tahun 2027", start: "2027-08-28", end: "2027-09-05" },
+            { name: "Cuti Akhir Persekolahan Tahun 2027", start: "2027-12-04", end: "2027-12-31" }
+          ],
+          festive: {
+            "2027-02-05": "Cuti Tambahan KPM (Tahun Baharu Cina)",
+            "2027-02-06": "Cuti Tahun Baharu Cina",
+            "2027-02-07": "Cuti Tahun Baharu Cina",
+            "2027-02-09": "Cuti Tambahan KPM (Tahun Baharu Cina)",
+            "2027-02-10": "Cuti Tambahan KPM (Tahun Baharu Cina)",
+            "2027-02-11": "Cuti Tambahan KPM (Tahun Baharu Cina)",
+            "2027-02-12": "Cuti Tambahan KPM (Tahun Baharu Cina)",
+            "2027-03-10": "Cuti Hari Raya Puasa (Dalam Cuti Penggal 1)",
+            "2027-03-11": "Cuti Hari Raya Puasa (Dalam Cuti Penggal 1)",
+            "2027-05-01": "Cuti Hari Pekerja",
+            "2027-05-17": "Cuti Hari Raya Korban",
+            "2027-05-18": "Cuti Tambahan KPM (Hari Raya Korban)",
+            "2027-05-19": "Cuti Tambahan KPM (Hari Raya Korban)",
+            "2027-05-20": "Cuti Hari Wesak",
+            "2027-05-21": "Cuti Tambahan KPM (Hari Wesak)",
+            "2027-06-07": "Cuti Keputeraan YDPA & Awal Muharram",
+            "2027-07-30": "Cuti Hari Keputeraan Sultan Pahang",
+            "2027-08-14": "Cuti Maulidur Rasul",
+            "2027-08-31": "Cuti Hari Kebangsaan",
+            "2027-09-16": "Cuti Hari Malaysia",
+            "2027-10-27": "Cuti Tambahan KPM (Hari Deepavali)",
+            "2027-10-28": "Cuti Hari Deepavali",
+            "2027-10-29": "Cuti Tambahan KPM (Hari Deepavali)",
+            "2027-12-25": "Cuti Hari Krismas (Dalam Cuti Akhir Persekolahan)"
+          }
+        },
+        2028: {
+          terms: [
+            { id: "p1_f1", name: "Penggal 1 (Fasa 1)", start: "2028-01-03", end: "2028-03-10" },
+            { id: "p1_f2", name: "Penggal 1 (Fasa 2)", start: "2028-03-20", end: "2028-05-26" },
+            { id: "p2_f1", name: "Penggal 2 (Fasa 1)", start: "2028-06-12", end: "2028-08-25" },
+            { id: "p2_f2", name: "Penggal 2 (Fasa 2)", start: "2028-09-04", end: "2028-12-01" }
+          ],
+          breaks: [
+            { name: "Cuti Awal Tahun 2028", start: "2028-01-01", end: "2028-01-02" },
+            { name: "Cuti Penggal 1, Tahun 2028", start: "2028-03-11", end: "2028-03-19" },
+            { name: "Cuti Pertengahan Tahun 2028", start: "2028-05-27", end: "2028-06-11" },
+            { name: "Cuti Penggal 2, Tahun 2028", start: "2028-08-26", end: "2028-09-03" },
+            { name: "Cuti Akhir Persekolahan Tahun 2028", start: "2028-12-02", end: "2028-12-31" }
+          ],
+          festive: {
+            "2028-01-26": "Cuti Tahun Baharu Cina",
+            "2028-01-27": "Cuti Tahun Baharu Cina",
+            "2028-01-28": "Cuti Tambahan KPM (Tahun Baharu Cina)",
+            "2028-02-27": "Cuti Hari Raya Puasa",
+            "2028-02-28": "Cuti Hari Raya Puasa",
+            "2028-05-01": "Cuti Hari Pekerja",
+            "2028-05-05": "Cuti Hari Raya Korban",
+            "2028-05-08": "Cuti Hari Wesak",
+            "2028-05-25": "Cuti Awal Muharram (Maal Hijrah)",
+            "2028-06-05": "Cuti Hari Keputeraan YDPA",
+            "2028-07-30": "Cuti Hari Keputeraan Sultan Pahang",
+            "2028-08-03": "Cuti Maulidur Rasul",
+            "2028-08-31": "Cuti Hari Kebangsaan",
+            "2028-09-16": "Cuti Hari Malaysia",
+            "2028-10-17": "Cuti Hari Deepavali",
+            "2028-12-25": "Cuti Hari Krismas"
+          }
+        }
       };
+
+      function getYearAcademicConfig(year) {
+        const yr = Number(year);
+        if (KPM_CALENDAR_BY_YEAR[yr]) return KPM_CALENDAR_BY_YEAR[yr];
+        // Susunan dinamik automatik untuk tahun lain (cth: 2025, 2029, 2030+) mengikut Kumpulan B (Pahang)
+        function firstMondayOfJan(y) {
+          const d = new Date(y, 0, 2);
+          while (d.getDay() !== 1) d.setDate(d.getDate() + 1);
+          return `${y}-01-${String(d.getDate()).padStart(2, "0")}`;
+        }
+        const startJan = firstMondayOfJan(yr);
+        return {
+          terms: [
+            { id: "p1_f1", name: "Penggal 1 (Fasa 1)", start: startJan, end: `${yr}-03-12` },
+            { id: "p1_f2", name: "Penggal 1 (Fasa 2)", start: `${yr}-03-22`, end: `${yr}-05-21` },
+            { id: "p2_f1", name: "Penggal 2 (Fasa 1)", start: `${yr}-06-07`, end: `${yr}-08-27` },
+            { id: "p2_f2", name: "Penggal 2 (Fasa 2)", start: `${yr}-09-06`, end: `${yr}-12-03` }
+          ],
+          breaks: [
+            { name: `Cuti Penggal 1, Tahun ${yr}`, start: `${yr}-03-13`, end: `${yr}-03-21` },
+            { name: `Cuti Pertengahan Tahun ${yr}`, start: `${yr}-05-22`, end: `${yr}-06-06` },
+            { name: `Cuti Penggal 2, Tahun ${yr}`, start: `${yr}-08-28`, end: `${yr}-09-05` },
+            { name: `Cuti Akhir Persekolahan Tahun ${yr}`, start: `${yr}-12-04`, end: `${yr}-12-31` }
+          ],
+          festive: {
+            [`${yr}-01-01`]: "Cuti Tahun Baharu",
+            [`${yr}-05-01`]: "Cuti Hari Pekerja",
+            [`${yr}-07-30`]: "Cuti Hari Keputeraan Sultan Pahang",
+            [`${yr}-08-31`]: "Cuti Hari Kebangsaan",
+            [`${yr}-09-16`]: "Cuti Hari Malaysia",
+            [`${yr}-12-25`]: "Cuti Hari Krismas"
+          }
+        };
+      }
 
       const DEFAULT_SPECIAL_HOLIDAYS = [
         { date: "2027-01-21", title: "Cuti Peristiwa / Kejohanan Sukan Sekolah", note: "Boleh disunting atau dipadam" }
@@ -2453,9 +2682,24 @@
               parsed.classes = JSON.parse(JSON.stringify(DEFAULT_CLASSES));
             } else {
               parsed.classes = parsed.classes.map(c => typeof c === "string" ? { name: c, teacher: "" } : c);
+              DEFAULT_CLASSES.forEach(defCls => {
+                const found = parsed.classes.find(c => c.name === defCls.name);
+                if (!found) {
+                  parsed.classes.push(JSON.parse(JSON.stringify(defCls)));
+                } else if (!found.teacher && defCls.teacher) {
+                  found.teacher = defCls.teacher;
+                }
+              });
             }
             if (!Array.isArray(parsed.muridList) || !parsed.muridList.length) {
               parsed.muridList = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+            } else {
+              const existingIds = new Set(parsed.muridList.map(m => m.id));
+              DEFAULT_STUDENTS.forEach(defSt => {
+                if (!existingIds.has(defSt.id)) {
+                  parsed.muridList.push(JSON.parse(JSON.stringify(defSt)));
+                }
+              });
             }
             if (!parsed.records || typeof parsed.records !== "object") parsed.records = {};
             if (typeof parsed.customLogo !== "string") parsed.customLogo = "";
@@ -2465,7 +2709,7 @@
               parsed.schoolInfo = JSON.parse(JSON.stringify(DEFAULT_SCHOOL_INFO));
             } else {
               parsed.schoolInfo = Object.assign({}, DEFAULT_SCHOOL_INFO, parsed.schoolInfo);
-              if (parsed.schoolInfo.jawiName === "كافا سكوله كبغساءن سوغاي سوي") {
+              if (parsed.schoolInfo.jawiName === "كافا سكوله كبڠساءن سوغاي سوي") {
                 parsed.schoolInfo.jawiName = DEFAULT_SCHOOL_INFO.jawiName;
               }
               if (!Array.isArray(parsed.schoolInfo.kafaWeekdays) || !parsed.schoolInfo.kafaWeekdays.length) {
@@ -2484,6 +2728,7 @@
       }
 
       let state = loadState();
+      sortClassesList();
       let currentTab = "guru";
       let currentDate = getTodayISO();
       let selectedClass = state.classes[0] ? state.classes[0].name : "3 SYAFIE";
@@ -2496,7 +2741,175 @@
 
       function saveState() {
         safeSetItem(STORAGE_KEY, JSON.stringify(state));
+        scheduleCloudPush();
       }
+
+      const SYNC_URL_KEY = "kafa_skss_cloud_sync_url_v1";
+      // Jika anda mahu pautan server terus auto-sambung tanpa parameter URL, tampal URL /exec di bawah:
+      const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwrbe3v_CA9tqM1nwcj-AzHUCxSwpnm_IVMnUX7yoUqoxllnLvHfYdxOGeNXd41HmgA/exec";
+
+      function getCloudSyncUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const paramUrl = (params.get("sync") || "").trim();
+          if (paramUrl && paramUrl.startsWith("https://")) {
+            safeSetItem(SYNC_URL_KEY, paramUrl);
+            return paramUrl;
+          }
+        } catch (e) {}
+        const saved = (safeGetItem(SYNC_URL_KEY) || "").trim();
+        return saved || DEFAULT_CLOUD_SYNC_URL;
+      }
+
+      let cloudSyncUrl = getCloudSyncUrl();
+      let isSyncingNow = false;
+      let pushDebounceTimer = null;
+
+      function updateCloudSyncUI(statusText, isConnected) {
+        const dotEl = document.getElementById("cloudSyncBadgeDot");
+        const txtEl = document.getElementById("cloudSyncBadgeText");
+        const detailEl = document.getElementById("cloudSyncStatusDetail");
+        if (dotEl) dotEl.textContent = isConnected ? "🟢" : "☁️";
+        if (txtEl) txtEl.textContent = isConnected ? "Segerak & Pautan" : "Segerak Awan";
+        if (detailEl) {
+          detailEl.textContent = statusText || (isConnected ? "Bersambung ke Pangkalan Data Awan" : "Mod Tempatan Sahaja");
+          detailEl.style.color = isConnected ? "#15803d" : "var(--purple-900)";
+        }
+      }
+
+      function mergeCloudPayloadIntoState(cloudData) {
+        if (!cloudData || typeof cloudData !== "object" || cloudData.empty) return false;
+        let changed = false;
+
+        if (cloudData.schoolInfo && typeof cloudData.schoolInfo === "object") {
+          state.schoolInfo = Object.assign({}, DEFAULT_SCHOOL_INFO, cloudData.schoolInfo);
+          changed = true;
+        }
+        if (cloudData.sessionYear) {
+          state.sessionYear = Number(cloudData.sessionYear);
+          changed = true;
+        }
+        if (typeof cloudData.customLogo === "string" && cloudData.customLogo) {
+          state.customLogo = cloudData.customLogo;
+          changed = true;
+        }
+        if (typeof cloudData.customJata === "string" && cloudData.customJata) {
+          state.customJata = cloudData.customJata;
+          changed = true;
+        }
+        if (Array.isArray(cloudData.guruList) && cloudData.guruList.length) {
+          state.guruList = cloudData.guruList;
+          changed = true;
+        }
+        if (Array.isArray(cloudData.classes) && cloudData.classes.length) {
+          state.classes = cloudData.classes;
+          sortClassesList();
+          changed = true;
+        }
+        if (Array.isArray(cloudData.muridList) && cloudData.muridList.length) {
+          state.muridList = cloudData.muridList;
+          changed = true;
+        }
+        if (Array.isArray(cloudData.specialHolidays)) {
+          state.specialHolidays = cloudData.specialHolidays;
+          changed = true;
+        }
+        if (cloudData.records && typeof cloudData.records === "object") {
+          if (!state.records) state.records = {};
+          Object.keys(cloudData.records).forEach(dt => {
+            if (!state.records[dt]) state.records[dt] = { guru: {}, murid: {} };
+            const cGuru = cloudData.records[dt].guru || {};
+            const cMurid = cloudData.records[dt].murid || {};
+            Object.keys(cGuru).forEach(gid => {
+              state.records[dt].guru[gid] = cGuru[gid];
+            });
+            Object.keys(cMurid).forEach(mid => {
+              state.records[dt].murid[mid] = cMurid[mid];
+            });
+          });
+          changed = true;
+        }
+        return changed;
+      }
+
+      async function pullFromCloud(silent) {
+        if (!cloudSyncUrl || isSyncingNow) return;
+        isSyncingNow = true;
+        updateCloudSyncUI("Menyegerak dari awan...", true);
+        try {
+          const sep = cloudSyncUrl.includes("?") ? "&" : "?";
+          const res = await fetch(cloudSyncUrl + sep + "t=" + Date.now(), { method: "GET" });
+          const data = await res.json();
+          if (data && data.empty) {
+            isSyncingNow = false;
+            await pushToCloud(true);
+            return;
+          }
+          const updated = mergeCloudPayloadIntoState(data);
+          if (updated) {
+            safeSetItem(STORAGE_KEY, JSON.stringify(state));
+            renderSchoolCrest();
+            renderSchoolDetails();
+            syncSessionYearDisplay();
+            updateDayBanner();
+            renderGuruList();
+            renderLeaveSummaryTable();
+            renderMuridList();
+            if (currentTab === "kalendar") renderCalendarPanel();
+          }
+          const timeNow = new Date().toLocaleTimeString("ms-MY");
+          const lastEl = document.getElementById("cloudLastSyncTime");
+          if (lastEl) lastEl.textContent = timeNow;
+          updateCloudSyncUI("Bersambung (Semua Guru & Pelayan)", true);
+          if (!silent) showToast("☁️ Data terkini berjaya dimuat turun dari awan!");
+        } catch (err) {
+          console.error("Pull cloud error:", err);
+          updateCloudSyncUI("Ralat sambungan awan (Mod Tempatan)", false);
+          if (!silent) showToast("⚠️ Gagal menyambung ke pautan Sync Awan.");
+        } finally {
+          isSyncingNow = false;
+        }
+      }
+
+      async function pushToCloud(silent) {
+        if (!cloudSyncUrl) return;
+        try {
+          const payload = {
+            sessionYear: state.sessionYear,
+            schoolInfo: state.schoolInfo,
+            customLogo: state.customLogo,
+            customJata: state.customJata,
+            guruList: state.guruList,
+            classes: state.classes,
+            muridList: state.muridList,
+            specialHolidays: state.specialHolidays,
+            records: state.records
+          };
+          await fetch(cloudSyncUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const timeNow = new Date().toLocaleTimeString("ms-MY");
+          const lastEl = document.getElementById("cloudLastSyncTime");
+          if (lastEl) lastEl.textContent = timeNow + " (Dihantar)";
+          updateCloudSyncUI("Bersambung (Semua Guru & Pelayan)", true);
+          if (!silent) showToast("☁️ Data disimpan ke awan untuk semua guru!");
+        } catch (err) {
+          console.error("Push cloud error:", err);
+          if (!silent) showToast("⚠️ Gagal menghantar data ke awan.");
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (!cloudSyncUrl) return;
+        clearTimeout(pushDebounceTimer);
+        pushDebounceTimer = setTimeout(() => {
+          pushToCloud(true);
+        }, 700);
+      }
+
 
       function showToast(msg) {
         const toast = document.getElementById("toastBox");
@@ -2579,16 +2992,17 @@
         const [y, m, d] = isoStr.split("-").map(Number);
         const dow = new Date(y, m - 1, d).getDay();
         const isKafaWeekday = (getSchoolInfo().kafaWeekdays || [1, 2, 4]).includes(dow);
+        const yrCfg = getYearAcademicConfig(y);
 
         const special = (state.specialHolidays || []).find(item => item.date === isoStr);
         if (special) {
           return { type: "cuti_khas", isSchoolDay: false, isKafaWeekday, label: "CUTI KHAS", title: special.title };
         }
-        if (y === 2027 && KPM_FESTIVE_2027[isoStr]) {
-          return { type: "cuti_perayaan", isSchoolDay: false, isKafaWeekday, label: "CUTI PERAYAAN", title: KPM_FESTIVE_2027[isoStr] };
+        if (yrCfg.festive && yrCfg.festive[isoStr]) {
+          return { type: "cuti_perayaan", isSchoolDay: false, isKafaWeekday, label: "CUTI PERAYAAN", title: yrCfg.festive[isoStr] };
         }
-        if (y === 2027) {
-          for (const brk of KPM_BREAKS_2027) {
+        if (Array.isArray(yrCfg.breaks)) {
+          for (const brk of yrCfg.breaks) {
             if (isoStr >= brk.start && isoStr <= brk.end) {
               return { type: "cuti_penggal", isSchoolDay: false, isKafaWeekday, label: "CUTI PENGGAL", title: brk.name };
             }
@@ -2643,6 +3057,42 @@
 
       function getBerhentiStudents() {
         return state.muridList.filter(m => m.status === "berhenti");
+      }
+
+
+      const STREAM_ORDER = {
+        "SYAFIE": 1,
+        "HANAFI": 2,
+        "MALIKI": 3,
+        "HAMBALI": 4
+      };
+
+      function compareClassNames(aName, bName) {
+        const aStr = String(aName || "").trim().toUpperCase();
+        const bStr = String(bName || "").trim().toUpperCase();
+        const aMatch = aStr.match(/^(\d+)\s*(.*)$/);
+        const bMatch = bStr.match(/^(\d+)\s*(.*)$/);
+
+        if (aMatch && bMatch) {
+          const aYear = parseInt(aMatch[1], 10);
+          const bYear = parseInt(bMatch[1], 10);
+          if (aYear !== bYear) return aYear - bYear;
+
+          const aStream = aMatch[2].trim();
+          const bStream = bMatch[2].trim();
+          const aRank = STREAM_ORDER[aStream] || 99;
+          const bRank = STREAM_ORDER[bStream] || 99;
+          if (aRank !== bRank) return aRank - bRank;
+          return aStream.localeCompare(bStream);
+        }
+        if (aMatch && !bMatch) return -1;
+        if (!aMatch && bMatch) return 1;
+        return aStr.localeCompare(bStr);
+      }
+
+      function sortClassesList() {
+        if (!Array.isArray(state.classes)) return;
+        state.classes.sort((a, b) => compareClassNames(a.name, b.name));
       }
 
       function getClassObj(className) {
@@ -2810,6 +3260,7 @@
       }
 
       function renderClassControls() {
+        sortClassesList();
         const activeStudents = getActiveStudents();
         const totalAll = activeStudents.length;
 
@@ -2985,7 +3436,10 @@
         const months = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
         const shortDays = ["Ahd", "Isn", "Sel", "Rab", "Kha", "Jum", "Sab"];
 
-        let totalKafaActiveDays = 0, totalIsnin = 0, totalSelasa = 0, totalKhamis = 0, totalSpecialOnKafa = 0;
+        let totalKafaActiveDays = 0, totalSpecialOnKafa = 0;
+        const dowCounts = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+        const dowShort = ["Ahd", "Isn", "Sel", "Rab", "Kha", "Jum", "Sab"];
+        const activeWeekdays = getSchoolInfo().kafaWeekdays || [1, 2, 4];
 
         for (let m = 1; m <= 12; m++) {
           const daysInMonth = new Date(year, m, 0).getDate();
@@ -2995,24 +3449,25 @@
             const dow = new Date(year, m - 1, d).getDay();
             if (cls.type === "school_day") {
               totalKafaActiveDays++;
-              if (dow === 1) totalIsnin++;
-              else if (dow === 2) totalSelasa++;
-              else if (dow === 4) totalKhamis++;
+              dowCounts[dow] = (dowCounts[dow] || 0) + 1;
             } else if (cls.type === "cuti_khas" && cls.isKafaWeekday) {
               totalSpecialOnKafa++;
             }
           }
         }
 
+        const breakdownText = activeWeekdays.slice().sort().map(d => `${dowShort[d]}:${dowCounts[d] || 0}`).join(" • ");
+        const weeksEst = activeWeekdays.length ? (totalKafaActiveDays / activeWeekdays.length).toFixed(1) : "0";
+
         document.getElementById("calSummaryGrid").innerHTML = `
           <div class="cal-sum-card">
             <h4>Hari Sekolah KAFA (${year})</h4>
             <div class="num">${totalKafaActiveDays} Hari</div>
-            <div class="sub">~${(totalKafaActiveDays / 3).toFixed(1)} Minggu</div>
+            <div class="sub">~${weeksEst} Minggu</div>
           </div>
           <div class="cal-sum-card">
             <h4>Pecahan Hari</h4>
-            <div class="num" style="font-size:0.95rem;">Isn:${totalIsnin} • Sel:${totalSelasa} • Kha:${totalKhamis}</div>
+            <div class="num" style="font-size:0.95rem;">${breakdownText || "-"}</div>
             <div class="sub">Jadual mingguan KAFA</div>
           </div>
           <div class="cal-sum-card">
@@ -3045,21 +3500,18 @@
         }
 
         const termBody = document.getElementById("termScheduleTableBody");
-        if (year === 2027) {
-          termBody.innerHTML = KPM_TERMS_2027.map(t => {
-            let kafaCount = 0;
-            let cur = new Date(t.start + "T00:00:00");
-            const endDt = new Date(t.end + "T00:00:00");
-            while (cur <= endDt) {
-              const iso = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}-${String(cur.getDate()).padStart(2, "0")}`;
-              if (classifyDate(iso).type === "school_day") kafaCount++;
-              cur.setDate(cur.getDate() + 1);
-            }
-            return `<tr><td><strong>${t.name}</strong></td><td>${t.start} - ${t.end}</td><td><strong style="color:var(--purple-800);">${kafaCount} hari</strong></td></tr>`;
-          }).join("");
-        } else {
-          termBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--ink-500);">Kalendar sesi ${year} disusun mengikut hari persekolahan KAFA yang ditetapkan.</td></tr>`;
-        }
+        const yrCfg = getYearAcademicConfig(year);
+        termBody.innerHTML = (yrCfg.terms || []).map(t => {
+          let kafaCount = 0;
+          let cur = new Date(t.start + "T00:00:00");
+          const endDt = new Date(t.end + "T00:00:00");
+          while (cur <= endDt) {
+            const iso = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}-${String(cur.getDate()).padStart(2, "0")}`;
+            if (classifyDate(iso).type === "school_day") kafaCount++;
+            cur.setDate(cur.getDate() + 1);
+          }
+          return `<tr><td><strong>${t.name}</strong></td><td>${t.start} - ${t.end}</td><td><strong style="color:var(--purple-800);">${kafaCount} hari</strong></td></tr>`;
+        }).join("");
 
         const monthsGrid = document.getElementById("calMonthsGrid");
         let monthsHtml = "";
@@ -3304,10 +3756,23 @@
       function openModal(id) { document.getElementById(id).classList.add("open"); }
       function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
+      function highlightQuickYearBtn(yr) {
+        document.querySelectorAll(".quick-year-btn").forEach(btn => {
+          const isMatch = Number(btn.getAttribute("data-qyear")) === Number(yr);
+          btn.classList.toggle("btn-primary", isMatch);
+          btn.classList.toggle("btn-outline", !isMatch);
+        });
+      }
+
+      window.__kafaOpenSessionYear = openSessionYearModal;
       function openSessionYearModal() {
-        document.getElementById("inputSessionYear").value = state.sessionYear || 2027;
+        const curYr = Number(state.sessionYear || 2027);
+        document.getElementById("inputSessionYear").value = curYr;
+        highlightQuickYearBtn(curYr);
         openModal("modalEditSessionYear");
       }
+
+      window.__kafaOpenEditSchool = openEditSchoolModal;
 
       function openEditSchoolModal() {
         const info = getSchoolInfo();
@@ -3405,6 +3870,7 @@
       }
 
       function renderManageClassList() {
+        sortClassesList();
         const box = document.getElementById("manageClassList");
         const activeStudents = getActiveStudents();
         box.innerHTML = state.classes.map(clsObj => {
@@ -3527,27 +3993,36 @@
 
         document.querySelectorAll(".quick-year-btn").forEach(btn => {
           btn.addEventListener("click", () => {
-            document.getElementById("inputSessionYear").value = btn.getAttribute("data-qyear");
+            const qy = Number(btn.getAttribute("data-qyear"));
+            document.getElementById("inputSessionYear").value = qy;
+            highlightQuickYearBtn(qy);
           });
+        });
+
+        document.getElementById("inputSessionYear").addEventListener("input", (e) => {
+          highlightQuickYearBtn(Number(e.target.value));
         });
 
         document.getElementById("btnSaveSessionYear").addEventListener("click", () => {
           const val = Number(document.getElementById("inputSessionYear").value);
-          if (!val || val < 2020 || val > 2050) return showToast("⚠️ Sila masukkan tahun yang sah.");
+          if (!val || val < 2020 || val > 2050) return showToast("⚠️ Sila masukkan tahun yang sah (2020 - 2050).");
           state.sessionYear = val;
           const parts = currentDate.split("-");
           if (parts.length === 3) {
-            currentDate = `${val}-${parts[1]}-${parts[2]}`;
+            const maxDay = new Date(val, Number(parts[1]), 0).getDate();
+            const safeDay = String(Math.min(Number(parts[2]), maxDay)).padStart(2, "0");
+            currentDate = `${val}-${parts[1]}-${safeDay}`;
             dateInput.value = currentDate;
           }
           saveState();
           syncSessionYearDisplay();
           updateDayBanner();
           renderGuruList();
+          renderMuridList();
           renderLeaveSummaryTable();
-          if (currentTab === "kalendar") renderCalendarPanel();
+          renderCalendarPanel();
           closeModal("modalEditSessionYear");
-          showToast(`📅 Tahun sesi dikemas kini kepada ${val}!`);
+          showToast(`📅 Tahun sesi & kalendar ditukar kepada ${val}!`);
         });
 
         document.getElementById("btnToggleSpecialHoliday").addEventListener("click", () => openSpecialHolidayModal(currentDate));
@@ -3595,9 +4070,10 @@
             state.guruList = JSON.parse(JSON.stringify(DEFAULT_GURU_LIST));
             state.classes = JSON.parse(JSON.stringify(DEFAULT_CLASSES));
             state.muridList = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
-            if (!state.specialHolidays || !state.specialHolidays.length) {
-              state.specialHolidays = JSON.parse(JSON.stringify(DEFAULT_SPECIAL_HOLIDAYS));
-            }
+            state.specialHolidays = JSON.parse(JSON.stringify(DEFAULT_SPECIAL_HOLIDAYS));
+            state.customJata = "";
+            state.customLogo = "";
+            sortClassesList();
             selectedClass = state.classes[0].name;
             selectedAlphaFilter = "SEMUA";
             selectedStudentIds.clear();
@@ -3994,6 +4470,106 @@
         document.addEventListener("input", (e) => {
           if (e.target.getAttribute("data-action") === "note") {
             setAttendanceNote(e.target.getAttribute("data-type"), e.target.getAttribute("data-id"), e.target.value);
+          }
+        });
+
+
+        // Cloud Sync Berpusat (Semua Guru & Pelayan)
+        updateCloudSyncUI(cloudSyncUrl ? "Bersambung ke Pangkalan Data Awan" : "Mod Tempatan Sahaja", Boolean(cloudSyncUrl));
+
+        window.__kafaOpenCloudSync = openCloudSyncModal;
+        function openCloudSyncModal() {
+          document.getElementById("inputCloudSyncUrl").value = cloudSyncUrl || DEFAULT_CLOUD_SYNC_URL || "";
+          updateCloudSyncUI(cloudSyncUrl ? "Bersambung ke Pangkalan Data Awan" : "Mod Tempatan Sahaja", Boolean(cloudSyncUrl));
+          openModal("modalCloudSync");
+        }
+
+        window.__kafaQuickSync = async function () {
+          if (!cloudSyncUrl) {
+            openCloudSyncModal();
+            return;
+          }
+          showToast("🔄 Menyegerakkan data dengan awan...");
+          await pushToCloud(true);
+          await pullFromCloud(false);
+        };
+
+        window.__kafaCopySyncLink = function () {
+          const urlVal = (cloudSyncUrl || DEFAULT_CLOUD_SYNC_URL || "").trim();
+          const baseUrl = window.location.href.split("?")[0].split("#")[0];
+          const shareLink = urlVal ? (baseUrl + "?sync=" + encodeURIComponent(urlVal)) : baseUrl;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareLink).then(() => showToast("🔗 Pautan Segerak disalin! Kongsi ke guru.")).catch(() => fallbackCopy(shareLink));
+          } else {
+            fallbackCopy(shareLink);
+          }
+        };
+
+        document.getElementById("btnOpenCloudSync").addEventListener("click", openCloudSyncModal);
+        document.getElementById("btnSheetCloudSync").addEventListener("click", () => {
+          closeModal("modalExportSheet");
+          openCloudSyncModal();
+        });
+
+        document.getElementById("btnSaveCloudSyncUrl").addEventListener("click", async () => {
+          const urlVal = document.getElementById("inputCloudSyncUrl").value.trim();
+          if (!urlVal || !urlVal.startsWith("https://")) {
+            return showToast("⚠️ Masukkan pautan Web App https://script.google.com/.../exec yang sah.");
+          }
+          cloudSyncUrl = urlVal;
+          safeSetItem(SYNC_URL_KEY, urlVal);
+          await pullFromCloud(false);
+          await pushToCloud(true);
+        });
+
+        document.getElementById("btnManualSyncNow").addEventListener("click", async () => {
+          if (!cloudSyncUrl) return showToast("⚠️ Sila masukkan pautan Web App terlebih dahulu.");
+          await pushToCloud(true);
+          await pullFromCloud(false);
+        });
+
+        document.getElementById("btnCopyShareGuruLink").addEventListener("click", () => {
+          const urlVal = (document.getElementById("inputCloudSyncUrl").value.trim() || cloudSyncUrl);
+          if (!urlVal) return showToast("⚠️ Masukkan & simpan pautan Web App dahulu.");
+          const baseUrl = window.location.href.split("?")[0].split("#")[0];
+          const shareLink = baseUrl + "?sync=" + encodeURIComponent(urlVal);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareLink).then(() => showToast("🔗 Pautan Guru disalin! Kongsi ke WhatsApp guru.")).catch(() => fallbackCopy(shareLink));
+          } else {
+            fallbackCopy(shareLink);
+          }
+        });
+
+        document.getElementById("btnCopyGasCode").addEventListener("click", () => {
+          const codeTxt = document.getElementById("gasScriptCodeBox").value;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(codeTxt).then(() => showToast("📋 Kod Apps Script disalin!")).catch(() => fallbackCopy(codeTxt));
+          } else {
+            fallbackCopy(codeTxt);
+          }
+        });
+
+        document.getElementById("btnDisconnectCloudSync").addEventListener("click", () => {
+          cloudSyncUrl = "";
+          safeSetItem(SYNC_URL_KEY, "");
+          document.getElementById("inputCloudSyncUrl").value = "";
+          updateCloudSyncUI("Mod Tempatan Sahaja", false);
+          showToast("🔌 Sambungan Sync Awan diputuskan.");
+        });
+
+        if (cloudSyncUrl) {
+          pullFromCloud(true);
+        }
+
+        setInterval(() => {
+          if (cloudSyncUrl && !document.hidden) {
+            pullFromCloud(true);
+          }
+        }, 15000);
+
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && cloudSyncUrl) {
+            pullFromCloud(true);
           }
         });
 
