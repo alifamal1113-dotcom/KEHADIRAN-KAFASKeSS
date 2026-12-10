@@ -710,12 +710,14 @@
       function openMod(id) { document.getElementById(id).classList.add("open"); }
       function closeMod(id) { document.getElementById(id).classList.remove("open"); }
 
+      var LOCKED_SYNC_URL = "https://script.google.com/macros/s/AKfycbwrbe3v_CA9tqM1nwcj-AzHUCxSwpnm_IVMnUX7yoUqoxllnLvHfYdxOGeNXd41HmgA/exec";
       function getSyncUrl() {
         try {
           var q = new URLSearchParams(window.location.search).get("sync");
           if (q && q.indexOf("https://") === 0) { setS(SYNC_KEY, q); return q; }
         } catch (e) {}
-        return (getS(SYNC_KEY) || DEFAULT_SYNC_URL || "").trim();
+        var saved = (getS(SYNC_KEY) || "").trim();
+        return saved.indexOf("https://") === 0 ? saved : LOCKED_SYNC_URL;
       }
 
       function pushCloud() {
@@ -839,6 +841,9 @@
 
         p.catch(function () {
             return pullViaJsonp(u, showMsg);
+          })
+          .catch(function () {
+            return pullViaJsonp("https://docs.google.com/spreadsheets/d/1WFB1Z_f_u-f8wLsLEzgROAPr-tPDGAlNR5AsAJAqwVw/gviz/tq?tqx=out:json&sheet=PORTAL_DATA", showMsg);
           })
           .then(function (d) {
             handlePulledData(d, showMsg);
@@ -1165,6 +1170,7 @@
       renderGuru();
       renderMurid();
       pullCloud(false);
+      setTimeout(function () { pushCloud(); }, 1500);
       setInterval(function () {
         if (typeof document !== "undefined" && !document.hidden) {
           pullCloud(false);
