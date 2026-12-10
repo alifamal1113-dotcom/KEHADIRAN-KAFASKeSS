@@ -360,8 +360,13 @@
         <label>Web App URL (/exec)</label>
         <input type="text" id="inpSyncExecUrl" value="https://script.google.com/macros/s/AKfycbwrbe3v_CA9tqM1nwcj-AzHUCxSwpnm_IVMnUX7yoUqoxllnLvHfYdxOGeNXd41HmgA/exec" />
       </div>
+      <div id="syncDiagMsg" style="font-size:0.75rem; color:#6b6480; background:#f8f6fc; border:1px solid #e6e1f2; border-radius:8px; padding:8px; margin-bottom:10px;">
+        Pastikan Apps Script di-deploy dengan <strong>Who has access: Anyone</strong> agar server lain boleh membaca &amp; menyimpan data yang sama.
+      </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-primary" id="btnSaveSyncUrl">Simpan &amp; Sync</button>
+        <button type="button" class="btn btn-subtle" id="btnPushNowModal">⬆️ Hantar Data Ke Awan</button>
+        <button type="button" class="btn btn-amber" id="btnCopySyncLinkModal">🔗 Salin Pautan Segerak</button>
         <button type="button" class="btn btn-outline" data-close="modSync">Tutup</button>
       </div>
     </div>
@@ -793,8 +798,12 @@
               if (showMsg) toast("ℹ️ Tiada data baharu di awan.");
             }
           })
-          .catch(function () {
+          .catch(function (err) {
             setSyncLabel("Mod Tempatan");
+            var diag = document.getElementById("syncDiagMsg");
+            if (diag) {
+              diag.innerHTML = "⚠️ Sambungan ke Web App gagal/disekat (" + esc(String(err && err.message || "Ralat Rangkaian")) + "). Semak akses <strong>Who has access: Anyone</strong> pada deployment Apps Script.";
+            }
             if (showMsg) toast("⚠️ Gagal sambung ke Web App Apps Script.");
           })
           .finally(function () {
@@ -912,7 +921,21 @@
           openMod("modSync");
         } else if (e.target.closest("#btnSaveSyncUrl")) {
           var su = document.getElementById("inpSyncExecUrl").value.trim();
-          if (su) { setS(SYNC_KEY, su); pullCloud(true); closeMod("modSync"); }
+          if (su) { setS(SYNC_KEY, su); pullCloud(true); }
+        } else if (e.target.closest("#btnPushNowModal")) {
+          var su2 = document.getElementById("inpSyncExecUrl").value.trim();
+          if (su2) setS(SYNC_KEY, su2);
+          pushCloud();
+          toast("⬆️ Data dihantar ke Google Sheets...");
+        } else if (e.target.closest("#btnCopySyncLinkModal")) {
+          var su3 = (document.getElementById("inpSyncExecUrl").value || getSyncUrl()).trim();
+          var base = window.location.href.split("?")[0].split("#")[0];
+          var shareU = su3 ? (base + "?sync=" + encodeURIComponent(su3)) : base;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareU).then(function () { toast("🔗 Pautan segerak disalin!"); });
+          } else {
+            prompt("Salin pautan ini:", shareU);
+          }
         } else if (e.target.closest("#btnAllGuruHadir")) {
           var drG = getDayObj();
           state.guruList.forEach(function (g) {
