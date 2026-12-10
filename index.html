@@ -724,25 +724,82 @@
         }).catch(function () {});
       }
 
+      var __isPulling = false;
+      function setSyncLabel(txt) {
+        var el = document.getElementById("dispSyncStatus");
+        if (el) el.textContent = txt;
+      }
+
+      function mergeRemoteState(d) {
+        if (!d || typeof d !== "object" || d.empty) return false;
+        var changed = false;
+        if (d.sessionYear) { state.sessionYear = Number(d.sessionYear); changed = true; }
+        if (typeof d.jawiName === "string") { state.jawiName = d.jawiName; changed = true; }
+        if (typeof d.schoolName === "string" && d.schoolName) { state.schoolName = d.schoolName; changed = true; }
+        if (typeof d.address === "string") { state.address = d.address; changed = true; }
+        if (typeof d.email === "string") { state.email = d.email; changed = true; }
+        if (typeof d.schoolCode === "string") { state.schoolCode = d.schoolCode; changed = true; }
+        if (typeof d.upkkCode === "string") { state.upkkCode = d.upkkCode; changed = true; }
+        if (typeof d.headTeacher === "string") { state.headTeacher = d.headTeacher; changed = true; }
+        if (Array.isArray(d.kafaWeekdays) && d.kafaWeekdays.length) { state.kafaWeekdays = d.kafaWeekdays; changed = true; }
+        if (typeof d.customLogo === "string" && d.customLogo) { state.customLogo = d.customLogo; changed = true; }
+        if (typeof d.customJata === "string" && d.customJata) { state.customJata = d.customJata; changed = true; }
+        if (Array.isArray(d.guruList) && d.guruList.length) { state.guruList = d.guruList; changed = true; }
+        if (Array.isArray(d.classes) && d.classes.length) {
+          state.classes = d.classes;
+          if (!state.classes.some(function (c) { return c.name === activeClass; }) && activeClass !== "SEMUA") {
+            activeClass = state.classes[0].name;
+          }
+          changed = true;
+        }
+        if (Array.isArray(d.muridList) && d.muridList.length) { state.muridList = d.muridList; changed = true; }
+        if (d.records && typeof d.records === "object") {
+          if (!state.records) state.records = {};
+          Object.keys(d.records).forEach(function (dt) {
+            if (!state.records[dt]) state.records[dt] = { guru: {}, murid: {} };
+            var rg = (d.records[dt] && d.records[dt].guru) || {};
+            var rm = (d.records[dt] && d.records[dt].murid) || {};
+            Object.keys(rg).forEach(function (gid) { state.records[dt].guru[gid] = rg[gid]; });
+            Object.keys(rm).forEach(function (mid) { state.records[dt].murid[mid] = rm[mid]; });
+          });
+          changed = true;
+        }
+        return changed;
+      }
+
       function pullCloud(showMsg) {
         var u = getSyncUrl();
-        if (!u || typeof fetch !== "function") return;
+        if (!u || typeof fetch !== "function" || __isPulling) return;
+        __isPulling = true;
+        setSyncLabel("Menyegerak...");
         var sep = u.indexOf("?") === -1 ? "?" : "&";
         fetch(u + sep + "t=" + Date.now(), { method: "GET" })
-          .then(function (r) { return r.json(); })
-          .then(function (d) {
-            if (d && !d.empty && Array.isArray(d.guruList) && d.guruList.length && Array.isArray(d.muridList) && d.muridList.length) {
-              state = Object.assign({}, state, d);
-              if (!state.classes || !state.classes.length) state.classes = JSON.parse(document.getElementById("seedCls").textContent);
-              activeClass = state.classes[0] ? state.classes[0].name : activeClass;
+          .then(function (r) { return r.text(); })
+          .then(function (rawTxt) {
+            var d = null;
+            try { d = JSON.parse(rawTxt); } catch (e) {}
+            if (d && d.empty) {
+              setSyncLabel("Segerak Aktif");
+              pushCloud();
+            } else if (mergeRemoteState(d)) {
               persist(true);
               renderEmblems(); renderTopMeta(); renderGuru(); renderMurid();
               if (activeTab === "kalendar") renderCalendar();
               else if (activeTab === "baki_cuti") renderCuti();
+              setSyncLabel("Segerak Aktif");
               if (showMsg) toast("☁️ Data disegerakkan dari Google Sheets!");
+            } else {
+              setSyncLabel("Segerak Aktif");
+              if (showMsg) toast("ℹ️ Tiada data baharu di awan.");
             }
           })
-          .catch(function () {});
+          .catch(function () {
+            setSyncLabel("Mod Tempatan");
+            if (showMsg) toast("⚠️ Gagal sambung ke Web App Apps Script.");
+          })
+          .finally(function () {
+            __isPulling = false;
+          });
       }
 
       function removeMuridIds(ids) {
@@ -1034,12 +1091,25 @@
         }
       });
 
-      // Render segera semasa dimuatkan
+      // Render segera semasa dimuatkan & segerak berkala antara pelayan
       renderEmblems();
       renderTopMeta();
       renderGuru();
       renderMurid();
       pullCloud(false);
+      setInterval(function () {
+        if (typeof document !== "undefined" && !document.hidden) {
+          pullCloud(false);
+        }
+      }, 12000);
+      if (typeof document !== "undefined" && document.addEventListener) {
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) pullCloud(false);
+        });
+      }
+      if (typeof window !== "undefined" && window.addEventListener) {
+        window.addEventListener("focus", function () { pullCloud(false); });
+      }
     })();
   </script>
 </body>
