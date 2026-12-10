@@ -357,8 +357,8 @@
         Google Sheet ID: <strong>1WFB1Z_f_u-f8wLsLEzgROAPr-tPDGAlNR5AsAJAqwVw</strong>
       </p>
       <div class="fg">
-        <label>Web App URL (/exec)</label>
-        <input type="text" id="inpSyncExecUrl" value="https://script.google.com/macros/s/AKfycbwrbe3v_CA9tqM1nwcj-AzHUCxSwpnm_IVMnUX7yoUqoxllnLvHfYdxOGeNXd41HmgA/exec" />
+        <label>Web App URL (/exec) — Tertanam Kekal (Auto-Segerak Semua Pelayar)</label>
+        <input type="text" id="inpSyncExecUrl" readonly style="background:#f3f1f8;color:#2e1065;font-weight:700;" value="https://script.google.com/macros/s/AKfycbwrbe3v_CA9tqM1nwcj-AzHUCxSwpnm_IVMnUX7yoUqoxllnLvHfYdxOGeNXd41HmgA/exec" />
       </div>
       <div id="syncDiagMsg" style="font-size:0.75rem; color:#6b6480; background:#f8f6fc; border:1px solid #e6e1f2; border-radius:8px; padding:8px; margin-bottom:10px;">
         Pastikan Apps Script di-deploy dengan <strong>Who has access: Anyone</strong> agar server lain boleh membaca &amp; menyimpan data yang sama.
@@ -741,14 +741,10 @@
       function openMod(id) { document.getElementById(id).classList.add("open"); }
       function closeMod(id) { document.getElementById(id).classList.remove("open"); }
 
-      var LOCKED_SYNC_URL = "https://script.google.com/macros/s/AKfycbwrbe3v_CA9tqM1nwcj-AzHUCxSwpnm_IVMnUX7yoUqoxllnLvHfYdxOGeNXd41HmgA/exec";
+      var EMBEDDED_EXEC_URL = "https://script.google.com/macros/s/AKfycbwrbe3v_CA9tqM1nwcj-AzHUCxSwpnm_IVMnUX7yoUqoxllnLvHfYdxOGeNXd41HmgA/exec";
+      setS(SYNC_KEY, EMBEDDED_EXEC_URL);
       function getSyncUrl() {
-        try {
-          var q = new URLSearchParams(window.location.search).get("sync");
-          if (q && q.indexOf("https://") === 0) { setS(SYNC_KEY, q); return q; }
-        } catch (e) {}
-        var saved = (getS(SYNC_KEY) || "").trim();
-        return saved.indexOf("https://") === 0 ? saved : LOCKED_SYNC_URL;
+        return EMBEDDED_EXEC_URL;
       }
 
       function pushCloud() {
@@ -757,6 +753,8 @@
         fetch(u, {
           method: "POST",
           mode: "no-cors",
+          redirect: "follow",
+          credentials: "omit",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(state)
         }).catch(function () {});
@@ -866,7 +864,7 @@
         setSyncLabel("Menyegerak...");
         var sep = u.indexOf("?") === -1 ? "?" : "&";
         var p = (typeof fetch === "function")
-          ? fetch(u + sep + "t=" + Date.now(), { method: "GET" })
+          ? fetch(u + sep + "t=" + Date.now(), { method: "GET", redirect: "follow", credentials: "omit" })
               .then(function (r) { return r.text(); })
               .then(function (rawTxt) { return JSON.parse(rawTxt); })
           : Promise.reject(new Error("Tiada fetch"));
