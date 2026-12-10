@@ -772,37 +772,82 @@
         return changed;
       }
 
+      function handlePulledData(d, showMsg) {
+        if (d && d.empty) {
+          setSyncLabel("Segerak Aktif");
+          pushCloud();
+        } else if (mergeRemoteState(d)) {
+          persist(true);
+          renderEmblems(); renderTopMeta(); renderGuru(); renderMurid();
+          if (activeTab === "kalendar") renderCalendar();
+          else if (activeTab === "baki_cuti") renderCuti();
+          setSyncLabel("Segerak Aktif");
+          if (showMsg) toast("☁️ Data disegerakkan dari Google Sheets!");
+        } else {
+          setSyncLabel("Segerak Aktif");
+          if (showMsg) toast("ℹ️ Tiada data baharu di awan.");
+        }
+      }
+
+      function pullViaJsonp(u, showMsg) {
+        return new Promise(function (resolve, reject) {
+          if (typeof document === "undefined" || !document.createElement) return reject(new Error("Tiada DOM"));
+          var cbName = "__kafaJsonpCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+          var scr = document.createElement("script");
+          var done = false;
+          var timer = setTimeout(function () {
+            if (!done) {
+              done = true;
+              cleanup();
+              reject(new Error("Tamad masa JSONP"));
+            }
+          }, 9000);
+          function cleanup() {
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+            if (scr && scr.parentNode) scr.parentNode.removeChild(scr);
+          }
+          window[cbName] = function (payload) {
+            if (done) return;
+            done = true;
+            cleanup();
+            resolve(payload);
+          };
+          scr.onerror = function () {
+            if (done) return;
+            done = true;
+            cleanup();
+            reject(new Error("Ralat muat skrip JSONP"));
+          };
+          var sep = u.indexOf("?") === -1 ? "?" : "&";
+          scr.src = u + sep + "callback=" + encodeURIComponent(cbName) + "&t=" + Date.now();
+          document.body.appendChild(scr);
+        });
+      }
+
       function pullCloud(showMsg) {
         var u = getSyncUrl();
-        if (!u || typeof fetch !== "function" || __isPulling) return;
+        if (!u || __isPulling) return;
         __isPulling = true;
         setSyncLabel("Menyegerak...");
         var sep = u.indexOf("?") === -1 ? "?" : "&";
-        fetch(u + sep + "t=" + Date.now(), { method: "GET" })
-          .then(function (r) { return r.text(); })
-          .then(function (rawTxt) {
-            var d = null;
-            try { d = JSON.parse(rawTxt); } catch (e) {}
-            if (d && d.empty) {
-              setSyncLabel("Segerak Aktif");
-              pushCloud();
-            } else if (mergeRemoteState(d)) {
-              persist(true);
-              renderEmblems(); renderTopMeta(); renderGuru(); renderMurid();
-              if (activeTab === "kalendar") renderCalendar();
-              else if (activeTab === "baki_cuti") renderCuti();
-              setSyncLabel("Segerak Aktif");
-              if (showMsg) toast("☁️ Data disegerakkan dari Google Sheets!");
-            } else {
-              setSyncLabel("Segerak Aktif");
-              if (showMsg) toast("ℹ️ Tiada data baharu di awan.");
-            }
+        var p = (typeof fetch === "function")
+          ? fetch(u + sep + "t=" + Date.now(), { method: "GET" })
+              .then(function (r) { return r.text(); })
+              .then(function (rawTxt) { return JSON.parse(rawTxt); })
+          : Promise.reject(new Error("Tiada fetch"));
+
+        p.catch(function () {
+            return pullViaJsonp(u, showMsg);
+          })
+          .then(function (d) {
+            handlePulledData(d, showMsg);
           })
           .catch(function (err) {
             setSyncLabel("Mod Tempatan");
             var diag = document.getElementById("syncDiagMsg");
             if (diag) {
-              diag.innerHTML = "⚠️ Sambungan ke Web App gagal/disekat (" + esc(String(err && err.message || "Ralat Rangkaian")) + "). Semak akses <strong>Who has access: Anyone</strong> pada deployment Apps Script.";
+              diag.innerHTML = "⚠️ Sambungan ke Web App gagal/disekat (" + esc(String(err && err.message || "Ralat Rangkaian")) + "). Pastikan <strong>Who has access: Anyone</strong> dipilih semasa Deploy Apps Script dan URL <code>/exec</code> adalah terkini.";
             }
             if (showMsg) toast("⚠️ Gagal sambung ke Web App Apps Script.");
           })
