@@ -440,7 +440,7 @@
               <select id="selClass" style="flex:1; min-width:170px; padding:8px 10px; border:1px solid var(--navy-800); border-radius:8px; font-weight:700; background:#fff;"></select>
               <button type="button" class="btn btn-light" id="btnEditTeacher">Guru Kelas</button>
             </div>
-            <div class="chips-wrap" id="clsChipsWrap"></div>
+            
           </div>
 
           <input type="text" class="search-box" id="inpSearchMurid" placeholder="Cari nama penuh murid..." />
@@ -602,6 +602,33 @@
     </div>
   </div>
 
+  
+  <div class="modal-bg" id="modEditGuru">
+    <div class="modal-card">
+      <h3 style="font-weight:800; margin-bottom:10px;">Edit Nama &amp; Jawatan Guru</h3>
+      <input type="hidden" id="editGuruId" />
+      <div class="fg"><label>Nama Penuh Guru</label><input type="text" id="inpEditGuruName" /></div>
+      <div class="fg"><label>Jawatan</label><input type="text" id="inpEditGuruRole" /></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-light" data-close="modEditGuru">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnSaveEditGuru">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modEditMurid">
+    <div class="modal-card">
+      <h3 style="font-weight:800; margin-bottom:10px;">Edit Nama &amp; Kelas Pelajar</h3>
+      <input type="hidden" id="editMuridId" />
+      <div class="fg"><label>Nama Penuh Pelajar</label><input type="text" id="inpEditMuridName" /></div>
+      <div class="fg"><label>Kelas</label><select id="selEditMuridClass"></select></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-light" data-close="modEditMurid">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnSaveEditMurid">Simpan</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toastBox"></div>
 
   <script id="seedCls" type="application/json">[{"name": "1 SYAFIE", "teacher": ""}, {"name": "1 HANAFI", "teacher": ""}, {"name": "2 SYAFIE", "teacher": ""}, {"name": "2 HANAFI", "teacher": ""}, {"name": "3 SYAFIE", "teacher": "USTAZAH FARAHWAHIDA"}, {"name": "3 HANAFI", "teacher": "USTAZAH ASMAA"}, {"name": "3 HAMBALI", "teacher": "USTAZAH NORIDA"}, {"name": "4 SYAFIE", "teacher": ""}, {"name": "4 HANAFI", "teacher": ""}, {"name": "4 HAMBALI", "teacher": ""}, {"name": "5 SYAFIE", "teacher": ""}, {"name": "5 HANAFI", "teacher": ""}, {"name": "5 MALIKI", "teacher": ""}, {"name": "5 HAMBALI", "teacher": ""}]</script>
@@ -755,7 +782,7 @@
         var list = state.guruList.filter(function (g) { return !q || g.name.toLowerCase().indexOf(q) !== -1 || (g.role || "").toLowerCase().indexOf(q) !== -1; });
         document.getElementById("guruListWrap").innerHTML = list.map(function (g, i) {
           var rec = dr.guru[g.id] || {}, st = rec.status || "", lv = calcLeave(g);
-          return "<div class='row-card'><div class='row-left'><span class='row-idx'>" + (i + 1) + "</span><div><div class='row-name'>" + esc(g.name) + "</div><div class='row-sub'><span>" + esc(g.role || "Guru KAFA") + (rec.time ? " • " + esc(rec.time) : "") + "</span><span class='pill-info'>Sakit: " + lv.s + "/15</span><span class='pill-info'>CRK: " + lv.c + "/7</span></div></div></div><div class='row-right'><div class='status-grid'><button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='hadir'>Hadir</button><button type='button' class='st-btn " + (st === "cuti_sakit" ? "on-cuti_sakit" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='cuti_sakit'>Sakit</button><button type='button' class='st-btn " + (st === "cuti_crk" ? "on-cuti_crk" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='cuti_crk'>CRK</button><button type='button' class='st-btn " + (st === "rasmi" ? "on-rasmi" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='rasmi'>Rasmi</button></div><input type='text' class='note-box' data-nkind='guru' data-id='" + g.id + "' placeholder='Catatan...' value='" + esc(rec.note || "") + "' /></div></div>";
+          return "<div class='row-card'><div class='row-left'><span class='row-idx'>" + (i + 1) + "</span><div style='flex:1;min-width:0;'><div class='row-name'>" + esc(g.name) + "</div><div class='row-sub'><span>" + esc(g.role || "Guru KAFA") + (rec.time ? " • " + esc(rec.time) : "") + "</span><span class='pill-info'>Sakit: " + lv.s + "/15</span><span class='pill-info'>CRK: " + lv.c + "/7</span></div></div><button type='button' class='btn btn-light' style='padding:4px 9px;min-height:30px;font-size:0.72rem;' data-edit-guru='" + g.id + "'>Edit</button></div><div class='row-right'><div class='status-grid'><button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='hadir'>Hadir</button><button type='button' class='st-btn " + (st === "cuti_sakit" ? "on-cuti_sakit" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='cuti_sakit'>Sakit</button><button type='button' class='st-btn " + (st === "cuti_crk" ? "on-cuti_crk" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='cuti_crk'>CRK</button><button type='button' class='st-btn " + (st === "rasmi" ? "on-rasmi" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='rasmi'>Rasmi</button></div><input type='text' class='note-box' data-nkind='guru' data-id='" + g.id + "' placeholder='Catatan...' value='" + esc(rec.note || "") + "' /></div></div>";
         }).join("") || "<p style='text-align:center;padding:14px;color:#6b7280;'>Tiada guru ditemui.</p>";
         renderKpis();
       }
@@ -782,8 +809,7 @@
           var cnt = activeAll.filter(function (m) { return m.kelas === c.name; }).length;
           chips += "<button type='button' class='cls-chip " + (activeClass === c.name ? "active" : "") + "' data-cls='" + esc(c.name) + "'>" + esc(c.name) + " (" + cnt + ")</button>";
         });
-        document.getElementById("clsChipsWrap").innerHTML = chips;
-        var cObj = state.classes.find(function (c) { return c.name === activeClass; });
+var cObj = state.classes.find(function (c) { return c.name === activeClass; });
         document.getElementById("dispClassTeacher").textContent = cObj && cObj.teacher ? ("Guru Kelas: " + cObj.teacher) : ("Kelas Aktif: " + activeClass);
 
         var q = (document.getElementById("inpSearchMurid").value || "").trim().toLowerCase(), dr = getDayObj();
@@ -791,7 +817,7 @@
         updateSelUI(vis);
         document.getElementById("muridListWrap").innerHTML = vis.map(function (m, i) {
           var rec = dr.murid[m.id] || {}, st = rec.status || "", chk = !!selectedIds[m.id];
-          return "<div class='row-card'><div class='row-left'><input type='checkbox' class='row-chk' data-mid='" + m.id + "' " + (chk ? "checked" : "") + " style='width:18px;height:18px;margin-top:4px;' /><div><div class='row-name'>" + (i + 1) + ". " + esc(m.name) + "</div><div class='row-sub'><span class='pill-info'>" + esc(m.kelas) + "</span></div></div></div><div class='row-right'><div class='status-grid'><button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='hadir'>Hadir</button><button type='button' class='st-btn " + (st === "urusan_keluarga" ? "on-urusan_keluarga" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='urusan_keluarga'>Keluarga</button><button type='button' class='st-btn " + (st === "sakit" ? "on-sakit" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='sakit'>Sakit</button><button type='button' class='st-btn " + (st === "tidak_hadir" ? "on-tidak_hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='tidak_hadir'>T. Hadir</button></div><input type='text' class='note-box' data-nkind='murid' data-id='" + m.id + "' placeholder='Catatan...' value='" + esc(rec.note || "") + "' /></div></div>";
+          return "<div class='row-card'><div class='row-left'><input type='checkbox' class='row-chk' data-mid='" + m.id + "' " + (chk ? "checked" : "") + " style='width:18px;height:18px;margin-top:4px;' /><div style='flex:1;min-width:0;'><div class='row-name'>" + (i + 1) + ". " + esc(m.name) + "</div><div class='row-sub'><span class='pill-info'>" + esc(m.kelas) + "</span></div></div><button type='button' class='btn btn-light' style='padding:4px 9px;min-height:30px;font-size:0.72rem;' data-edit-murid='" + m.id + "'>Edit</button></div><div class='row-right'><div class='status-grid'><button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='hadir'>Hadir</button><button type='button' class='st-btn " + (st === "urusan_keluarga" ? "on-urusan_keluarga" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='urusan_keluarga'>Keluarga</button><button type='button' class='st-btn " + (st === "sakit" ? "on-sakit" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='sakit'>Sakit</button><button type='button' class='st-btn " + (st === "tidak_hadir" ? "on-tidak_hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='tidak_hadir'>T. Hadir</button></div><input type='text' class='note-box' data-nkind='murid' data-id='" + m.id + "' placeholder='Catatan...' value='" + esc(rec.note || "") + "' /></div></div>";
         }).join("") || "<p style='text-align:center;padding:14px;color:#6b7280;'>Tiada pelajar.</p>";
         renderKpis();
       }
@@ -914,6 +940,34 @@
 
       document.addEventListener("click", function (e) {
         var tabB = e.target.closest(".nav-tab, .rail-btn"); if (tabB) { switchTab(tabB.getAttribute("data-tab")); return; }
+
+        var egBtn = e.target.closest("[data-edit-guru]");
+        if (egBtn) {
+          var gid = egBtn.getAttribute("data-edit-guru");
+          var gObj = state.guruList.find(function (g) { return g.id === gid; });
+          if (gObj) {
+            document.getElementById("editGuruId").value = gObj.id;
+            document.getElementById("inpEditGuruName").value = gObj.name || "";
+            document.getElementById("inpEditGuruRole").value = gObj.role || "Guru KAFA";
+            openMod("modEditGuru");
+          }
+          return;
+        }
+        var emBtn = e.target.closest("[data-edit-murid]");
+        if (emBtn) {
+          var mid = emBtn.getAttribute("data-edit-murid");
+          var mObj = state.muridList.find(function (m) { return m.id === mid; });
+          if (mObj) {
+            document.getElementById("editMuridId").value = mObj.id;
+            document.getElementById("inpEditMuridName").value = mObj.name || "";
+            var sEl = document.getElementById("selEditMuridClass");
+            sEl.innerHTML = state.classes.map(function (c) { return "<option value='" + esc(c.name) + "'>" + esc(c.name) + "</option>"; }).join("");
+            sEl.value = mObj.kelas;
+            openMod("modEditMurid");
+          }
+          return;
+        }
+
         var clsB = e.target.closest("[data-close]"); if (clsB) { closeMod(clsB.getAttribute("data-close")); return; }
         var calPick = e.target.closest("[data-calpick]"); if (calPick) { activeDate = calPick.getAttribute("data-calpick"); renderTopMeta(); renderGuru(); renderMurid(); switchTab("guru"); return; }
         var stBtn = e.target.closest(".st-btn");
@@ -929,6 +983,24 @@
           var cname = delCls.getAttribute("data-delcls");
           if (state.classes.length <= 1) return toast("Sekurang-kurangnya 1 kelas diperlukan.");
           if (confirm("Padam kelas " + cname + "?")) { state.classes = state.classes.filter(function (c) { return c.name !== cname; }); if (activeClass === cname) activeClass = state.classes[0].name; persist(false); renderClassModalList(); renderMurid(); }
+          return;
+        }
+
+
+        if (e.target.closest("#btnSaveEditGuru")) {
+          var gid2 = document.getElementById("editGuruId").value;
+          var nm2 = document.getElementById("inpEditGuruName").value.trim().toUpperCase();
+          var rl2 = (document.getElementById("inpEditGuruRole").value || "Guru KAFA").trim();
+          var g2 = state.guruList.find(function (g) { return g.id === gid2; });
+          if (g2 && nm2) { g2.name = nm2; g2.role = rl2; persist(false); renderTopMeta(); renderGuru(); renderCuti(); closeMod("modEditGuru"); toast("Nama guru dikemas kini."); }
+          return;
+        }
+        if (e.target.closest("#btnSaveEditMurid")) {
+          var mid2 = document.getElementById("editMuridId").value;
+          var nm3 = document.getElementById("inpEditMuridName").value.trim().toUpperCase();
+          var kl3 = document.getElementById("selEditMuridClass").value;
+          var m3 = state.muridList.find(function (m) { return m.id === mid2; });
+          if (m3 && nm3) { m3.name = nm3; if (kl3) m3.kelas = kl3; persist(false); renderMurid(); closeMod("modEditMurid"); toast("Nama pelajar dikemas kini."); }
           return;
         }
 
