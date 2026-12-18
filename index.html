@@ -264,7 +264,7 @@
     .bottom-nav {
       display: none; position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--navy-950); border-top: 2px solid var(--gold-400);
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       padding: 6px 6px calc(6px + var(--safe-bottom)) 6px; z-index: 900;
     }
     .nav-tab {
@@ -310,8 +310,15 @@
       .cal-grid { grid-template-columns: 1fr; }
     }
     @media print {
-      .left-rail, .bottom-nav, .mobile-bar, .sec-actions, .toolbar, .search-box, .bulk-row, .toast { display: none !important; }
-      .content { margin-left: 0 !important; }
+      @page { size: A4 portrait; margin: 10mm; }
+      .left-rail, .bottom-nav, .mobile-bar, .sec-actions, .toolbar, .search-box, .bulk-row, .class-bar, .toast, .modal-bg { display: none !important; }
+      .content { margin-left: 0 !important; width: 100% !important; }
+      .banner { padding: 10px 14px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { margin: 0 auto !important; padding: 8px 0 0 0 !important; max-width: 100% !important; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+      .tbl-wrap { overflow: visible !important; border: 1px solid #94a3b8 !important; }
+      .tbl th, .tbl td { padding: 6px 8px !important; font-size: 0.76rem !important; }
+      .hidden { display: none !important; }
     }
   </style>
 </head>
@@ -335,6 +342,7 @@
         <button type="button" class="rail-btn" data-tab="murid"><span>Kehadiran Murid</span></button>
         <button type="button" class="rail-btn" data-tab="kalendar"><span>Kalendar Akademik</span></button>
         <button type="button" class="rail-btn" data-tab="baki_cuti"><span>Baki Cuti Guru</span></button>
+        <button type="button" class="rail-btn" data-tab="analisis"><span>Analisis Kehadiran</span></button>
       </nav>
 
       <div class="rail-tools">
@@ -479,6 +487,64 @@
           </div>
           <div class="tbl-wrap" id="cutiListWrap"></div>
         </section>
+
+        <section class="card hidden" id="panelAnalisis">
+          <div class="sec-head">
+            <div>
+              <h2 style="font-size:1rem; font-weight:800; color:var(--navy-950);">Analisis Kehadiran Harian &amp; Bulanan (<span id="dispAnYear">2027</span>)</h2>
+              <p style="font-size:0.74rem; color:var(--ink-500);">Ringkasan statistik kehadiran guru dan murid secara harian atau bulanan serta sedia untuk dicetak (A4).</p>
+            </div>
+            <div class="sec-actions">
+              <button type="button" class="btn btn-navy" id="btnPrintAnalisis">🖨️ Cetak / PDF</button>
+            </div>
+          </div>
+
+          <div class="class-bar" style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+            <div class="fg" style="margin:0; min-width:140px;">
+              <label>Mod Laporan</label>
+              <select id="selAnMode" style="padding:7px 10px; border:1px solid var(--navy-800); border-radius:8px; font-weight:700; background:#fff;">
+                <option value="harian">Harian</option>
+                <option value="bulanan">Bulanan</option>
+              </select>
+            </div>
+            <div class="fg" style="margin:0; min-width:150px;">
+              <label>Kategori</label>
+              <select id="selAnCat" style="padding:7px 10px; border:1px solid var(--navy-800); border-radius:8px; font-weight:700; background:#fff;">
+                <option value="guru">Guru KAFA</option>
+                <option value="murid">Murid KAFA</option>
+              </select>
+            </div>
+            <div class="fg" id="wrapAnDate" style="margin:0; min-width:150px;">
+              <label>Tarikh</label>
+              <input type="date" id="inpAnDate" style="padding:6px 10px; border:1px solid var(--line); border-radius:8px; font-weight:700; background:#fff;" />
+            </div>
+            <div class="fg hidden" id="wrapAnMonth" style="margin:0; min-width:150px;">
+              <label>Bulan</label>
+              <select id="selAnMonth" style="padding:7px 10px; border:1px solid var(--line); border-radius:8px; font-weight:700; background:#fff;">
+                <option value="01">Januari</option>
+                <option value="02">Februari</option>
+                <option value="03">Mac</option>
+                <option value="04">April</option>
+                <option value="05">Mei</option>
+                <option value="06">Jun</option>
+                <option value="07">Julai</option>
+                <option value="08">Ogos</option>
+                <option value="09">September</option>
+                <option value="10">Oktober</option>
+                <option value="11">November</option>
+                <option value="12">Disember</option>
+              </select>
+            </div>
+            <div class="fg hidden" id="wrapAnClass" style="margin:0; min-width:160px;">
+              <label>Kelas</label>
+              <select id="selAnClass" style="padding:7px 10px; border:1px solid var(--line); border-radius:8px; font-weight:700; background:#fff;"></select>
+            </div>
+          </div>
+
+          <div id="anSummaryCards" class="kpi-row" style="margin-top:12px;"></div>
+          <div class="tbl-wrap" id="anTableWrap" style="margin-top:10px;"></div>
+        </section>
+
       </main>
     </div>
   </div>
@@ -488,6 +554,7 @@
     <button type="button" class="nav-tab" data-tab="murid"><span>Murid</span></button>
     <button type="button" class="nav-tab" data-tab="kalendar"><span>Kalendar</span></button>
     <button type="button" class="nav-tab" data-tab="baki_cuti"><span>Baki Cuti</span></button>
+    <button type="button" class="nav-tab" data-tab="analisis"><span>Analisis</span></button>
   </nav>
 
   <!-- MODALS -->
@@ -718,7 +785,7 @@
         var rawV = getS(VIEW_KEY) || (window.name && window.name.indexOf("KAFA_VIEW:") === 0 ? window.name.slice(10) : "");
         if (rawV) savedView = JSON.parse(rawV) || {};
       } catch (e) {}
-      var activeTab = (savedView.tab && ["guru", "murid", "kalendar", "baki_cuti"].indexOf(savedView.tab) !== -1) ? savedView.tab : "guru";
+      var activeTab = (savedView.tab && ["guru", "murid", "kalendar", "baki_cuti", "analisis"].indexOf(savedView.tab) !== -1) ? savedView.tab : "guru";
       var activeDate = (savedView.date && /^\d{4}-\d{2}-\d{2}$/.test(savedView.date)) ? savedView.date : todayStr();
       var activeClass = (savedView.kelas) ? savedView.kelas : ((state.classes[0] && state.classes[0].name) ? state.classes[0].name : "1 SYAFIE");
       var selectedIds = {};
@@ -764,7 +831,7 @@
 
       function renderTopMeta() {
         var yr = state.sessionYear || 2027;
-        ["dispYear", "railYear", "dispCalYear", "dispCutiYear"].forEach(function (id) { document.getElementById(id).textContent = yr; });
+        ["dispYear", "railYear", "dispCalYear", "dispCutiYear", "dispAnYear"].forEach(function (id) { document.getElementById(id).textContent = yr; });
         document.getElementById("dispJawi").textContent = state.jawiName || "";
         document.getElementById("dispSchoolName").textContent = state.schoolName || "";
         document.getElementById("dispSchoolAddr").textContent = state.address || "";
@@ -877,6 +944,110 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
         }).join("") + "</tbody></table>";
       }
 
+
+      function renderAnalisis() {
+        var yr = String(state.sessionYear || 2027);
+        var modeEl = document.getElementById("selAnMode");
+        var catEl = document.getElementById("selAnCat");
+        var dateEl = document.getElementById("inpAnDate");
+        var monthEl = document.getElementById("selAnMonth");
+        var clsEl = document.getElementById("selAnClass");
+        if (!modeEl || !catEl) return;
+
+        var mode = modeEl.value;
+        var cat = catEl.value;
+        if (!dateEl.value) dateEl.value = activeDate;
+        if (!monthEl.value) monthEl.value = activeDate.slice(5, 7);
+
+        document.getElementById("wrapAnDate").classList.toggle("hidden", mode !== "harian");
+        document.getElementById("wrapAnMonth").classList.toggle("hidden", mode !== "bulanan");
+        document.getElementById("wrapAnClass").classList.toggle("hidden", cat !== "murid");
+
+        // Populate class dropdown
+        var prevCls = clsEl.value || "SEMUA";
+        sortClasses();
+        clsEl.innerHTML = "<option value='SEMUA'>SEMUA KELAS</option>" + state.classes.map(function (c) {
+          return "<option value='" + esc(c.name) + "'>" + esc(c.name) + "</option>";
+        }).join("");
+        if ([].slice.call(clsEl.options).some(function (o) { return o.value === prevCls; })) clsEl.value = prevCls;
+
+        var targetDates = [];
+        var allRecKeys = Object.keys(state.records || {}).sort();
+        if (mode === "harian") {
+          targetDates = [dateEl.value || activeDate];
+        } else {
+          var ymPrefix = yr + "-" + monthEl.value + "-";
+          targetDates = allRecKeys.filter(function (dk) { return dk.indexOf(ymPrefix) === 0; });
+        }
+
+        var items = [];
+        var labels = [];
+        if (cat === "guru") {
+          items = state.guruList.slice();
+          labels = ["Hadir", "Sakit", "CRK", "Rasmi"];
+        } else {
+          var selK = clsEl.value || "SEMUA";
+          items = getActiveMuridList().filter(function (m) { return selK === "SEMUA" || m.kelas === selK; });
+          labels = ["Hadir", "Sakit", "Keluarga", "T. Hadir"];
+        }
+
+        var stKeys = cat === "guru"
+          ? ["hadir", "cuti_sakit", "cuti_crk", "rasmi"]
+          : ["hadir", "sakit", "urusan_keluarga", "tidak_hadir"];
+
+        var totH = 0, totS = 0, totC = 0, totR = 0, totSlots = 0;
+        var rowsHtml = items.map(function (item, idx) {
+          var cH = 0, cS = 0, cC = 0, cR = 0, notes = [];
+          targetDates.forEach(function (dk) {
+            var dayMap = state.records && state.records[dk] && state.records[dk][cat];
+            var rec = dayMap && dayMap[item.id];
+            if (rec && rec.status) {
+              if (rec.status === stKeys[0]) cH++;
+              else if (rec.status === stKeys[1]) cS++;
+              else if (rec.status === stKeys[2]) cC++;
+              else if (rec.status === stKeys[3]) cR++;
+              if (rec.note && mode === "harian") notes.push(rec.note);
+            }
+          });
+          totH += cH; totS += cS; totC += cC; totR += cR;
+          var recorded = cH + cS + cC + cR;
+          totSlots += recorded;
+          var pct = recorded > 0 ? Math.round((cH / recorded) * 100) + "%" : "-";
+          var sub = cat === "guru" ? esc(item.role || "Guru KAFA") : esc(item.kelas || "");
+          return "<tr>" +
+            "<td>" + (idx + 1) + "</td>" +
+            "<td><strong>" + esc(item.name) + "</strong><br><small style='color:var(--ink-500);'>" + sub + "</small></td>" +
+            "<td style='text-align:center;font-weight:700;color:#15803d;'>" + cH + "</td>" +
+            "<td style='text-align:center;font-weight:700;color:#c2410c;'>" + cS + "</td>" +
+            "<td style='text-align:center;font-weight:700;color:#1f3566;'>" + cC + "</td>" +
+            "<td style='text-align:center;font-weight:700;color:#b45309;'>" + cR + "</td>" +
+            "<td style='text-align:center;font-weight:800;'>" + pct + "</td>" +
+            (mode === "harian" ? "<td>" + esc(notes.join("; ") || "-") + "</td>" : "") +
+          "</tr>";
+        }).join("");
+
+        var overallPct = totSlots > 0 ? Math.round((totH / totSlots) * 100) + "%" : "0%";
+        document.getElementById("anSummaryCards").innerHTML =
+          "<div class='kpi'><div class='n'>" + items.length + "</div><div class='l'>" + (cat === "guru" ? "Jumlah Guru" : "Jumlah Murid") + "</div></div>" +
+          "<div class='kpi' style='border-top-color:#15803d;'><div class='n' style='color:#15803d;'>" + totH + "</div><div class='l'>" + labels[0] + "</div></div>" +
+          "<div class='kpi' style='border-top-color:#c2410c;'><div class='n' style='color:#c2410c;'>" + totS + "</div><div class='l'>" + labels[1] + "</div></div>" +
+          "<div class='kpi' style='border-top-color:#1f3566;'><div class='n' style='color:#1f3566;'>" + totC + "</div><div class='l'>" + labels[2] + "</div></div>" +
+          "<div class='kpi' style='border-top-color:#b45309;'><div class='n' style='color:#b45309;'>" + overallPct + "</div><div class='l'>Peratus Hadir</div></div>";
+
+        var periodTitle = mode === "harian"
+          ? ("Tarikh: " + (dateEl.value || activeDate))
+          : ("Bulan: " + monthEl.options[monthEl.selectedIndex].text + " " + yr + " (" + targetDates.length + " hari direkod)");
+
+        document.getElementById("anTableWrap").innerHTML =
+          "<div style='padding:10px 12px;background:var(--bg-muted);border-bottom:1px solid var(--line);font-size:0.8rem;font-weight:700;color:var(--navy-900);'>" +
+            "Laporan " + (mode === "harian" ? "Harian" : "Bulanan") + " • " + (cat === "guru" ? "Guru KAFA" : ("Murid KAFA (" + (clsEl.value || "SEMUA") + ")")) + " • " + periodTitle +
+          "</div>" +
+          "<table class='tbl'><thead><tr>" +
+            "<th>Bil</th><th>Nama</th><th style='text-align:center;'>" + labels[0] + "</th><th style='text-align:center;'>" + labels[1] + "</th><th style='text-align:center;'>" + labels[2] + "</th><th style='text-align:center;'>" + labels[3] + "</th><th style='text-align:center;'>% Hadir</th>" +
+            (mode === "harian" ? "<th>Catatan</th>" : "") +
+          "</tr></thead><tbody>" + (rowsHtml || "<tr><td colspan='8' style='text-align:center;padding:14px;color:#6b7280;'>Tiada rekod.</td></tr>") + "</tbody></table>";
+      }
+
       function renderClassModalList() {
         sortClasses(); var activeAll = getActiveMuridList();
         document.getElementById("listExistingClasses").innerHTML = state.classes.map(function (c) {
@@ -892,9 +1063,23 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
         document.getElementById("panelMurid").classList.toggle("hidden", t !== "murid");
         document.getElementById("panelKalendar").classList.toggle("hidden", t !== "kalendar");
         document.getElementById("panelCuti").classList.toggle("hidden", t !== "baki_cuti");
-        if (t === "kalendar") renderCalendar(); else if (t === "baki_cuti") renderCuti();
+        document.getElementById("panelAnalisis").classList.toggle("hidden", t !== "analisis");
+        if (t === "kalendar") renderCalendar(); else if (t === "baki_cuti") renderCuti(); else if (t === "analisis") renderAnalisis();
         saveViewState();
         renderKpis();
+      }
+
+
+      function triggerPrint() {
+        if (activeTab === "analisis" && typeof renderAnalisis === "function") {
+          renderAnalisis();
+        }
+        try {
+          window.focus();
+          window.print();
+        } catch (e) {
+          toast("Gunakan Ctrl+P / Cmd+P untuk mencetak.");
+        }
       }
 
       function openMod(id) { document.getElementById(id).classList.add("open"); }
@@ -1077,11 +1262,13 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
         else if (e.target.closest("#railBtnExport, #mBtnExport")) { openMod("modExport"); }
         else if (e.target.closest("#btnWaReport")) { var drW = getDayObj(), hW = 0; state.guruList.forEach(function (g) { if (drW.guru[g.id] && drW.guru[g.id].status === "hadir") hW++; }); var txt = "*" + state.schoolName + "*\nTarikh: *" + activeDate + "*\nGuru Hadir: " + hW + "/" + state.guruList.length; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt); closeMod("modExport"); toast("Laporan disalin."); }
         else if (e.target.closest("#btnCsvReport")) { var drC = getDayObj(), csv = "Tarikh,Nama,Status\n" + state.guruList.map(function (g) { return '"' + activeDate + '","' + g.name + '","' + ((drC.guru[g.id] && drC.guru[g.id].status) || "Belum") + '"'; }).join("\n"); var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }); var url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "Kehadiran_" + activeDate + ".csv"; a.click(); URL.revokeObjectURL(url); closeMod("modExport"); }
-        else if (e.target.closest("#btnPrintReport")) { closeMod("modExport"); setTimeout(function () { window.print(); }, 100); }
+        else if (e.target.closest("#btnPrintAnalisis")) { closeMod("modExport"); setTimeout(triggerPrint, 60); }
+        else if (e.target.closest("#btnPrintReport")) { closeMod("modExport"); setTimeout(triggerPrint, 60); }
       });
 
       document.addEventListener("change", function (e) {
         if (e.target.id === "inpDate" && e.target.value) { activeDate = e.target.value; saveViewState(); renderTopMeta(); renderGuru(); renderMurid(); }
+        else if (["selAnMode", "selAnCat", "inpAnDate", "selAnMonth", "selAnClass"].indexOf(e.target.id) !== -1) { renderAnalisis(); }
         else if (e.target.id === "selClass") { activeClass = e.target.value; saveViewState(); selectedIds = {}; renderMurid(); }
         else if (e.target.id === "chkAllMurid") { var vA = getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; }); vA.forEach(function (m) { if (e.target.checked) selectedIds[m.id] = true; else delete selectedIds[m.id]; }); renderMurid(); }
         else if (e.target.classList.contains("row-chk")) { var mid = e.target.getAttribute("data-mid"); if (e.target.checked) selectedIds[mid] = true; else delete selectedIds[mid]; updateSelUI(getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; })); }
