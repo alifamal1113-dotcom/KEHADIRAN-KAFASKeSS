@@ -302,6 +302,24 @@
     .auth-inp:focus { border-color: #162a50; }
     .auth-err { color: #b91c1c; font-size: 0.76rem; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
 
+
+    .sync-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg-muted); color: var(--ink-700); }
+    .sync-badge.ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .sync-badge.pending { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .sync-badge.err { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .flt-btn { border: 1px solid var(--line); background: #fff; color: var(--ink-700); border-radius: 99px; padding: 4px 11px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .flt-btn.active { background: var(--navy-900); color: #fef08a; border-color: var(--gold-400); }
+    .leave-warn { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 2px 7px; border-radius: 99px; font-size: 0.68rem; font-weight: 800; }
+    .leave-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 2px 7px; border-radius: 99px; font-size: 0.68rem; font-weight: 800; }
+    .print-sign { display: none; margin-top: 22px; }
+    .sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 14px; }
+    .sign-box { border-top: 1px solid #111827; padding-top: 6px; font-size: 0.76rem; color: #111827; }
+    @media print {
+      .print-sign { display: block !important; page-break-inside: avoid; }
+      .filter-pills, .sync-badge { display: none !important; }
+    }
+
     .hidden { display: none !important; }
 
     @media (max-width: 900px) {
@@ -425,7 +443,8 @@
             </div>
             <div class="day-tag" id="dispDayBanner">HARI KAFA • Memuatkan...</div>
           </div>
-          <div style="display:flex; gap:6px;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="sync-badge ok" id="syncStatusBadge">● Tersimpan</span>
             <button type="button" class="btn btn-light" id="btnToday">Hari Ini</button>
             <button type="button" class="btn btn-navy" id="btnSyncNow">🔄 Segerak</button>
           </div>
@@ -447,11 +466,14 @@
             </div>
             <div class="sec-actions">
               <button type="button" class="btn btn-light" id="btnAllGuruHadir">Semua Hadir</button>
+              <button type="button" class="btn btn-light" id="btnBakiGuruHadir">Baki Hadir</button>
+              <button type="button" class="btn btn-danger" id="btnClearGuruDay">Kosongkan</button>
               <button type="button" class="btn btn-navy" id="btnAddGuru">+ Tambah Guru</button>
               <button type="button" class="btn btn-light" id="btnResetGuru">Asal</button>
             </div>
           </div>
           <input type="text" class="search-box" id="inpSearchGuru" placeholder="Cari nama atau jawatan guru..." />
+          <div class="filter-pills"><button type="button" class="flt-btn active" data-gflt="all">Semua Guru</button><button type="button" class="flt-btn" data-gflt="unmarked">Belum Ditanda</button></div>
           <div class="list-stack" id="guruListWrap"></div>
         </section>
 
@@ -463,6 +485,8 @@
             </div>
             <div class="sec-actions">
               <button type="button" class="btn btn-light" id="btnAllMuridHadir">Semua Hadir</button>
+              <button type="button" class="btn btn-light" id="btnBakiMuridHadir">Baki Hadir</button>
+              <button type="button" class="btn btn-danger" id="btnClearMuridDay">Kosongkan</button>
               <button type="button" class="btn btn-navy" id="btnAddMurid">+ Pelajar</button>
               <button type="button" class="btn btn-gold" id="btnAddClass">+ Kelas</button>
               <button type="button" class="btn btn-danger" id="btnBuangMuridTop">Buang</button>
@@ -478,6 +502,7 @@
           </div>
 
           <input type="text" class="search-box" id="inpSearchMurid" placeholder="Cari nama penuh murid..." />
+          <div class="filter-pills"><button type="button" class="flt-btn active" data-mflt="all">Semua Murid</button><button type="button" class="flt-btn" data-mflt="unmarked">Belum Ditanda</button></div>
 
           <div class="bulk-row">
             <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:700; color:var(--navy-900); flex-wrap:wrap;">
@@ -569,6 +594,19 @@
 
           <div id="anSummaryCards" class="kpi-row" style="margin-top:12px;"></div>
           <div class="tbl-wrap" id="anTableWrap" style="margin-top:10px;"></div>
+          <div class="print-sign" id="anPrintSign">
+            <div style="font-size:0.74rem;color:#374151;margin-bottom:10px;" id="anPrintMeta"></div>
+            <div class="sign-grid">
+              <div>
+                <div style="height:46px;"></div>
+                <div class="sign-box"><strong>Disediakan oleh:</strong><br>Setiausaha / Guru Kelas KAFA</div>
+              </div>
+              <div>
+                <div style="height:46px;"></div>
+                <div class="sign-box"><strong>Disemak &amp; Disahkan oleh:</strong><br><span id="anSignHead">USTAZAH ASMAA BINTI SHAFIE</span><br>Ketua Guru KAFA SK Sungai Soi</div>
+              </div>
+            </div>
+          </div>
         </section>
 
       </main>
@@ -668,6 +706,7 @@
       <div style="display:flex; flex-direction:column; gap:8px;">
         <button type="button" class="btn btn-wa" id="btnWaReport">Salin Laporan WhatsApp</button>
         <button type="button" class="btn btn-navy" id="btnCsvReport">Muat Turun CSV (Excel)</button>
+        <button type="button" class="btn btn-light" id="btnJsonBackup">Muat Turun Sandaran JSON</button>
         <button type="button" class="btn btn-light" id="btnPrintReport">Cetak / Simpan PDF</button>
         <button type="button" class="btn btn-light" data-close="modExport">Tutup</button>
       </div>
@@ -817,6 +856,30 @@
       var selectedIds = {};
       var __lastLocalEditTs = 0;
 
+      var guruFilter = "all";
+      var muridFilter = "all";
+      var PENDING_KEY = "kafa_skss_pending_sync";
+
+      function updateSyncBadge(mode, txt) {
+        var el = document.getElementById("syncStatusBadge");
+        if (!el) return;
+        el.className = "sync-badge " + (mode || "ok");
+        el.textContent = "● " + txt;
+      }
+
+      function markPendingSync(isPending) {
+        try {
+          if (window.localStorage) {
+            if (isPending) window.localStorage.setItem(PENDING_KEY, "1");
+            else window.localStorage.removeItem(PENDING_KEY);
+          }
+        } catch (e) {}
+      }
+      function hasPendingSync() {
+        try { return window.localStorage && window.localStorage.getItem(PENDING_KEY) === "1"; } catch (e) { return false; }
+      }
+
+
       function saveViewState() {
         var payload = JSON.stringify({ tab: activeTab, date: activeDate, kelas: activeClass });
         setS(VIEW_KEY, payload);
@@ -905,7 +968,7 @@
 
       function renderGuru() {
         var q = (document.getElementById("inpSearchGuru").value || "").trim().toLowerCase(), dr = getDayObj();
-        var list = state.guruList.filter(function (g) { return !q || g.name.toLowerCase().indexOf(q) !== -1 || (g.role || "").toLowerCase().indexOf(q) !== -1; });
+        var list = state.guruList.filter(function (g) { var stNow = dr.guru[g.id] && dr.guru[g.id].status; var matchF = guruFilter === "all" || !stNow; return matchF && (!q || g.name.toLowerCase().indexOf(q) !== -1 || (g.role || "").toLowerCase().indexOf(q) !== -1); });
         document.getElementById("guruListWrap").innerHTML = list.map(function (g, i) {
           var rec = dr.guru[g.id] || {}, st = rec.status || "", lv = calcLeave(g);
           return "<div class='row-card'><div class='row-left'><span class='row-idx'>" + (i + 1) + "</span><div style='flex:1;min-width:0;'><div class='row-name'>" + esc(g.name) + "</div><div class='row-sub'><span>" + esc(g.role || "Guru KAFA") + (rec.time ? " • " + esc(rec.time) : "") + "</span><span class='pill-info'>Sakit: " + lv.s + "/15</span><span class='pill-info'>CRK: " + lv.c + "/7</span></div></div><button type='button' class='btn btn-light' style='padding:4px 9px;min-height:30px;font-size:0.72rem;' data-edit-guru='" + g.id + "'>Edit</button></div><div class='row-right'><div class='status-grid'><button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='hadir'>Hadir</button><button type='button' class='st-btn " + (st === "cuti_sakit" ? "on-cuti_sakit" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='cuti_sakit'>Sakit</button><button type='button' class='st-btn " + (st === "cuti_crk" ? "on-cuti_crk" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='cuti_crk'>CRK</button><button type='button' class='st-btn " + (st === "rasmi" ? "on-rasmi" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='rasmi'>Rasmi</button></div><input type='text' class='note-box' data-nkind='guru' data-id='" + g.id + "' placeholder='Catatan...' value='" + esc(rec.note || "") + "' /></div></div>";
@@ -939,11 +1002,11 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
         document.getElementById("dispClassTeacher").textContent = cObj && cObj.teacher ? ("Guru Kelas: " + cObj.teacher) : ("Kelas Aktif: " + activeClass);
 
         var q = (document.getElementById("inpSearchMurid").value || "").trim().toLowerCase(), dr = getDayObj();
-        var vis = activeAll.filter(function (m) { return (activeClass === "SEMUA" || m.kelas === activeClass) && (!q || m.name.toLowerCase().indexOf(q) !== -1); });
+        var vis = activeAll.filter(function (m) { var stNow = dr.murid[m.id] && dr.murid[m.id].status; var matchF = muridFilter === "all" || !stNow; return matchF && (activeClass === "SEMUA" || m.kelas === activeClass) && (!q || m.name.toLowerCase().indexOf(q) !== -1); });
         updateSelUI(vis);
         document.getElementById("muridListWrap").innerHTML = vis.map(function (m, i) {
           var rec = dr.murid[m.id] || {}, st = rec.status || "", chk = !!selectedIds[m.id];
-          return "<div class='row-card'><div class='row-left'><input type='checkbox' class='row-chk' data-mid='" + m.id + "' " + (chk ? "checked" : "") + " style='width:18px;height:18px;margin-top:4px;' /><div style='flex:1;min-width:0;'><div class='row-name'>" + (i + 1) + ". " + esc(m.name) + "</div><div class='row-sub'><span class='pill-info'>" + esc(m.kelas) + "</span></div></div><button type='button' class='btn btn-light' style='padding:4px 9px;min-height:30px;font-size:0.72rem;' data-edit-murid='" + m.id + "'>Edit</button></div><div class='row-right'><div class='status-grid'><button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='hadir'>Hadir</button><button type='button' class='st-btn " + (st === "urusan_keluarga" ? "on-urusan_keluarga" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='urusan_keluarga'>Keluarga</button><button type='button' class='st-btn " + (st === "sakit" ? "on-sakit" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='sakit'>Sakit</button><button type='button' class='st-btn " + (st === "tidak_hadir" ? "on-tidak_hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='tidak_hadir'>T. Hadir</button></div><input type='text' class='note-box' data-nkind='murid' data-id='" + m.id + "' placeholder='Catatan...' value='" + esc(rec.note || "") + "' /></div></div>";
+          return "<div class='row-card'><div class='row-left'><input type='checkbox' class='row-chk' data-mid='" + m.id + "' " + (chk ? "checked" : "") + " style='width:18px;height:18px;margin-top:4px;' /><div style='flex:1;min-width:0;'><div class='row-name'>" + (i + 1) + ". " + esc(m.name) + "</div></div><button type='button' class='btn btn-light' style='padding:4px 9px;min-height:30px;font-size:0.72rem;' data-edit-murid='" + m.id + "'>Edit</button></div><div class='row-right'><div class='status-grid'><button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='hadir'>Hadir</button><button type='button' class='st-btn " + (st === "urusan_keluarga" ? "on-urusan_keluarga" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='urusan_keluarga'>Keluarga</button><button type='button' class='st-btn " + (st === "sakit" ? "on-sakit" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='sakit'>Sakit</button><button type='button' class='st-btn " + (st === "tidak_hadir" ? "on-tidak_hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='tidak_hadir'>T. Hadir</button></div><input type='text' class='note-box' data-nkind='murid' data-id='" + m.id + "' placeholder='Catatan...' value='" + esc(rec.note || "") + "' /></div></div>";
         }).join("") || "<p style='text-align:center;padding:14px;color:#6b7280;'>Tiada pelajar.</p>";
         renderKpis();
       }
@@ -966,9 +1029,11 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
       }
 
       function renderCuti() {
-        document.getElementById("cutiListWrap").innerHTML = "<table class='tbl'><thead><tr><th>Nama Guru</th><th>Cuti Sakit</th><th>Cuti CRK</th></tr></thead><tbody>" + state.guruList.map(function (g, i) {
+        document.getElementById("cutiListWrap").innerHTML = "<table class='tbl'><thead><tr><th>Nama Guru</th><th>Cuti Sakit (15H)</th><th>Cuti CRK (7H)</th><th>Status</th></tr></thead><tbody>" + state.guruList.map(function (g, i) {
           var lv = calcLeave(g);
-          return "<tr><td><strong>" + (i + 1) + ". " + esc(g.name) + "</strong></td><td>" + lv.s + "/15 (Baki " + lv.rs + ")</td><td>" + lv.c + "/7 (Baki " + lv.rc + ")</td></tr>";
+          var warn = (lv.rs <= 3 || lv.rc <= 2);
+          var badge = warn ? "<span class='leave-warn'>Hampir Habis</span>" : "<span class='leave-ok'>Normal</span>";
+          return "<tr><td><strong>" + (i + 1) + ". " + esc(g.name) + "</strong></td><td>" + lv.s + "/15 (Baki " + lv.rs + ")</td><td>" + lv.c + "/7 (Baki " + lv.rc + ")</td><td>" + badge + "</td></tr>";
         }).join("") + "</tbody></table>";
       }
 
@@ -1041,10 +1106,10 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
           var recorded = cH + cS + cC + cR;
           totSlots += recorded;
           var pct = recorded > 0 ? Math.round((cH / recorded) * 100) + "%" : "-";
-          var sub = cat === "guru" ? esc(item.role || "Guru KAFA") : esc(item.kelas || "");
+          var sub = cat === "guru" ? esc(item.role || "Guru KAFA") : "";
           return "<tr>" +
             "<td>" + (idx + 1) + "</td>" +
-            "<td><strong>" + esc(item.name) + "</strong><br><small style='color:var(--ink-500);'>" + sub + "</small></td>" +
+            "<td><strong>" + esc(item.name) + "</strong>" + (sub ? "<br><small style='color:var(--ink-500);'>" + sub + "</small>" : "") + "</td>" +
             "<td style='text-align:center;font-weight:700;color:#15803d;'>" + cH + "</td>" +
             "<td style='text-align:center;font-weight:700;color:#c2410c;'>" + cS + "</td>" +
             "<td style='text-align:center;font-weight:700;color:#1f3566;'>" + cC + "</td>" +
@@ -1066,6 +1131,10 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
           ? ("Tarikh: " + (dateEl.value || activeDate))
           : ("Bulan: " + monthEl.options[monthEl.selectedIndex].text + " " + yr + " (" + targetDates.length + " hari direkod)");
 
+        var pm = document.getElementById("anPrintMeta");
+        if (pm) pm.textContent = "Dicetak pada: " + new Date().toLocaleString("ms-MY") + " • " + periodTitle;
+        var sh = document.getElementById("anSignHead");
+        if (sh) sh.textContent = state.headTeacher || "USTAZAH ASMAA BINTI SHAFIE";
         document.getElementById("anTableWrap").innerHTML =
           "<div style='padding:10px 12px;background:var(--bg-muted);border-bottom:1px solid var(--line);font-size:0.8rem;font-weight:700;color:var(--navy-900);'>" +
             "Laporan " + (mode === "harian" ? "Harian" : "Bulanan") + " • " + (cat === "guru" ? "Guru KAFA" : ("Murid KAFA (" + (clsEl.value || "SEMUA") + ")")) + " • " + periodTitle +
@@ -1114,8 +1183,22 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
       function closeMod(id) { document.getElementById(id).classList.remove("open"); }
 
       function pushCloud() {
-        var u = getSyncUrl(); if (!u || typeof fetch !== "function") return;
-        fetch(u, { method: "POST", mode: "no-cors", redirect: "follow", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(state) }).catch(function () {});
+        var u = getSyncUrl();
+        if (!u || typeof fetch !== "function" || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+          markPendingSync(true);
+          updateSyncBadge("pending", "Tersimpan tempatan (Menunggu internet)");
+          return;
+        }
+        updateSyncBadge("pending", "Menyegerak...");
+        fetch(u, { method: "POST", mode: "no-cors", redirect: "follow", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(state) })
+          .then(function () {
+            markPendingSync(false);
+            updateSyncBadge("ok", "Tersimpan & disegerak");
+          })
+          .catch(function () {
+            markPendingSync(true);
+            updateSyncBadge("err", "Gagal segerak (Akan cuba lagi)");
+          });
       }
 
       var __isPulling = false;
@@ -1186,6 +1269,52 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
 
       document.addEventListener("click", function (e) {
         var tabB = e.target.closest(".nav-tab, .rail-btn"); if (tabB) { switchTab(tabB.getAttribute("data-tab")); return; }
+
+        var gfBtn = e.target.closest("[data-gflt]");
+        if (gfBtn) {
+          guruFilter = gfBtn.getAttribute("data-gflt");
+          document.querySelectorAll("[data-gflt]").forEach(function (b) { b.classList.toggle("active", b === gfBtn); });
+          renderGuru(); return;
+        }
+        var mfBtn = e.target.closest("[data-mflt]");
+        if (mfBtn) {
+          muridFilter = mfBtn.getAttribute("data-mflt");
+          document.querySelectorAll("[data-mflt]").forEach(function (b) { b.classList.toggle("active", b === mfBtn); });
+          renderMurid(); return;
+        }
+        if (e.target.closest("#btnBakiGuruHadir")) {
+          var drBG = getDayObj();
+          state.guruList.forEach(function (g) { if (!drBG.guru[g.id] || !drBG.guru[g.id].status) drBG.guru[g.id] = { status: "hadir", time: nowStr(), note: "" }; });
+          persist(false); renderGuru(); renderCuti(); toast("Baki guru ditanda Hadir."); return;
+        }
+        if (e.target.closest("#btnClearGuruDay")) {
+          if (confirm("Kosongkan semua status kehadiran guru untuk tarikh " + activeDate + "?")) {
+            var drCG = getDayObj(); drCG.guru = {}; persist(false); renderGuru(); renderCuti(); toast("Rekod guru hari ini dikosongkan.");
+          } return;
+        }
+        if (e.target.closest("#btnBakiMuridHadir")) {
+          var drBM = getDayObj();
+          getActiveMuridList().forEach(function (m) {
+            if ((activeClass === "SEMUA" || m.kelas === activeClass) && (!drBM.murid[m.id] || !drBM.murid[m.id].status)) {
+              drBM.murid[m.id] = { status: "hadir", note: "" };
+            }
+          });
+          persist(false); renderMurid(); toast("Baki murid ditanda Hadir."); return;
+        }
+        if (e.target.closest("#btnClearMuridDay")) {
+          if (confirm("Kosongkan status murid bagi kelas " + activeClass + " pada tarikh " + activeDate + "?")) {
+            var drCM = getDayObj();
+            getActiveMuridList().forEach(function (m) { if (activeClass === "SEMUA" || m.kelas === activeClass) delete drCM.murid[m.id]; });
+            persist(false); renderMurid(); toast("Rekod murid dikosongkan.");
+          } return;
+        }
+        if (e.target.closest("#btnJsonBackup")) {
+          var jBlob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8;" });
+          var jUrl = URL.createObjectURL(jBlob), ja = document.createElement("a");
+          ja.href = jUrl; ja.download = "Sandaran_KAFA_SKSS_" + todayStr() + ".json"; ja.click();
+          URL.revokeObjectURL(jUrl); closeMod("modExport"); toast("Sandaran JSON dimuat turun."); return;
+        }
+
 
         var egBtn = e.target.closest("[data-edit-guru]");
         if (egBtn) {
@@ -1342,7 +1471,12 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
       renderEmblems(); renderTopMeta(); renderGuru(); renderMurid(); if (activeTab !== "guru") switchTab(activeTab);
       pullCloud(false);
       setInterval(function () { if (!document.hidden) pullCloud(false); }, 15000);
-      document.addEventListener("visibilitychange", function () { if (!document.hidden) pullCloud(false); });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) { if (hasPendingSync()) pushCloud(); pullCloud(false); } });
+
+      if (typeof window !== "undefined" && window.addEventListener) {
+        window.addEventListener("online", function () { if (hasPendingSync()) pushCloud(); });
+      }
+
     })();
   </script>
 </body>
