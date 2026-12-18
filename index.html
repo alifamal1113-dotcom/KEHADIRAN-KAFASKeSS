@@ -105,23 +105,26 @@
     .content { flex: 1; margin-left: var(--rail-w); min-width: 0; }
 
     .banner {
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
-      color: #fff; padding: 16px 22px 26px 22px;
+      background: linear-gradient(180deg, #0e1a32 0%, #16294c 100%);
+      color: #fff; padding: 18px 22px 30px 22px;
       border-bottom: 3px solid var(--gold-400);
+      text-align: center;
     }
     .banner-inner {
       max-width: 1060px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; flex-wrap: wrap;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px;
     }
-    .banner-left { display: flex; align-items: center; gap: 12px; }
-    .mobile-logos { display: none; gap: 8px; }
-    .jawi { font-size: 1.18rem; font-weight: 700; color: #fde047; direction: rtl; text-align: left; }
-    .school-name { font-size: 1.12rem; font-weight: 800; letter-spacing: 0.3px; }
-    .school-meta { font-size: 0.76rem; color: #cbd5e1; margin-top: 2px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 0.7rem; color: #fef08a; }
-    .chip { background: rgba(255,255,255,0.1); border: 1px solid rgba(250,204,21,0.3); padding: 2px 9px; border-radius: 99px; }
-    .banner-right { text-align: right; }
+    .banner-left { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .mobile-logos { display: flex; justify-content: center; gap: 10px; }
+    .mobile-logos .logo-sm { width: 68px; height: 68px; border: 2.5px solid var(--gold-400); }
+    .jawi { font-size: 1.35rem; font-weight: 700; color: #fde047; direction: rtl; text-align: center; }
+    .school-name { font-size: 1.24rem; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; }
+    .school-meta { font-size: 0.78rem; color: #e2e8f0; margin-top: 1px; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; font-size: 0.72rem; color: #fef08a; }
+    .chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(250,204,21,0.28); padding: 2px 10px; border-radius: 99px; }
+    .banner-right { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 2px; }
+    .front-title { font-size: 0.96rem; font-weight: 900; letter-spacing: 0.6px; color: #fde047; padding: 5px 14px; border-radius: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(250,204,21,0.45); }
     .sesi-btn {
       background: var(--gold-300); color: var(--navy-950);
       border: none; border-radius: 99px; padding: 5px 12px;
@@ -289,6 +292,16 @@
       z-index: 2000; transition: transform 0.2s ease;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .auth-overlay { position: fixed; inset: 0; background: linear-gradient(160deg, #0d1b34 0%, #162a50 60%, #1f3d73 100%); z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .auth-overlay.hidden { display: none !important; }
+    .auth-card { width: 100%; max-width: 400px; background: #ffffff; border: 2px solid #eab308; border-radius: 16px; padding: 24px 20px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+    .auth-title { font-size: 1.05rem; font-weight: 800; color: #0f1b38; margin-top: 8px; }
+    .auth-sub { font-size: 0.78rem; color: #4b5563; margin-top: 4px; margin-bottom: 14px; }
+    .auth-inp { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 0.95rem; margin-bottom: 10px; outline: none; }
+    .auth-inp:focus { border-color: #162a50; }
+    .auth-err { color: #b91c1c; font-size: 0.76rem; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
+
     .hidden { display: none !important; }
 
     @media (max-width: 900px) {
@@ -323,6 +336,18 @@
   </style>
 </head>
 <body>
+
+  <div class="auth-overlay" id="authGate">
+    <div class="auth-card">
+      <div style="font-size:0.78rem;font-weight:800;color:#162a50;letter-spacing:0.4px;">KAFA SK SUNGAI SOI</div>
+      <div class="auth-title">PORTAL KEHADIRAN GURU DAN MURID</div>
+      <div class="auth-sub">Masukkan kata laluan portal untuk mengakses sistem kehadiran.</div>
+      <input type="password" class="auth-inp" id="inpAuthPass" placeholder="Kata laluan..." autocomplete="current-password" />
+      <div class="auth-err" id="authErrMsg"></div>
+      <button type="button" class="btn btn-navy" id="btnAuthLogin" style="width:100%;min-height:42px;">Log Masuk</button>
+    </div>
+  </div>
+
   <div class="layout">
     <aside class="left-rail">
       <div class="rail-brand">
@@ -381,8 +406,9 @@
             </div>
           </div>
           <div class="banner-right">
-            <button type="button" class="sesi-btn" id="btnOpenYear">📅 SESI <span id="dispYear">2027</span></button>
             <div class="ketua">Ketua Guru: <strong id="dispHead">USTAZAH ASMAA BINTI SHAFIE</strong></div>
+            <div class="front-title">PORTAL KEHADIRAN GURU DAN MURID</div>
+            <button type="button" class="sesi-btn" id="btnOpenYear">📅 SESI <span id="dispYear">2027</span></button>
           </div>
         </div>
       </header>
@@ -825,8 +851,10 @@
       function renderEmblems() {
         var lSrc = (state.customLogo && state.customLogo.length > 20) ? state.customLogo : DEF_LOGO;
         var jSrc = (state.customJata && state.customJata.length > 20) ? state.customJata : DEF_JATA;
-        ["boxLogo", "railLogo"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = "<img src='" + lSrc + "' alt='Logo' />"; });
-        ["boxJata", "railJata"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = "<img src='" + jSrc + "' alt='Jata' />"; });
+        if (!state.customLogo) state.customLogo = DEF_LOGO;
+        if (!state.customJata) state.customJata = DEF_JATA;
+        ["boxLogo", "railLogo"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = "<img src='" + lSrc + "' alt='Logo Sekolah' />"; });
+        ["boxJata", "railJata"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = "<img src='" + jSrc + "' alt='Jata Negeri Pahang' />"; });
       }
 
       function renderTopMeta() {
@@ -1099,8 +1127,8 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
         if (typeof d.schoolName === "string" && d.schoolName) { state.schoolName = d.schoolName; changed = true; }
         if (typeof d.address === "string") { state.address = d.address; changed = true; }
         if (typeof d.headTeacher === "string") { state.headTeacher = d.headTeacher; changed = true; }
-        if (typeof d.customLogo === "string" && d.customLogo) { state.customLogo = d.customLogo; changed = true; }
-        if (typeof d.customJata === "string" && d.customJata) { state.customJata = d.customJata; changed = true; }
+        if (typeof d.customLogo === "string" && d.customLogo.length > 20) { state.customLogo = d.customLogo; changed = true; }
+        if (typeof d.customJata === "string" && d.customJata.length > 20) { state.customJata = d.customJata; changed = true; }
         if (Array.isArray(d.guruList) && d.guruList.length) { state.guruList = d.guruList; changed = true; }
         if (Array.isArray(d.classes) && d.classes.length) { state.classes = d.classes; sortClasses(); if (!state.classes.some(function (c) { return c.name === activeClass; }) && activeClass !== "SEMUA") activeClass = state.classes[0].name; changed = true; }
         if (Array.isArray(d.muridList) && d.muridList.length) { state.muridList = d.muridList; changed = true; }
@@ -1242,7 +1270,7 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
           persist(false); renderTopMeta(); closeMod("modSchool");
         } else if (e.target.closest("#boxLogo, #railLogo, #btnPickLogo")) { document.getElementById("inpLogoFile").click(); }
         else if (e.target.closest("#boxJata, #railJata, #btnPickJata")) { document.getElementById("inpJataFile").click(); }
-        else if (e.target.closest("#btnResetEmblems")) { state.customLogo = ""; state.customJata = ""; persist(false); renderEmblems(); }
+        else if (e.target.closest("#btnResetEmblems")) { state.customLogo = DEF_LOGO; state.customJata = DEF_JATA; persist(false); renderEmblems(); }
         else if (e.target.closest("#btnAllGuruHadir")) { var drG = getDayObj(); state.guruList.forEach(function (g) { drG.guru[g.id] = { status: "hadir", time: nowStr(), note: (drG.guru[g.id] && drG.guru[g.id].note) || "" }; }); persist(false); renderGuru(); renderCuti(); }
         else if (e.target.closest("#btnAllMuridHadir")) { var drM = getDayObj(); state.muridList.forEach(function (m) { if (m.status !== "berhenti" && (activeClass === "SEMUA" || m.kelas === activeClass)) drM.murid[m.id] = { status: "hadir", note: (drM.murid[m.id] && drM.murid[m.id].note) || "" }; }); persist(false); renderMurid(); }
         else if (e.target.closest("#btnAddGuru")) { document.getElementById("inpNewGuruNames").value = ""; openMod("modAddGuru"); }
@@ -1281,6 +1309,35 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
         else if (e.target.id === "inpSearchMurid") renderMurid();
         else if (e.target.hasAttribute("data-nkind")) { var nk = e.target.getAttribute("data-nkind"), nid = e.target.getAttribute("data-id"), drN = getDayObj(); if (!drN[nk][nid]) drN[nk][nid] = {}; drN[nk][nid].note = e.target.value; persist(false); }
       });
+
+
+      var PORTAL_PASS = "Soi2003";
+      var AUTH_KEY = "kafa_skss_auth_ok";
+      function checkAuthGate() {
+        var gate = document.getElementById("authGate");
+        if (!gate) return;
+        var ok = false;
+        try { ok = window.sessionStorage && window.sessionStorage.getItem(AUTH_KEY) === "1"; } catch (e) {}
+        gate.classList.toggle("hidden", ok);
+      }
+      function submitAuthPass() {
+        var inp = document.getElementById("inpAuthPass");
+        var err = document.getElementById("authErrMsg");
+        var val = (inp && inp.value) ? inp.value.trim() : "";
+        if (val === PORTAL_PASS) {
+          try { if (window.sessionStorage) window.sessionStorage.setItem(AUTH_KEY, "1"); } catch (e) {}
+          if (err) err.textContent = "";
+          checkAuthGate();
+          toast("Akses portal berjaya.");
+        } else {
+          if (err) err.textContent = "Kata laluan tidak sah.";
+        }
+      }
+      var authBtn = document.getElementById("btnAuthLogin");
+      var authInp = document.getElementById("inpAuthPass");
+      if (authBtn) authBtn.addEventListener("click", submitAuthPass);
+      if (authInp) authInp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submitAuthPass(); });
+      checkAuthGate();
 
       renderEmblems(); renderTopMeta(); renderGuru(); renderMurid(); if (activeTab !== "guru") switchTab(activeTab);
       pullCloud(false);
