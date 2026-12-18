@@ -656,7 +656,13 @@
 
       var memStore = {};
       function getS(k) { try { return window.localStorage ? window.localStorage.getItem(k) : (memStore[k] || null); } catch (e) { return memStore[k] || null; } }
-      function setS(k, v) { memStore[k] = v; try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (e) {} }
+      function setS(k, v) {
+        memStore[k] = v;
+        try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (e) {}
+        if (k === STORE_KEY) {
+          try { window.name = "KAFA_STATE:" + v; } catch (e) {}
+        }
+      }
       try { if (window.localStorage) window.localStorage.removeItem(SYNC_KEY); } catch (e) {}
       setS(SYNC_KEY, EMBEDDED_EXEC_URL);
       function getSyncUrl() { return EMBEDDED_EXEC_URL; }
@@ -673,6 +679,9 @@
       function loadInitialState() {
         try {
           var raw = getS(STORE_KEY);
+          if (!raw && typeof window !== "undefined" && window.name && window.name.indexOf("KAFA_STATE:") === 0) {
+            raw = window.name.slice(11);
+          }
           if (raw) { var p = JSON.parse(raw); if (p && Array.isArray(p.guruList) && p.guruList.length && Array.isArray(p.classes) && Array.isArray(p.muridList)) return p; }
         } catch (e) {}
         return {
@@ -703,11 +712,33 @@
       function sortClasses() { if (Array.isArray(state.classes)) state.classes.sort(compareClassOrder); }
       sortClasses();
 
-      var activeTab = "guru", activeDate = todayStr();
-      var activeClass = (state.classes[0] && state.classes[0].name) ? state.classes[0].name : "1 SYAFIE";
+      var VIEW_KEY = "kafa_skss_v12_view";
+      var savedView = {};
+      try {
+        var rawV = getS(VIEW_KEY) || (window.name && window.name.indexOf("KAFA_VIEW:") === 0 ? window.name.slice(10) : "");
+        if (rawV) savedView = JSON.parse(rawV) || {};
+      } catch (e) {}
+      var activeTab = (savedView.tab && ["guru", "murid", "kalendar", "baki_cuti"].indexOf(savedView.tab) !== -1) ? savedView.tab : "guru";
+      var activeDate = (savedView.date && /^\d{4}-\d{2}-\d{2}$/.test(savedView.date)) ? savedView.date : todayStr();
+      var activeClass = (savedView.kelas) ? savedView.kelas : ((state.classes[0] && state.classes[0].name) ? state.classes[0].name : "1 SYAFIE");
       var selectedIds = {};
+      var __lastLocalEditTs = 0;
 
-      function persist(skipPush) { setS(STORE_KEY, JSON.stringify(state)); if (!skipPush) pushCloud(); }
+      function saveViewState() {
+        var payload = JSON.stringify({ tab: activeTab, date: activeDate, kelas: activeClass });
+        setS(VIEW_KEY, payload);
+        try { window.name = "KAFA_VIEW:" + payload; } catch (e) {}
+      }
+
+      function persist(skipPush) {
+        if (!skipPush) {
+          __lastLocalEditTs = Date.now();
+          state.updatedAt = new Date().toISOString();
+        }
+        setS(STORE_KEY, JSON.stringify(state));
+        saveViewState();
+        if (!skipPush) pushCloud();
+      }
       function getDayObj() { if (!state.records) state.records = {}; if (!state.records[activeDate]) state.records[activeDate] = { guru: {}, murid: {} }; return state.records[activeDate]; }
       function isKafaDay(iso) { var p = iso.split("-"); var dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); return (state.kafaWeekdays || [1, 2, 4]).indexOf(dt.getDay()) !== -1; }
       function calcLeave(g) {
@@ -862,6 +893,7 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
         document.getElementById("panelKalendar").classList.toggle("hidden", t !== "kalendar");
         document.getElementById("panelCuti").classList.toggle("hidden", t !== "baki_cuti");
         if (t === "kalendar") renderCalendar(); else if (t === "baki_cuti") renderCuti();
+        saveViewState();
         renderKpis();
       }
 
@@ -916,6 +948,7 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
 
       function pullCloud(showMsg) {
         var u = getSyncUrl(); if (!u || __isPulling) return;
+        if (!showMsg && (Date.now() - __lastLocalEditTs) < 10000) return;
         __isPulling = true; setSyncLabel("Menyegerak...");
         var sep = u.indexOf("?") === -1 ? "?" : "&";
         var p = (typeof fetch === "function")
@@ -1048,8 +1081,8 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
       });
 
       document.addEventListener("change", function (e) {
-        if (e.target.id === "inpDate" && e.target.value) { activeDate = e.target.value; renderTopMeta(); renderGuru(); renderMurid(); }
-        else if (e.target.id === "selClass") { activeClass = e.target.value; selectedIds = {}; renderMurid(); }
+        if (e.target.id === "inpDate" && e.target.value) { activeDate = e.target.value; saveViewState(); renderTopMeta(); renderGuru(); renderMurid(); }
+        else if (e.target.id === "selClass") { activeClass = e.target.value; saveViewState(); selectedIds = {}; renderMurid(); }
         else if (e.target.id === "chkAllMurid") { var vA = getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; }); vA.forEach(function (m) { if (e.target.checked) selectedIds[m.id] = true; else delete selectedIds[m.id]; }); renderMurid(); }
         else if (e.target.classList.contains("row-chk")) { var mid = e.target.getAttribute("data-mid"); if (e.target.checked) selectedIds[mid] = true; else delete selectedIds[mid]; updateSelUI(getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; })); }
         else if (e.target.id === "inpLogoFile" && e.target.files && e.target.files[0]) { var r1 = new FileReader(); r1.onload = function (ev) { state.customLogo = ev.target.result; persist(false); renderEmblems(); }; r1.readAsDataURL(e.target.files[0]); }
@@ -1062,7 +1095,7 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
         else if (e.target.hasAttribute("data-nkind")) { var nk = e.target.getAttribute("data-nkind"), nid = e.target.getAttribute("data-id"), drN = getDayObj(); if (!drN[nk][nid]) drN[nk][nid] = {}; drN[nk][nid].note = e.target.value; persist(false); }
       });
 
-      renderEmblems(); renderTopMeta(); renderGuru(); renderMurid();
+      renderEmblems(); renderTopMeta(); renderGuru(); renderMurid(); if (activeTab !== "guru") switchTab(activeTab);
       pullCloud(false);
       setInterval(function () { if (!document.hidden) pullCloud(false); }, 15000);
       document.addEventListener("visibilitychange", function () { if (!document.hidden) pullCloud(false); });
