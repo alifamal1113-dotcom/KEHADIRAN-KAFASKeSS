@@ -3,877 +3,378 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e0a45" />
+  <meta name="theme-color" content="#162447" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kehadiran KAFA" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <title>Portal Kehadiran Guru &amp; Murid - KAFA SK Sungai Soi</title>
   <style>
     :root {
-      --bg-app: #f4f2fa;
+      --bg-page: #f2f4f8;
       --bg-card: #ffffff;
-      --bg-soft: #f9f7fd;
-      --purple-950: #160730;
-      --purple-900: #281054;
-      --purple-800: #3d187a;
-      --purple-700: #5b21b6;
-      --purple-100: #ede9fe;
-      --purple-200: #ddd6fe;
+      --bg-muted: #f8f9fc;
+      --navy-950: #0f1b38;
+      --navy-900: #162447;
+      --navy-800: #1f3566;
+      --navy-100: #e6ebf5;
       --gold-600: #b45309;
-      --gold-500: #d97706;
-      --gold-400: #f59e0b;
+      --gold-400: #eab308;
       --gold-300: #facc15;
       --gold-100: #fef9c3;
-      --green-600: #059669;
-      --green-100: #d1fae5;
-      --orange-600: #ea580c;
-      --orange-100: #ffedd5;
-      --ink-900: #18122b;
-      --ink-700: #3f3a52;
-      --ink-500: #6b6480;
-      --line: #e5dff2;
-      --radius-xl: 18px;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --sidebar-w: 248px;
-      --safe-top: env(safe-area-inset-top, 0px);
+      --ink-900: #111827;
+      --ink-700: #374151;
+      --ink-500: #6b7280;
+      --line: #dde3ee;
+      --radius: 12px;
+      --rail-w: 236px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --shadow-sm: 0 2px 8px rgba(24, 18, 43, 0.05);
-      --shadow-md: 0 8px 24px rgba(24, 18, 43, 0.08);
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: var(--bg-page); color: var(--ink-900); line-height: 1.45; overflow-x: hidden; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
+    .layout { display: flex; min-height: 100vh; width: 100%; }
 
-    html, body {
-      width: 100%;
-      max-width: 100vw;
-      overflow-x: hidden;
-      background: var(--bg-app);
-      color: var(--ink-900);
-      line-height: 1.45;
-    }
-
-    /* ===== LAYOUT UTAMA (DESKTOP: SIDEBAR KIRI | MOBILE: APP BAR + BOTTOM NAV) ===== */
-    .app-layout {
-      display: flex;
-      min-height: 100vh;
-      width: 100%;
-    }
-
-    /* SIDEBAR KIRI (KOMPUTER / TABLET LANDSCAPE) */
-    .sidebar {
-      width: var(--sidebar-w);
-      min-width: var(--sidebar-w);
-      background: linear-gradient(180deg, #160730 0%, #2a0f5c 60%, #3d187a 100%);
+    /* RAIL NAVIGASI KIRI (RASMI & FORMAL) */
+    .left-rail {
+      width: var(--rail-w);
+      min-width: var(--rail-w);
+      background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-800) 100%);
       color: #fff;
-      border-right: 3px solid var(--gold-300);
-      padding: 18px 14px;
+      border-right: 3px solid var(--gold-400);
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
       position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
+      top: 0; left: 0; bottom: 0;
       z-index: 800;
       overflow-y: auto;
     }
+    .rail-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(250,204,21,0.25);
+    }
+    .rail-logos { display: flex; gap: 6px; }
+    .logo-sm {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #fff; border: 2px solid var(--gold-300);
+      padding: 3px; overflow: hidden; cursor: pointer; flex-shrink: 0;
+    }
+    .logo-sm img { width: 100%; height: 100%; object-fit: contain; }
+    .rail-title { font-size: 0.78rem; font-weight: 800; color: #fef08a; letter-spacing: 0.2px; }
+    .rail-sub { font-size: 0.68rem; color: #cbd5e1; }
 
-    .sb-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(250, 204, 21, 0.25);
+    .rail-label { font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: #94a3b8; padding: 2px 8px; }
+    .rail-nav { display: flex; flex-direction: column; gap: 4px; }
+    .rail-btn {
+      width: 100%; border: 1px solid transparent; background: transparent;
+      color: #e2e8f0; padding: 9px 11px; border-radius: 9px;
+      font-size: 0.82rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: flex-start; gap: 9px;
+      cursor: pointer; text-align: left;
     }
-    .sb-emblems {
-      display: flex;
-      gap: 6px;
-    }
-    .sb-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #fff;
-      border: 2px solid var(--gold-300);
-      padding: 3px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .sb-logo img { width: 100%; height: 100%; object-fit: contain; }
-    .sb-title {
-      font-size: 0.8rem;
-      font-weight: 900;
-      color: #fde047;
-      line-height: 1.2;
-    }
-    .sb-sub {
-      font-size: 0.68rem;
-      color: #e9d5ff;
-    }
-
-    .sb-section-lbl {
-      font-size: 0.64rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #c4b5fd;
-      padding: 0 8px;
-      margin-top: 2px;
-    }
-
-    .sb-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .sb-btn {
-      width: 100%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: #ede9fe;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-    .sb-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
-    .sb-btn.active {
-      background: linear-gradient(90deg, rgba(250, 204, 21, 0.24) 0%, rgba(250, 204, 21, 0.08) 100%);
+    .rail-btn:hover { background: rgba(255,255,255,0.08); }
+    .rail-btn.active {
+      background: rgba(250,204,21,0.16);
       border-color: var(--gold-300);
       color: #fef08a;
-      font-weight: 800;
+      font-weight: 700;
     }
-    .sb-btn .badge {
-      margin-left: auto;
-      background: rgba(250, 204, 21, 0.22);
-      color: #fde047;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 99px;
+    .rail-badge {
+      margin-left: auto; background: rgba(250,204,21,0.2);
+      color: #fef08a; font-size: 0.7rem; font-weight: 700;
+      padding: 1px 7px; border-radius: 99px;
     }
 
-    .sb-actions {
-      margin-top: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(250, 204, 21, 0.22);
+    .rail-tools {
+      margin-top: auto; display: flex; flex-direction: column; gap: 6px;
+      padding-top: 10px; border-top: 1px solid rgba(250,204,21,0.2);
     }
-    .sb-act-btn {
-      width: 100%;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fef9c3;
-      border-radius: var(--radius-md);
-      padding: 8px 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      text-align: left;
+    .tool-btn {
+      width: 100%; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.06); color: #f8fafc;
+      border-radius: 9px; padding: 8px 10px; font-size: 0.76rem; font-weight: 600;
+      display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left;
     }
-    .sb-act-btn.gold {
-      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
-      color: #160730;
-      border-color: #fef9c3;
-      font-weight: 900;
+    .tool-btn.gold {
+      background: var(--gold-300); color: var(--navy-950);
+      border-color: #fef9c3; font-weight: 800;
     }
 
     /* KANDUNGAN UTAMA */
-    .main-area {
-      flex: 1;
-      margin-left: var(--sidebar-w);
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    .content { flex: 1; margin-left: var(--rail-w); min-width: 0; }
 
-    /* HEADER / HERO RINGKAS & KEMAS */
-    .hero {
-      background: linear-gradient(135deg, #160730 0%, #2d1263 55%, #4c1d95 100%);
-      color: #fff;
-      padding: calc(14px + var(--safe-top)) 20px 26px 20px;
-      border-bottom: 3px solid var(--gold-300);
+    .banner {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      color: #fff; padding: 16px 22px 26px 22px;
+      border-bottom: 3px solid var(--gold-400);
     }
-    .hero-wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+    .banner-inner {
+      max-width: 1060px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap;
     }
-    .hero-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex: 1;
-      min-width: 240px;
+    .banner-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-logos { display: none; gap: 8px; }
+    .jawi { font-size: 1.18rem; font-weight: 700; color: #fde047; direction: rtl; text-align: left; }
+    .school-name { font-size: 1.12rem; font-weight: 800; letter-spacing: 0.3px; }
+    .school-meta { font-size: 0.76rem; color: #cbd5e1; margin-top: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 0.7rem; color: #fef08a; }
+    .chip { background: rgba(255,255,255,0.1); border: 1px solid rgba(250,204,21,0.3); padding: 2px 9px; border-radius: 99px; }
+    .banner-right { text-align: right; }
+    .sesi-btn {
+      background: var(--gold-300); color: var(--navy-950);
+      border: none; border-radius: 99px; padding: 5px 12px;
+      font-size: 0.75rem; font-weight: 800; cursor: pointer;
     }
-    .emblems-mobile {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .emblem-circle {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #fff;
-      border: 2px solid var(--gold-300);
-      padding: 4px;
-      cursor: pointer;
-    }
-    .emblem-circle img { width: 100%; height: 100%; object-fit: contain; }
-    .jawi {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #fde047;
-      direction: rtl;
-      text-align: left;
-      line-height: 1.3;
-    }
-    .school-title {
-      font-size: 1.15rem;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-    }
-    .school-addr {
-      font-size: 0.76rem;
-      color: #e9d5ff;
-      margin-top: 2px;
-    }
-    .cred-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 7px;
-      font-size: 0.7rem;
-      color: #fef08a;
-    }
-    .cred-chip {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(250, 204, 21, 0.3);
-      padding: 2px 9px;
-      border-radius: 99px;
-    }
-    .hero-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-    .session-badge {
-      background: var(--gold-300);
-      color: var(--purple-950);
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-size: 0.76rem;
-      font-weight: 900;
-      cursor: pointer;
-      border: none;
-    }
-    .head-line {
-      font-size: 0.76rem;
-      color: #f3e8ff;
-    }
-    .head-line strong { color: #fde047; }
+    .ketua { font-size: 0.76rem; color: #e2e8f0; margin-top: 5px; }
+    .ketua strong { color: #fef08a; }
 
-    /* WRAPPER KANDUNGAN */
-    .shell {
-      width: 100%;
-      max-width: 1040px;
-      margin: -16px auto 0 auto;
-      padding: 0 16px 32px 16px;
-      position: relative;
-      z-index: 10;
-    }
+    .container { max-width: 1060px; margin: -14px auto 0 auto; padding: 0 16px 32px 16px; position: relative; z-index: 10; }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
+      background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15,27,56,0.05);
     }
 
-    /* BAR TARIKH & KAWALAN */
-    .cmd-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      border-top: 3px solid var(--gold-400);
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; border-top: 3px solid var(--gold-400);
     }
-    .cmd-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      flex: 1;
-      min-width: 220px;
+    .toolbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .date-box {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-muted); border: 1px solid var(--line);
+      border-radius: 8px; padding: 5px 10px; min-height: 38px;
     }
-    .date-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-soft);
-      border: 1.5px solid var(--purple-200);
-      border-radius: var(--radius-md);
-      padding: 6px 10px;
-      min-height: 40px;
-    }
-    .date-pill input {
-      border: none;
-      background: transparent;
-      font-weight: 800;
-      color: var(--purple-900);
-      font-size: 0.88rem;
-      outline: none;
-    }
-    .day-pill {
-      padding: 7px 12px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(90deg, var(--purple-100) 0%, var(--gold-100) 100%);
-      border: 1px solid #fde047;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--purple-900);
+    .date-box input { border: none; background: transparent; font-weight: 700; color: var(--navy-900); font-size: 0.86rem; outline: none; }
+    .day-tag {
+      background: var(--navy-100); color: var(--navy-900);
+      border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 6px 11px; font-size: 0.78rem; font-weight: 700;
     }
 
-    /* KPI GRID - SENTIASA MUAT DALAM 1 SKRIN TANPA SCROLL TEPI */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
+    .kpi-row {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px; margin-bottom: 12px;
     }
     .kpi {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--purple-700);
-      border-radius: var(--radius-lg);
-      padding: 10px 6px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
+      background: var(--bg-card); border: 1px solid var(--line);
+      border-top: 3px solid var(--navy-800); border-radius: var(--radius);
+      padding: 10px 6px; text-align: center;
     }
-    .kpi .num {
-      font-size: 1.35rem;
-      font-weight: 900;
-      line-height: 1.15;
-    }
-    .kpi .lbl {
-      font-size: 0.66rem;
-      font-weight: 800;
-      color: var(--ink-500);
-      text-transform: uppercase;
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .kpi .n { font-size: 1.3rem; font-weight: 800; }
+    .kpi .l { font-size: 0.68rem; font-weight: 700; color: var(--ink-500); text-transform: uppercase; margin-top: 2px; }
 
-    /* BUTANG */
     .btn {
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 8px 13px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      min-height: 38px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: transform 0.1s ease, opacity 0.15s ease;
+      border: 1px solid transparent; border-radius: 8px;
+      padding: 7px 12px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; min-height: 36px; display: inline-flex;
+      align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
     }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%); color: #fef08a; border: 1px solid #facc15; }
-    .btn-gold { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #fff; }
-    .btn-outline { background: #fff; color: var(--purple-900); border: 1.5px solid var(--purple-200); }
-    .btn-subtle { background: var(--purple-100); color: var(--purple-900); border: 1px solid var(--purple-200); }
-    .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-    .btn-amber { background: var(--gold-100); color: #854d0e; border: 1px solid #eab308; }
-    .btn-wa { background: #059669; color: #fff; }
+    .btn-navy { background: var(--navy-900); color: #fef08a; border-color: var(--gold-400); }
+    .btn-gold { background: var(--gold-500, #d97706); color: #fff; }
+    .btn-light { background: var(--bg-muted); color: var(--navy-900); border-color: var(--line); }
+    .btn-danger { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .btn-amber { background: var(--gold-100); color: #92400e; border-color: #fcd34d; }
+    .btn-wa { background: #047857; color: #fff; }
 
-    /* PANEL HEADER */
-    .panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1.5px solid var(--line);
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
     }
-    .panel-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+    .sec-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .search-box {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--line);
+      border-radius: 9px; font-size: 0.9rem; background: var(--bg-muted);
+      margin-bottom: 10px; outline: none;
     }
-    .search-inp {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-md);
-      font-size: 0.92rem;
-      background: var(--bg-soft);
-      margin-bottom: 12px;
-      outline: none;
-    }
-    .search-inp:focus {
-      border-color: var(--purple-700);
-      background: #fff;
-    }
+    .search-box:focus { border-color: var(--navy-800); background: #fff; }
 
-    /* SENARAI GURU & MURID BERASASKAN KAD RESPONSIF (TIADA SCROLL TEPI DI TELEFON) */
-    .att-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
+    /* SENARAI KEPADA RINGKAS & KEMAS */
+    .list-stack { display: flex; flex-direction: column; gap: 8px; }
+    .row-card {
+      border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px;
+      background: #fff; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.65fr);
+      gap: 10px 14px; align-items: center;
     }
-    .att-item {
-      background: #fff;
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr);
-      gap: 10px 14px;
-      align-items: center;
-      transition: border-color 0.15s ease, background 0.15s ease;
+    .row-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+    .row-idx {
+      width: 26px; height: 26px; border-radius: 6px;
+      background: var(--navy-100); color: var(--navy-900);
+      font-size: 0.74rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .att-item:hover {
-      border-color: var(--purple-200);
-      background: #fcfbff;
-    }
-    .att-info {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      min-width: 0;
-    }
-    .att-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--purple-100);
-      color: var(--purple-900);
-      font-size: 0.74rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .att-name {
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--ink-900);
-      word-break: break-word;
-    }
-    .att-meta {
-      font-size: 0.72rem;
-      color: var(--ink-500);
-      margin-top: 2px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-    }
-    .lv-pill {
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 99px;
-      background: var(--bg-soft);
-      border: 1px solid var(--line);
-      color: var(--ink-700);
-    }
-    .att-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-    .st-bar {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 5px;
-    }
+    .row-name { font-size: 0.85rem; font-weight: 700; color: var(--ink-900); word-break: break-word; }
+    .row-sub { font-size: 0.72rem; color: var(--ink-500); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill-info { background: var(--bg-muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; font-size: 0.68rem; font-weight: 600; color: var(--ink-700); }
+
+    .row-right { display: flex; flex-direction: column; gap: 6px; }
+    .status-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
     .st-btn {
-      border: 1.5px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--ink-700);
-      font-size: 0.72rem;
-      font-weight: 800;
-      min-height: 36px;
-      padding: 4px 2px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      border: 1px solid var(--line); border-radius: 7px; background: #fff;
+      color: var(--ink-700); font-size: 0.72rem; font-weight: 700;
+      min-height: 34px; padding: 3px 4px; cursor: pointer; white-space: nowrap;
     }
     .st-btn.on-hadir { background: #15803d; color: #fff; border-color: #14532d; }
-    .st-btn.on-cuti_sakit, .st-btn.on-sakit { background: #ea580c; color: #fff; border-color: #9a3412; }
-    .st-btn.on-cuti_crk, .st-btn.on-urusan_keluarga { background: #5b21b6; color: #fef08a; border-color: #facc15; }
-    .st-btn.on-rasmi, .st-btn.on-tidak_hadir { background: #d97706; color: #fff; border-color: #92400e; }
-    .note-inp {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      min-height: 34px;
-      background: var(--bg-soft);
-      outline: none;
+    .st-btn.on-cuti_sakit, .st-btn.on-sakit { background: #c2410c; color: #fff; border-color: #9a3412; }
+    .st-btn.on-cuti_crk, .st-btn.on-urusan_keluarga { background: var(--navy-800); color: #fef08a; border-color: var(--gold-400); }
+    .st-btn.on-rasmi, .st-btn.on-tidak_hadir { background: #b45309; color: #fff; border-color: #92400e; }
+    .note-box {
+      width: 100%; border: 1px solid var(--line); border-radius: 7px;
+      padding: 6px 9px; font-size: 0.8rem; min-height: 32px; background: var(--bg-muted);
     }
-    .note-inp:focus { border-color: var(--purple-700); background: #fff; }
 
-    /* KOTAK KELAS */
-    .cls-box {
-      background: linear-gradient(135deg, var(--purple-100) 0%, #fefcf3 100%);
-      border: 1.5px solid #eab308;
-      border-radius: var(--radius-lg);
-      padding: 10px 12px;
-      margin-bottom: 10px;
+    .class-bar {
+      background: var(--bg-muted); border: 1px solid var(--line);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
     }
-    .cls-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
     .cls-chip {
-      padding: 5px 11px;
-      border-radius: 99px;
-      border: 1px solid var(--purple-200);
-      background: #fff;
-      color: var(--purple-900);
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
+      padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line);
+      background: #fff; color: var(--navy-900); font-size: 0.72rem; font-weight: 700; cursor: pointer;
     }
-    .cls-chip.active {
-      background: linear-gradient(135deg, var(--purple-900) 0%, var(--gold-600) 100%);
-      color: #fef08a;
-      border-color: var(--gold-300);
-    }
-    .bulk-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: #fefcf3;
-      border: 1.5px solid #eab308;
-      border-radius: var(--radius-md);
-      padding: 8px 11px;
-      margin-bottom: 10px;
+    .cls-chip.active { background: var(--navy-900); color: #fef08a; border-color: var(--gold-400); }
+
+    .bulk-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; background: #fffbeb;
+      border: 1px solid #fde68a; border-radius: 9px; padding: 8px 11px; margin-bottom: 10px;
     }
 
-    /* KALENDAR */
-    .month-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .m-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: #fff;
-    }
-    .m-head {
-      background: linear-gradient(90deg, var(--purple-900) 0%, var(--gold-600) 100%);
-      color: #fef08a;
-      padding: 7px 11px;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-    .m-tbl {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-size: 0.72rem;
-      text-align: center;
-    }
-    .m-tbl th { background: var(--bg-soft); padding: 5px 0; }
-    .m-tbl td { height: 32px; border: 1px solid #f1eef9; cursor: pointer; font-weight: 700; }
-    .m-tbl td.kafa-day { background: #ede9fe; color: #2e1065; font-weight: 900; }
-    .m-tbl td.sel-day { box-shadow: inset 0 0 0 2px #4c1d95; }
+    .cal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .cal-card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+    .cal-head { background: var(--navy-900); color: #fef08a; padding: 7px 10px; font-size: 0.8rem; font-weight: 700; }
+    .cal-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.72rem; text-align: center; }
+    .cal-tbl th { background: var(--bg-muted); padding: 4px 0; }
+    .cal-tbl td { height: 30px; border: 1px solid #eef2f7; cursor: pointer; font-weight: 600; }
+    .cal-tbl td.kafa-day { background: var(--navy-100); color: var(--navy-950); font-weight: 800; }
+    .cal-tbl td.sel-day { box-shadow: inset 0 0 0 2px var(--navy-900); }
 
-    /* BAKI CUTI */
-    .tbl-wrap {
-      overflow-x: auto;
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: #fff;
-    }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
     .tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    .tbl thead th {
-      background: linear-gradient(90deg, var(--purple-100) 0%, var(--gold-100) 100%);
-      color: var(--purple-950);
-      font-weight: 900;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      padding: 10px;
-      text-align: left;
-      border-bottom: 1.5px solid var(--line);
-    }
-    .tbl td { padding: 10px; border-bottom: 1px solid var(--line); }
+    .tbl th { background: var(--navy-100); color: var(--navy-950); font-weight: 800; font-size: 0.72rem; text-transform: uppercase; padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+    .tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
 
-    /* BOTTOM NAV (MOBILE: iOS & ANDROID) */
+    .mobile-bar { display: none; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .m-btn { background: rgba(255,255,255,0.14); color: #fef08a; border: 1px solid rgba(250,204,21,0.5); border-radius: 99px; padding: 4px 10px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
+
     .bottom-nav {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: linear-gradient(90deg, #160730 0%, #2d1263 55%, #4c1d95 100%);
-      border-top: 2.5px solid var(--gold-300);
+      display: none; position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--navy-950); border-top: 2px solid var(--gold-400);
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 6px calc(6px + var(--safe-bottom)) 6px;
-      z-index: 900;
-      box-shadow: 0 -4px 16px rgba(22, 7, 48, 0.25);
+      padding: 6px 6px calc(6px + var(--safe-bottom)) 6px; z-index: 900;
     }
     .nav-tab {
-      border: 1px solid transparent;
-      background: transparent;
-      color: #ddd6fe;
-      padding: 5px 2px;
-      border-radius: 12px;
-      cursor: pointer;
-      min-height: 48px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 0.68rem;
-      font-weight: 800;
+      border: 1px solid transparent; background: transparent; color: #cbd5e1;
+      padding: 5px 2px; border-radius: 9px; cursor: pointer; min-height: 46px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 0.68rem; font-weight: 700;
     }
-    .nav-tab.active {
-      background: rgba(250, 204, 21, 0.2);
-      border-color: var(--gold-300);
-      color: #fef08a;
-    }
+    .nav-tab.active { background: rgba(250,204,21,0.16); border-color: var(--gold-300); color: #fef08a; }
 
-    /* MOBILE TOP BAR (HANYA DI SKRIN KECIL) */
-    .mobile-topbar {
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(250, 204, 21, 0.25);
-    }
-    .m-pill {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fef08a;
-      border: 1px solid rgba(250, 204, 21, 0.6);
-      border-radius: 99px;
-      padding: 4px 10px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* MODAL */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(22, 7, 48, 0.62);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 1200;
-      backdrop-filter: blur(2px);
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,27,56,0.58); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 1200; }
     .modal-bg.open { display: flex; }
-    .modal-card {
-      background: #fff;
-      border: 2px solid var(--gold-300);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 480px;
-      padding: 18px;
-      max-height: 88vh;
-      overflow-y: auto;
-      box-shadow: var(--shadow-md);
-    }
+    .modal-card { background: #fff; border: 2px solid var(--gold-400); border-radius: 14px; width: 100%; max-width: 480px; padding: 18px; max-height: 88vh; overflow-y: auto; }
     .fg { margin-bottom: 10px; }
-    .fg label { display: block; font-size: 0.76rem; font-weight: 800; color: var(--purple-900); margin-bottom: 4px; }
-    .fg input, .fg select, .fg textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1.5px solid var(--line);
-      border-radius: 10px;
-      font-size: 0.92rem;
-    }
+    .fg label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--navy-900); margin-bottom: 4px; }
+    .fg input, .fg select, .fg textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.9rem; }
 
-    /* TOAST */
     .toast {
-      position: fixed;
-      top: calc(14px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%) translateY(-120px);
-      background: linear-gradient(90deg, #160730 0%, #b45309 100%);
-      color: #fef08a;
-      border: 1.5px solid #facc15;
-      padding: 9px 16px;
-      border-radius: 99px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      z-index: 2000;
-      transition: transform 0.22s ease;
-      max-width: 92vw;
-      text-align: center;
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-120px);
+      background: var(--navy-950); color: #fef08a; border: 1px solid var(--gold-400);
+      padding: 8px 16px; border-radius: 99px; font-size: 0.8rem; font-weight: 700;
+      z-index: 2000; transition: transform 0.2s ease;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
     .hidden { display: none !important; }
 
-    /* RESPONSIF: TABLET & TELEFON (iOS / ANDROID) */
     @media (max-width: 900px) {
-      .sidebar { display: none; }
-      .main-area { margin-left: 0; padding-bottom: calc(76px + var(--safe-bottom)); }
-      .mobile-topbar { display: flex; }
-      .emblems-mobile { display: flex; }
+      .left-rail { display: none; }
+      .content { margin-left: 0; padding-bottom: calc(74px + var(--safe-bottom)); }
+      .mobile-bar { display: flex; }
+      .mobile-logos { display: flex; }
       .bottom-nav { display: grid; }
-      .hero { padding: calc(12px + var(--safe-top)) 12px 24px 12px; }
-      .hero-right { align-items: flex-start; width: 100%; }
-      .att-item { grid-template-columns: 1fr; }
-      .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .banner-right { text-align: left; width: 100%; }
+      .row-card { grid-template-columns: 1fr; }
+      .cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     @media (max-width: 560px) {
-      .shell { padding: 0 10px 24px 10px; }
-      .kpi-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
-      .kpi { padding: 8px 2px; border-top-width: 3px; }
-      .kpi .num { font-size: 1.05rem; }
-      .kpi .lbl { font-size: 0.54rem; letter-spacing: -0.2px; }
-      .st-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-      .st-btn { min-height: 40px; font-size: 0.76rem; }
-      .school-title { font-size: 0.98rem; }
-      .jawi { font-size: 1.05rem; }
-      .month-grid { grid-template-columns: 1fr; }
-      .date-pill { width: 100%; justify-content: space-between; }
-      .date-pill input { width: 100%; }
-      .day-pill { width: 100%; text-align: center; }
+      .kpi-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+      .kpi { padding: 8px 2px; }
+      .kpi .n { font-size: 1.05rem; }
+      .kpi .l { font-size: 0.56rem; }
+      .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .cal-grid { grid-template-columns: 1fr; }
     }
-
     @media print {
-      .sidebar, .bottom-nav, .mobile-topbar, .panel-actions, .cmd-bar, .search-inp, .bulk-bar, .toast { display: none !important; }
-      .main-area { margin-left: 0 !important; }
-      body { background: #fff !important; }
-      .card { box-shadow: none !important; border: 1px solid #ccc !important; }
+      .left-rail, .bottom-nav, .mobile-bar, .sec-actions, .toolbar, .search-box, .bulk-row, .toast { display: none !important; }
+      .content { margin-left: 0 !important; }
     }
   </style>
 </head>
 <body>
-  <div class="app-layout">
-    <!-- SIDEBAR KIRI (KOMPUTER) -->
-    <aside class="sidebar">
-      <div class="sb-brand">
-        <div class="sb-emblems">
-          <div class="sb-logo" id="sbLogo" title="Logo Sekolah"></div>
-          <div class="sb-logo" id="sbJata" title="Jata Pahang"></div>
+  <div class="layout">
+    <aside class="left-rail">
+      <div class="rail-brand">
+        <div class="rail-logos">
+          <div class="logo-sm" id="railLogo" title="Logo Sekolah"></div>
+          <div class="logo-sm" id="railJata" title="Jata Pahang"></div>
         </div>
         <div>
-          <div class="sb-title">KAFA SK SUNGAI SOI</div>
-          <div class="sb-sub">Portal Kehadiran</div>
+          <div class="rail-title">KAFA SK SUNGAI SOI</div>
+          <div class="rail-sub">Sistem Kehadiran</div>
         </div>
       </div>
 
-      <div class="sb-section-lbl">Menu Utama</div>
-      <nav class="sb-nav">
-        <button type="button" class="sb-btn active" data-tab="guru"><span>👩‍🏫</span><span>Kehadiran Guru</span><span class="badge" id="sbGuruCnt">11</span></button>
-        <button type="button" class="sb-btn" data-tab="murid"><span>🎒</span><span>Kehadiran Murid</span></button>
-        <button type="button" class="sb-btn" data-tab="kalendar"><span>🗓️</span><span>Kalendar Akademik</span></button>
-        <button type="button" class="sb-btn" data-tab="baki_cuti"><span>📊</span><span>Baki Cuti Guru</span></button>
+      <div class="rail-label">Navigasi</div>
+      <nav class="rail-nav">
+        <button type="button" class="rail-btn active" data-tab="guru"><span>Kehadiran Guru</span><span class="rail-badge" id="railGuruCnt">11</span></button>
+        <button type="button" class="rail-btn" data-tab="murid"><span>Kehadiran Murid</span></button>
+        <button type="button" class="rail-btn" data-tab="kalendar"><span>Kalendar Akademik</span></button>
+        <button type="button" class="rail-btn" data-tab="baki_cuti"><span>Baki Cuti Guru</span></button>
       </nav>
 
-      <div class="sb-actions">
-        <button type="button" class="sb-act-btn" id="sbBtnSync"><span>☁️</span><span id="sbSyncStatus">Segerak Awan</span></button>
-        <button type="button" class="sb-act-btn" id="sbBtnSchool"><span>🏫</span><span>Butiran Sekolah</span></button>
-        <button type="button" class="sb-act-btn" id="sbBtnYear"><span>📅</span><span>Sesi <span id="sbYear">2027</span></span></button>
-        <button type="button" class="sb-act-btn gold" id="sbBtnExport"><span>📤</span><span>Laporan &amp; Eksport</span></button>
+      <div class="rail-tools">
+        <button type="button" class="tool-btn" id="railBtnSync"><span>☁️</span><span id="railSyncTxt">Segerak Awan</span></button>
+        <button type="button" class="tool-btn" id="railBtnSchool"><span>🏫</span><span>Butiran Sekolah</span></button>
+        <button type="button" class="tool-btn" id="railBtnYear"><span>📅</span><span>Sesi <span id="railYear">2027</span></span></button>
+        <button type="button" class="tool-btn gold" id="railBtnExport"><span>📤</span><span>Laporan &amp; Eksport</span></button>
       </div>
     </aside>
 
-    <!-- KANDUNGAN UTAMA -->
-    <div class="main-area">
-      <header class="hero">
-        <div class="mobile-topbar">
-          <div style="display:flex; gap:5px; flex-wrap:wrap;">
-            <button type="button" class="m-pill" id="mBtnSync">☁️ <span id="mSyncStatus">Sync</span></button>
-            <button type="button" class="m-pill" id="mBtnSchool">🏫 Sekolah</button>
+    <div class="content">
+      <header class="banner">
+        <div class="mobile-bar">
+          <div style="display:flex; gap:5px;">
+            <button type="button" class="m-btn" id="mBtnSync">☁️ <span id="mSyncTxt">Sync</span></button>
+            <button type="button" class="m-btn" id="mBtnSchool">🏫 Sekolah</button>
           </div>
-          <button type="button" class="m-pill" style="background:var(--gold-300);color:#160730;font-weight:900;" id="mBtnExport">📤 Eksport</button>
+          <button type="button" class="m-btn" style="background:var(--gold-300);color:var(--navy-950);" id="mBtnExport">📤 Eksport</button>
         </div>
 
-        <div class="hero-wrap">
-          <div class="hero-left">
-            <div class="emblems-mobile">
-              <div class="emblem-circle" id="boxLogo" title="Logo Sekolah"></div>
-              <div class="emblem-circle" id="boxJata" title="Jata Pahang"></div>
+        <div class="banner-inner">
+          <div class="banner-left">
+            <div class="mobile-logos">
+              <div class="logo-sm" id="boxLogo" title="Logo Sekolah"></div>
+              <div class="logo-sm" id="boxJata" title="Jata Pahang"></div>
             </div>
             <div>
               <div class="jawi" id="dispJawi">كافا سكوله كبڠساءن سوڠاي سوي</div>
-              <div class="school-title" id="dispSchoolName">KAFA SEKOLAH KEBANGSAAN SUNGAI SOI</div>
-              <div class="school-addr" id="dispSchoolAddr">25150 KUANTAN, PAHANG.</div>
-              <div class="cred-row">
-                <span class="cred-chip">✉️ <span id="dispEmail">kafasksgsoi2024@gmail.com</span></span>
-                <span class="cred-chip">KOD: <strong id="dispCode">CBA 4104</strong></span>
-                <span class="cred-chip">UPKK: <strong id="dispUpkk">C04075</strong></span>
+              <div class="school-name" id="dispSchoolName">KAFA SEKOLAH KEBANGSAAN SUNGAI SOI</div>
+              <div class="school-meta" id="dispSchoolAddr">25150 KUANTAN, PAHANG.</div>
+              <div class="chips">
+                <span class="chip">✉️ <span id="dispEmail">kafasksgsoi2024@gmail.com</span></span>
+                <span class="chip">KOD: <strong id="dispCode">CBA 4104</strong></span>
+                <span class="chip">UPKK: <strong id="dispUpkk">C04075</strong></span>
               </div>
             </div>
           </div>
-          <div class="hero-right">
-            <button type="button" class="session-badge" id="btnOpenYear">📅 SESI <span id="dispYear">2027</span> ✏️</button>
-            <div class="head-line">Ketua Guru: <strong id="dispHead">USTAZAH ASMAA BINTI SHAFIE</strong></div>
+          <div class="banner-right">
+            <button type="button" class="sesi-btn" id="btnOpenYear">📅 SESI <span id="dispYear">2027</span></button>
+            <div class="ketua">Ketua Guru: <strong id="dispHead">USTAZAH ASMAA BINTI SHAFIE</strong></div>
           </div>
         </div>
       </header>
@@ -881,104 +382,100 @@
       <input type="file" id="inpLogoFile" accept="image/*" class="hidden" />
       <input type="file" id="inpJataFile" accept="image/*" class="hidden" />
 
-      <main class="shell">
-        <div class="card cmd-bar">
-          <div class="cmd-left">
-            <div class="date-pill">
+      <main class="container">
+        <div class="card toolbar">
+          <div class="toolbar-left">
+            <div class="date-box">
               <span>📅</span>
               <input type="date" id="inpDate" />
             </div>
-            <div class="day-pill" id="dispDayBanner">HARI KAFA • Memuatkan...</div>
+            <div class="day-tag" id="dispDayBanner">HARI KAFA • Memuatkan...</div>
           </div>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-subtle" id="btnToday">Hari Ini</button>
-            <button type="button" class="btn btn-outline" id="btnSyncNow">🔄 Segerak</button>
+            <button type="button" class="btn btn-light" id="btnToday">Hari Ini</button>
+            <button type="button" class="btn btn-navy" id="btnSyncNow">🔄 Segerak</button>
           </div>
         </div>
 
-        <div class="kpi-grid">
-          <div class="kpi"><div class="num" id="kpiTotal">0</div><div class="lbl" id="klTotal">Guru</div></div>
-          <div class="kpi" style="border-top-color:#16a34a;"><div class="num" style="color:#15803d;" id="kpiHadir">0</div><div class="lbl">Hadir</div></div>
-          <div class="kpi" style="border-top-color:#ea580c;"><div class="num" style="color:#c2410c;" id="kpiSakit">0</div><div class="lbl" id="klSakit">Sakit</div></div>
-          <div class="kpi" style="border-top-color:#7c3aed;"><div class="num" style="color:#5b21b6;" id="kpiCuti">0</div><div class="lbl" id="klCuti">CRK</div></div>
-          <div class="kpi" style="border-top-color:#d97706;"><div class="num" style="color:#b45309;" id="kpiRasmi">0</div><div class="lbl" id="klRasmi">Rasmi</div></div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="n" id="kpiTotal">0</div><div class="l" id="klTotal">Guru</div></div>
+          <div class="kpi" style="border-top-color:#15803d;"><div class="n" style="color:#15803d;" id="kpiHadir">0</div><div class="l">Hadir</div></div>
+          <div class="kpi" style="border-top-color:#c2410c;"><div class="n" style="color:#c2410c;" id="kpiSakit">0</div><div class="l" id="klSakit">Sakit</div></div>
+          <div class="kpi" style="border-top-color:#1f3566;"><div class="n" style="color:#1f3566;" id="kpiCuti">0</div><div class="l" id="klCuti">CRK</div></div>
+          <div class="kpi" style="border-top-color:#b45309;"><div class="n" style="color:#b45309;" id="kpiRasmi">0</div><div class="l" id="klRasmi">Rasmi</div></div>
         </div>
 
-        <!-- PANEL 1: GURU -->
         <section class="card" id="panelGuru">
-          <div class="panel-head">
+          <div class="sec-head">
             <div>
-              <h2 style="font-size:1rem; font-weight:900; color:var(--purple-950);">👩‍🏫 Kehadiran Guru KAFA (<span id="hdrGuruCount">11</span>)</h2>
-              <p style="font-size:0.74rem; color:var(--ink-500);">Ketik status kehadiran — masa daftar &amp; baki cuti dikira automatik (Sakit 15H / CRK 7H)</p>
+              <h2 style="font-size:1rem; font-weight:800; color:var(--navy-950);">Kehadiran Guru KAFA (<span id="hdrGuruCount">11</span>)</h2>
+              <p style="font-size:0.74rem; color:var(--ink-500);">Rekod harian, masa daftar &amp; baki cuti tahunan (Sakit 15H / CRK 7H)</p>
             </div>
-            <div class="panel-actions">
-              <button type="button" class="btn btn-subtle" id="btnAllGuruHadir">✅ Semua Hadir</button>
-              <button type="button" class="btn btn-primary" id="btnAddGuru">+ Tambah Guru</button>
-              <button type="button" class="btn btn-outline" id="btnResetGuru">↺ Asal</button>
+            <div class="sec-actions">
+              <button type="button" class="btn btn-light" id="btnAllGuruHadir">Semua Hadir</button>
+              <button type="button" class="btn btn-navy" id="btnAddGuru">+ Tambah Guru</button>
+              <button type="button" class="btn btn-light" id="btnResetGuru">Asal</button>
             </div>
           </div>
-          <input type="text" class="search-inp" id="inpSearchGuru" placeholder="🔍 Cari nama atau jawatan guru..." />
-          <div class="att-list" id="guruListWrap"></div>
+          <input type="text" class="search-box" id="inpSearchGuru" placeholder="Cari nama atau jawatan guru..." />
+          <div class="list-stack" id="guruListWrap"></div>
         </section>
 
-        <!-- PANEL 2: MURID -->
         <section class="card hidden" id="panelMurid">
-          <div class="panel-head">
+          <div class="sec-head">
             <div>
-              <h2 style="font-size:1rem; font-weight:900; color:var(--purple-950);">🎒 Kehadiran Pelajar KAFA</h2>
+              <h2 style="font-size:1rem; font-weight:800; color:var(--navy-950);">Kehadiran Pelajar KAFA</h2>
               <p style="font-size:0.74rem; color:var(--ink-500);" id="dispClassTeacher">Pilih kelas untuk melihat guru kelas</p>
             </div>
-            <div class="panel-actions">
-              <button type="button" class="btn btn-subtle" id="btnAllMuridHadir">✅ Semua Hadir</button>
-              <button type="button" class="btn btn-primary" id="btnAddMurid">+ Pelajar</button>
+            <div class="sec-actions">
+              <button type="button" class="btn btn-light" id="btnAllMuridHadir">Semua Hadir</button>
+              <button type="button" class="btn btn-navy" id="btnAddMurid">+ Pelajar</button>
               <button type="button" class="btn btn-gold" id="btnAddClass">+ Kelas</button>
-              <button type="button" class="btn btn-danger" id="btnBuangMuridTop">🗑️ Buang</button>
+              <button type="button" class="btn btn-danger" id="btnBuangMuridTop">Buang</button>
             </div>
           </div>
 
-          <div class="cls-box">
+          <div class="class-bar">
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <select id="selClass" style="flex:1; min-width:170px; padding:9px 10px; border:1.5px solid var(--purple-700); border-radius:10px; font-weight:800; background:#fff; font-size:0.88rem;"></select>
-              <button type="button" class="btn btn-outline" id="btnEditTeacher">✏️ Guru Kelas</button>
+              <select id="selClass" style="flex:1; min-width:170px; padding:8px 10px; border:1px solid var(--navy-800); border-radius:8px; font-weight:700; background:#fff;"></select>
+              <button type="button" class="btn btn-light" id="btnEditTeacher">Guru Kelas</button>
             </div>
-            <div class="cls-chips" id="clsChipsWrap"></div>
+            <div class="chips-wrap" id="clsChipsWrap"></div>
           </div>
 
-          <input type="text" class="search-inp" id="inpSearchMurid" placeholder="🔍 Cari nama penuh murid..." />
+          <input type="text" class="search-box" id="inpSearchMurid" placeholder="Cari nama penuh murid..." />
 
-          <div class="bulk-bar">
-            <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:800; color:var(--purple-900); flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline" id="btnSelectMode" style="padding:4px 10px; min-height:32px; font-size:0.74rem;">☑️ Select</button>
+          <div class="bulk-row">
+            <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:700; color:var(--navy-900); flex-wrap:wrap;">
+              <button type="button" class="btn btn-light" id="btnSelectMode" style="padding:4px 10px; min-height:30px; font-size:0.74rem;">Pilih</button>
               <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" id="chkAllMurid" style="width:18px; height:18px;" />
-                <span>Pilih Semua</span>
+                <input type="checkbox" id="chkAllMurid" style="width:17px; height:17px;" />
+                <span>Semua</span>
               </label>
               <span id="dispSelCount">(0)</span>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-subtle" id="btnBulkPindah" disabled>🔀 Pindah</button>
-              <button type="button" class="btn btn-amber" id="btnBulkBerhenti" disabled>🚪 Berhenti</button>
-              <button type="button" class="btn btn-danger" id="btnBulkBuang" disabled>🗑️ Buang</button>
+              <button type="button" class="btn btn-light" id="btnBulkPindah" disabled>Pindah</button>
+              <button type="button" class="btn btn-amber" id="btnBulkBerhenti" disabled>Berhenti</button>
+              <button type="button" class="btn btn-danger" id="btnBulkBuang" disabled>Buang</button>
             </div>
           </div>
 
-          <div class="att-list" id="muridListWrap"></div>
+          <div class="list-stack" id="muridListWrap"></div>
         </section>
 
-        <!-- PANEL 3: KALENDAR -->
         <section class="card hidden" id="panelKalendar">
-          <div class="panel-head">
-            <h2 style="font-size:1rem; font-weight:900; color:var(--purple-950);">🗓️ Kalendar Akademik KAFA (<span id="dispCalYear">2027</span>)</h2>
-            <button type="button" class="btn btn-outline" id="btnCalYear">✏️ Edit Tahun</button>
+          <div class="sec-head">
+            <h2 style="font-size:1rem; font-weight:800; color:var(--navy-950);">Kalendar Akademik KAFA (<span id="dispCalYear">2027</span>)</h2>
+            <button type="button" class="btn btn-light" id="btnCalYear">Edit Tahun</button>
           </div>
-          <p style="font-size:0.78rem; color:var(--ink-500);">Ketik mana-mana tarikh pada kalendar untuk menukar tarikh rekod aktif.</p>
-          <div class="month-grid" id="calMonthsWrap"></div>
+          <p style="font-size:0.78rem; color:var(--ink-500);">Klik mana-mana tarikh pada kalendar untuk memilih tarikh rekod aktif.</p>
+          <div class="cal-grid" id="calMonthsWrap"></div>
         </section>
 
-        <!-- PANEL 4: BAKI CUTI -->
         <section class="card hidden" id="panelCuti">
-          <div class="panel-head">
-            <h2 style="font-size:1rem; font-weight:900; color:var(--purple-950);">📊 Rekod &amp; Baki Cuti Guru (<span id="dispCutiYear">2027</span>)</h2>
+          <div class="sec-head">
+            <h2 style="font-size:1rem; font-weight:800; color:var(--navy-950);">Rekod &amp; Baki Cuti Guru (<span id="dispCutiYear">2027</span>)</h2>
           </div>
           <div class="tbl-wrap" id="cutiListWrap"></div>
         </section>
@@ -986,122 +483,121 @@
     </div>
   </div>
 
-  <!-- BOTTOM NAV (iOS & ANDROID) -->
   <nav class="bottom-nav">
-    <button type="button" class="nav-tab active" data-tab="guru"><span>👩‍🏫</span><span>Guru (<span id="navGuruCnt">11</span>)</span></button>
-    <button type="button" class="nav-tab" data-tab="murid"><span>🎒</span><span>Murid</span></button>
-    <button type="button" class="nav-tab" data-tab="kalendar"><span>🗓️</span><span>Kalendar</span></button>
-    <button type="button" class="nav-tab" data-tab="baki_cuti"><span>📊</span><span>Baki Cuti</span></button>
+    <button type="button" class="nav-tab active" data-tab="guru"><span>Guru (<span id="navGuruCnt">11</span>)</span></button>
+    <button type="button" class="nav-tab" data-tab="murid"><span>Murid</span></button>
+    <button type="button" class="nav-tab" data-tab="kalendar"><span>Kalendar</span></button>
+    <button type="button" class="nav-tab" data-tab="baki_cuti"><span>Baki Cuti</span></button>
   </nav>
 
   <!-- MODALS -->
   <div class="modal-bg" id="modYear">
     <div class="modal-card">
-      <h3 style="font-weight:900; margin-bottom:10px;">📅 Edit Tahun Sesi Persekolahan</h3>
+      <h3 style="font-weight:800; margin-bottom:10px;">Edit Tahun Sesi Persekolahan</h3>
       <div class="fg"><label>Tahun Sesi</label><input type="number" id="inpYearVal" min="2020" max="2050" /></div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-outline" data-close="modYear">Batal</button>
-        <button type="button" class="btn btn-primary" id="btnSaveYear">Simpan</button>
+        <button type="button" class="btn btn-light" data-close="modYear">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnSaveYear">Simpan</button>
       </div>
     </div>
   </div>
 
   <div class="modal-bg" id="modSchool">
     <div class="modal-card">
-      <h3 style="font-weight:900; margin-bottom:10px;">🏫 Edit Butiran Sekolah</h3>
+      <h3 style="font-weight:800; margin-bottom:10px;">Edit Butiran Sekolah</h3>
       <div class="fg"><label>Tulisan Jawi</label><input type="text" id="inpJawiVal" dir="rtl" /></div>
       <div class="fg"><label>Nama Sekolah</label><input type="text" id="inpSchoolVal" /></div>
       <div class="fg"><label>Alamat</label><input type="text" id="inpAddrVal" /></div>
       <div class="fg"><label>Ketua Guru</label><input type="text" id="inpHeadVal" /></div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-        <button type="button" class="btn btn-outline" id="btnPickLogo">🖼️ Tukar Logo</button>
-        <button type="button" class="btn btn-outline" id="btnPickJata">🖼️ Tukar Jata</button>
-        <button type="button" class="btn btn-amber" id="btnResetEmblems">↺ Asal</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="btn btn-light" id="btnPickLogo">Tukar Logo</button>
+        <button type="button" class="btn btn-light" id="btnPickJata">Tukar Jata</button>
+        <button type="button" class="btn btn-amber" id="btnResetEmblems">Asal</button>
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-outline" data-close="modSchool">Batal</button>
-        <button type="button" class="btn btn-primary" id="btnSaveSchool">Simpan</button>
+        <button type="button" class="btn btn-light" data-close="modSchool">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnSaveSchool">Simpan</button>
       </div>
     </div>
   </div>
 
   <div class="modal-bg" id="modClass">
     <div class="modal-card">
-      <h3 style="font-weight:900; margin-bottom:10px;">🏫 Tambah / Urus Kelas KAFA</h3>
-      <div class="fg"><label>Nama Kelas Baharu</label><input type="text" id="inpNewClsName" placeholder="Contoh: 2 SYAFIE" /></div>
+      <h3 style="font-weight:800; margin-bottom:10px;">Tambah / Urus Kelas KAFA</h3>
+      <div class="fg"><label>Nama Kelas Baharu</label><input type="text" id="inpNewClsName" placeholder="Contoh: 1 SYAFIE" /></div>
       <div class="fg"><label>Guru Kelas (Pilihan)</label><input type="text" id="inpNewClsTeacher" placeholder="Contoh: USTAZAH ..." /></div>
-      <button type="button" class="btn btn-primary" id="btnConfirmAddClass" style="width:100%; margin-bottom:10px;">+ Tambah Kelas</button>
+      <button type="button" class="btn btn-navy" id="btnConfirmAddClass" style="width:100%; margin-bottom:10px;">+ Tambah Kelas</button>
       <div id="listExistingClasses" style="display:flex; flex-direction:column; gap:6px; max-height:180px; overflow-y:auto;"></div>
       <div style="display:flex; justify-content:flex-end; margin-top:12px;">
-        <button type="button" class="btn btn-outline" data-close="modClass">Tutup</button>
+        <button type="button" class="btn btn-light" data-close="modClass">Tutup</button>
       </div>
     </div>
   </div>
 
   <div class="modal-bg" id="modAddGuru">
     <div class="modal-card">
-      <h3 style="font-weight:900; margin-bottom:10px;">+ Tambah Guru KAFA</h3>
+      <h3 style="font-weight:800; margin-bottom:10px;">+ Tambah Guru KAFA</h3>
       <div class="fg"><label>Nama Penuh Guru (satu baris satu nama)</label><textarea id="inpNewGuruNames" rows="3"></textarea></div>
       <div class="fg"><label>Jawatan</label><input type="text" id="inpNewGuruRole" value="Guru KAFA" /></div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-outline" data-close="modAddGuru">Batal</button>
-        <button type="button" class="btn btn-primary" id="btnConfirmAddGuru">Simpan</button>
+        <button type="button" class="btn btn-light" data-close="modAddGuru">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnConfirmAddGuru">Simpan</button>
       </div>
     </div>
   </div>
 
   <div class="modal-bg" id="modAddMurid">
     <div class="modal-card">
-      <h3 style="font-weight:900; margin-bottom:10px;">+ Tambah Pelajar KAFA</h3>
+      <h3 style="font-weight:800; margin-bottom:10px;">+ Tambah Pelajar KAFA</h3>
       <div class="fg"><label>Kelas</label><select id="inpNewMuridClass"></select></div>
       <div class="fg"><label>Nama Penuh Pelajar (satu baris seorang)</label><textarea id="inpNewMuridNames" rows="4"></textarea></div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-outline" data-close="modAddMurid">Batal</button>
-        <button type="button" class="btn btn-primary" id="btnConfirmAddMurid">Simpan</button>
+        <button type="button" class="btn btn-light" data-close="modAddMurid">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnConfirmAddMurid">Simpan</button>
       </div>
     </div>
   </div>
 
   <div class="modal-bg" id="modPindah">
     <div class="modal-card">
-      <h3 style="font-weight:900; margin-bottom:10px;">🔀 Pindah Kelas Pelajar</h3>
+      <h3 style="font-weight:800; margin-bottom:10px;">Pindah Kelas Pelajar</h3>
       <div class="fg"><label>Pilih Kelas Baharu</label><select id="selTargetPindah"></select></div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-outline" data-close="modPindah">Batal</button>
-        <button type="button" class="btn btn-primary" id="btnConfirmPindah">Sahkan Pindah</button>
+        <button type="button" class="btn btn-light" data-close="modPindah">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnConfirmPindah">Sahkan</button>
       </div>
     </div>
   </div>
 
   <div class="modal-bg" id="modExport">
     <div class="modal-card">
-      <h3 style="font-weight:900; margin-bottom:10px;">📤 Laporan &amp; Eksport</h3>
+      <h3 style="font-weight:800; margin-bottom:10px;">Laporan &amp; Eksport</h3>
       <div style="display:flex; flex-direction:column; gap:8px;">
-        <button type="button" class="btn btn-wa" id="btnWaReport">📲 Salin Laporan WhatsApp</button>
-        <button type="button" class="btn btn-primary" id="btnCsvReport">📊 Muat Turun CSV (Excel)</button>
-        <button type="button" class="btn btn-outline" id="btnPrintReport">🖨️ Cetak / Simpan PDF</button>
-        <button type="button" class="btn btn-outline" data-close="modExport">Tutup</button>
+        <button type="button" class="btn btn-wa" id="btnWaReport">Salin Laporan WhatsApp</button>
+        <button type="button" class="btn btn-navy" id="btnCsvReport">Muat Turun CSV (Excel)</button>
+        <button type="button" class="btn btn-light" id="btnPrintReport">Cetak / Simpan PDF</button>
+        <button type="button" class="btn btn-light" data-close="modExport">Tutup</button>
       </div>
     </div>
   </div>
 
   <div class="modal-bg" id="modSync">
     <div class="modal-card">
-      <h3 style="font-weight:900; margin-bottom:10px;">☁️ Pangkalan Data &amp; Sync Awan</h3>
+      <h3 style="font-weight:800; margin-bottom:10px;">Pangkalan Data &amp; Penyegerakan</h3>
       <p style="font-size:0.78rem; color:var(--ink-500); margin-bottom:8px;">
         Google Sheet ID: <strong>1WFB1Z_f_u-f8wLsLEzgROAPr-tPDGAlNR5AsAJAqwVw</strong>
       </p>
       <div class="fg">
-        <label>Web App URL (/exec) — Tertanam Kekal</label>
-        <input type="text" id="inpSyncExecUrl" readonly aria-readonly="true" style="background:#f3f1f8;color:#2e1065;font-weight:700;cursor:not-allowed;" value="https://script.google.com/macros/s/AKfycbwlT76iVrX5MUX4VTEwRW-BqUnXxpeg5gXzxlZppSskEgxNW1feJQQ_byoIAzcoLKY4/exec" />
+        <label>Web App URL (/exec) — Tertanam &amp; Dikunci</label>
+        <input type="text" id="inpSyncExecUrl" readonly aria-readonly="true" style="background:var(--bg-muted);color:var(--navy-900);font-weight:700;" value="https://script.google.com/macros/s/AKfycbwlT76iVrX5MUX4VTEwRW-BqUnXxpeg5gXzxlZppSskEgxNW1feJQQ_byoIAzcoLKY4/exec" />
       </div>
-      <div id="syncDiagMsg" style="font-size:0.75rem; color:#6b6480; background:#f8f6fc; border:1px solid #e6e1f2; border-radius:8px; padding:8px; margin-bottom:10px;">
-        Status: Pautan Web App (/exec) sudah ditanam kekal. Semua guru boleh akses terus pada mana-mana pelayar tanpa perlu memasukkan URL.
+      <div id="syncDiagMsg" style="font-size:0.75rem; color:var(--ink-700); background:var(--bg-muted); border:1px solid var(--line); border-radius:8px; padding:8px; margin-bottom:10px;">
+        Semua guru boleh membuka portal ini terus pada mana-mana pelayar tanpa memasukkan URL.
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary" id="btnSaveSyncUrl">🔄 Segerak Sekarang</button>
-        <button type="button" class="btn btn-subtle" id="btnPushNowModal">⬆️ Hantar Data</button>
-        <button type="button" class="btn btn-outline" data-close="modSync">Tutup</button>
+        <button type="button" class="btn btn-navy" id="btnSaveSyncUrl">Segerak Sekarang</button>
+        <button type="button" class="btn btn-light" id="btnPushNowModal">Hantar Data</button>
+        <button type="button" class="btn btn-light" data-close="modSync">Tutup</button>
       </div>
     </div>
   </div>
@@ -1132,73 +628,42 @@
       ];
 
       var memStore = {};
-      function getS(k) {
-        try { return window.localStorage ? window.localStorage.getItem(k) : (memStore[k] || null); } catch (e) { return memStore[k] || null; }
-      }
-      function setS(k, v) {
-        memStore[k] = v;
-        try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (e) {}
-      }
-
+      function getS(k) { try { return window.localStorage ? window.localStorage.getItem(k) : (memStore[k] || null); } catch (e) { return memStore[k] || null; } }
+      function setS(k, v) { memStore[k] = v; try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (e) {} }
       try { if (window.localStorage) window.localStorage.removeItem(SYNC_KEY); } catch (e) {}
       setS(SYNC_KEY, EMBEDDED_EXEC_URL);
       function getSyncUrl() { return EMBEDDED_EXEC_URL; }
 
-      function todayStr() {
-        var d = new Date();
-        return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
-      }
-      function nowStr() {
-        return new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
-      }
-      function esc(s) {
-        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      }
+      function todayStr() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split("T")[0]; }
+      function nowStr() { return new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" }); }
+      function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
       function toast(m) {
-        var el = document.getElementById("toastBox");
-        if (!el) return;
-        el.textContent = m;
-        el.classList.add("show");
-        clearTimeout(window.__tTimer);
-        window.__tTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+        var el = document.getElementById("toastBox"); if (!el) return;
+        el.textContent = m; el.classList.add("show");
+        clearTimeout(window.__tTimer); window.__tTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
       }
 
       function loadInitialState() {
         try {
           var raw = getS(STORE_KEY);
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.guruList) && parsed.guruList.length && Array.isArray(parsed.classes) && Array.isArray(parsed.muridList)) {
-              return parsed;
-            }
-          }
+          if (raw) { var p = JSON.parse(raw); if (p && Array.isArray(p.guruList) && p.guruList.length && Array.isArray(p.classes) && Array.isArray(p.muridList)) return p; }
         } catch (e) {}
         return {
-          sessionYear: 2027,
-          jawiName: "كافا سكوله كبڠساءن سوڠاي سوي",
-          schoolName: "KAFA SEKOLAH KEBANGSAAN SUNGAI SOI",
-          address: "25150 KUANTAN, PAHANG.",
-          email: "kafasksgsoi2024@gmail.com",
-          schoolCode: "CBA 4104",
-          upkkCode: "C04075",
-          headTeacher: "USTAZAH ASMAA BINTI SHAFIE",
-          kafaWeekdays: [1, 2, 4],
-          customLogo: "",
-          customJata: "",
-          guruList: DEF_GURU.slice(),
+          sessionYear: 2027, jawiName: "كافا سكوله كبڠساءن سوڠاي سوي",
+          schoolName: "KAFA SEKOLAH KEBANGSAAN SUNGAI SOI", address: "25150 KUANTAN, PAHANG.",
+          email: "kafasksgsoi2024@gmail.com", schoolCode: "CBA 4104", upkkCode: "C04075",
+          headTeacher: "USTAZAH ASMAA BINTI SHAFIE", kafaWeekdays: [1, 2, 4],
+          customLogo: "", customJata: "", guruList: DEF_GURU.slice(),
           classes: JSON.parse(document.getElementById("seedCls").textContent),
-          muridList: JSON.parse(document.getElementById("seedStu").textContent),
-          records: {}
+          muridList: JSON.parse(document.getElementById("seedStu").textContent), records: {}
         };
       }
 
       var state = loadInitialState();
       var STREAM_RANK = { "SYAFIE": 1, "HANAFI": 2, "MALIKI": 3, "HAMBALI": 4 };
       function compareClassOrder(a, b) {
-        var an = String((a && a.name) || a || "").trim().toUpperCase();
-        var bn = String((b && b.name) || b || "").trim().toUpperCase();
-        var ma = an.match(/^(\d+)\s*(.*)$/);
-        var mb = bn.match(/^(\d+)\s*(.*)$/);
+        var an = String((a && a.name) || a || "").trim().toUpperCase(), bn = String((b && b.name) || b || "").trim().toUpperCase();
+        var ma = an.match(/^(\d+)\s*(.*)$/), mb = bn.match(/^(\d+)\s*(.*)$/);
         if (ma && mb) {
           var ya = parseInt(ma[1], 10), yb = parseInt(mb[1], 10);
           if (ya !== yb) return ya - yb;
@@ -1206,73 +671,42 @@
           var ra = STREAM_RANK[sa] || 99, rb = STREAM_RANK[sb] || 99;
           return ra !== rb ? ra - rb : sa.localeCompare(sb);
         }
-        if (ma && !mb) return -1;
-        if (!ma && mb) return 1;
         return an.localeCompare(bn);
       }
-      function sortClasses() {
-        if (Array.isArray(state.classes)) state.classes.sort(compareClassOrder);
-      }
+      function sortClasses() { if (Array.isArray(state.classes)) state.classes.sort(compareClassOrder); }
       sortClasses();
 
-      var activeTab = "guru";
-      var activeDate = todayStr();
+      var activeTab = "guru", activeDate = todayStr();
       var activeClass = (state.classes[0] && state.classes[0].name) ? state.classes[0].name : "1 SYAFIE";
       var selectedIds = {};
 
-      function persist(skipPush) {
-        setS(STORE_KEY, JSON.stringify(state));
-        if (!skipPush) pushCloud();
-      }
-      function getDayObj() {
-        if (!state.records) state.records = {};
-        if (!state.records[activeDate]) state.records[activeDate] = { guru: {}, murid: {} };
-        return state.records[activeDate];
-      }
-      function isKafaDay(iso) {
-        var p = iso.split("-");
-        var dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-        return (state.kafaWeekdays || [1, 2, 4]).indexOf(dt.getDay()) !== -1;
-      }
+      function persist(skipPush) { setS(STORE_KEY, JSON.stringify(state)); if (!skipPush) pushCloud(); }
+      function getDayObj() { if (!state.records) state.records = {}; if (!state.records[activeDate]) state.records[activeDate] = { guru: {}, murid: {} }; return state.records[activeDate]; }
+      function isKafaDay(iso) { var p = iso.split("-"); var dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); return (state.kafaWeekdays || [1, 2, 4]).indexOf(dt.getDay()) !== -1; }
       function calcLeave(g) {
-        var yr = String(state.sessionYear || 2027);
-        var s = Number(g.initSakit || 0), c = Number(g.initCrk || 0);
+        var yr = String(state.sessionYear || 2027), s = Number(g.initSakit || 0), c = Number(g.initCrk || 0);
         Object.keys(state.records || {}).forEach(function (dk) {
           if (dk.indexOf(yr + "-") === 0 && state.records[dk] && state.records[dk].guru && state.records[dk].guru[g.id]) {
             var st = state.records[dk].guru[g.id].status;
-            if (st === "cuti_sakit") s++;
-            else if (st === "cuti_crk") c++;
+            if (st === "cuti_sakit") s++; else if (st === "cuti_crk") c++;
           }
         });
         return { s: s, rs: Math.max(0, 15 - s), c: c, rc: Math.max(0, 7 - c) };
       }
 
       function setSyncLabel(txt) {
-        var sb = document.getElementById("sbSyncStatus");
-        var mb = document.getElementById("mSyncStatus");
-        if (sb) sb.textContent = txt;
-        if (mb) mb.textContent = txt;
+        ["railSyncTxt", "mSyncTxt"].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = txt; });
       }
-
       function renderEmblems() {
         var lSrc = (state.customLogo && state.customLogo.length > 20) ? state.customLogo : DEF_LOGO;
         var jSrc = (state.customJata && state.customJata.length > 20) ? state.customJata : DEF_JATA;
-        ["boxLogo", "sbLogo"].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.innerHTML = "<img src='" + lSrc + "' alt='Logo Sekolah' />";
-        });
-        ["boxJata", "sbJata"].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.innerHTML = "<img src='" + jSrc + "' alt='Jata Pahang' />";
-        });
+        ["boxLogo", "railLogo"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = "<img src='" + lSrc + "' alt='Logo' />"; });
+        ["boxJata", "railJata"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = "<img src='" + jSrc + "' alt='Jata' />"; });
       }
 
       function renderTopMeta() {
         var yr = state.sessionYear || 2027;
-        document.getElementById("dispYear").textContent = yr;
-        document.getElementById("sbYear").textContent = yr;
-        document.getElementById("dispCalYear").textContent = yr;
-        document.getElementById("dispCutiYear").textContent = yr;
+        ["dispYear", "railYear", "dispCalYear", "dispCutiYear"].forEach(function (id) { document.getElementById(id).textContent = yr; });
         document.getElementById("dispJawi").textContent = state.jawiName || "";
         document.getElementById("dispSchoolName").textContent = state.schoolName || "";
         document.getElementById("dispSchoolAddr").textContent = state.address || "";
@@ -1281,37 +715,28 @@
         document.getElementById("dispUpkk").textContent = state.upkkCode || "-";
         document.getElementById("dispHead").textContent = state.headTeacher || "-";
         document.getElementById("inpDate").value = activeDate;
-        document.getElementById("hdrGuruCount").textContent = state.guruList.length;
-        document.getElementById("navGuruCnt").textContent = state.guruList.length;
-        document.getElementById("sbGuruCnt").textContent = state.guruList.length;
+        ["hdrGuruCount", "navGuruCnt", "railGuruCnt"].forEach(function (id) { document.getElementById(id).textContent = state.guruList.length; });
         document.getElementById("dispDayBanner").textContent = (isKafaDay(activeDate) ? "HARI KAFA • " : "TIADA KAFA • ") + activeDate;
       }
 
       function renderKpis() {
-        var dr = getDayObj();
-        var tot = 0, h = 0, s = 0, c = 0, r = 0;
+        var dr = getDayObj(), tot = 0, h = 0, s = 0, c = 0, r = 0;
         if (activeTab !== "murid") {
           tot = state.guruList.length;
           state.guruList.forEach(function (g) {
             var st = dr.guru[g.id] && dr.guru[g.id].status;
-            if (st === "hadir") h++;
-            else if (st === "cuti_sakit") s++;
-            else if (st === "cuti_crk") c++;
-            else if (st === "rasmi") r++;
+            if (st === "hadir") h++; else if (st === "cuti_sakit") s++; else if (st === "cuti_crk") c++; else if (st === "rasmi") r++;
           });
           document.getElementById("klTotal").textContent = "Guru";
-          document.getElementById("klSakit").textContent = "Sakit";
-          document.getElementById("klCuti").textContent = "CRK";
+          document.getElementById("klSakit").textContent = "Sakit (15H)";
+          document.getElementById("klCuti").textContent = "CRK (7H)";
           document.getElementById("klRasmi").textContent = "Rasmi";
         } else {
           var list = state.muridList.filter(function (m) { return m.status !== "berhenti" && (activeClass === "SEMUA" || m.kelas === activeClass); });
           tot = list.length;
           list.forEach(function (m) {
             var st = dr.murid[m.id] && dr.murid[m.id].status;
-            if (st === "hadir") h++;
-            else if (st === "sakit") s++;
-            else if (st === "urusan_keluarga") c++;
-            else if (st === "tidak_hadir") r++;
+            if (st === "hadir") h++; else if (st === "sakit") s++; else if (st === "urusan_keluarga") c++; else if (st === "tidak_hadir") r++;
           });
           document.getElementById("klTotal").textContent = activeClass === "SEMUA" ? "Murid" : activeClass;
           document.getElementById("klSakit").textContent = "Sakit";
@@ -1326,184 +751,100 @@
       }
 
       function renderGuru() {
-        var q = (document.getElementById("inpSearchGuru").value || "").trim().toLowerCase();
-        var dr = getDayObj();
-        var list = state.guruList.filter(function (g) {
-          return !q || g.name.toLowerCase().indexOf(q) !== -1 || (g.role || "").toLowerCase().indexOf(q) !== -1;
-        });
-        var html = list.map(function (g, i) {
-          var rec = dr.guru[g.id] || {};
-          var st = rec.status || "";
-          var lv = calcLeave(g);
-          return "<div class='att-item'>" +
-            "<div class='att-info'>" +
-              "<span class='att-num'>" + (i + 1) + "</span>" +
-              "<div>" +
-                "<div class='att-name'>" + esc(g.name) + "</div>" +
-                "<div class='att-meta'>" +
-                  "<span>" + esc(g.role || "Guru KAFA") + (rec.time ? " • " + esc(rec.time) : "") + "</span>" +
-                  "<span class='lv-pill'>Sakit: " + lv.s + "/15</span>" +
-                  "<span class='lv-pill'>CRK: " + lv.c + "/7</span>" +
-                "</div>" +
-              "</div>" +
-            "</div>" +
-            "<div class='att-controls'>" +
-              "<div class='st-bar'>" +
-                "<button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='hadir'>✅ Hadir</button>" +
-                "<button type='button' class='st-btn " + (st === "cuti_sakit" ? "on-cuti_sakit" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='cuti_sakit'>🏥 Sakit</button>" +
-                "<button type='button' class='st-btn " + (st === "cuti_crk" ? "on-cuti_crk" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='cuti_crk'>🏖️ CRK</button>" +
-                "<button type='button' class='st-btn " + (st === "rasmi" ? "on-rasmi" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='rasmi'>👑 Rasmi</button>" +
-              "</div>" +
-              "<input type='text' class='note-inp' data-nkind='guru' data-id='" + g.id + "' placeholder='Catatan (jika ada)...' value='" + esc(rec.note || "") + "' />" +
-            "</div>" +
-          "</div>";
-        }).join("");
-        document.getElementById("guruListWrap").innerHTML = html || "<p style='text-align:center;padding:16px;color:#6b6480;'>Tiada guru ditemui.</p>";
+        var q = (document.getElementById("inpSearchGuru").value || "").trim().toLowerCase(), dr = getDayObj();
+        var list = state.guruList.filter(function (g) { return !q || g.name.toLowerCase().indexOf(q) !== -1 || (g.role || "").toLowerCase().indexOf(q) !== -1; });
+        document.getElementById("guruListWrap").innerHTML = list.map(function (g, i) {
+          var rec = dr.guru[g.id] || {}, st = rec.status || "", lv = calcLeave(g);
+          return "<div class='row-card'><div class='row-left'><span class='row-idx'>" + (i + 1) + "</span><div><div class='row-name'>" + esc(g.name) + "</div><div class='row-sub'><span>" + esc(g.role || "Guru KAFA") + (rec.time ? " • " + esc(rec.time) : "") + "</span><span class='pill-info'>Sakit: " + lv.s + "/15</span><span class='pill-info'>CRK: " + lv.c + "/7</span></div></div></div><div class='row-right'><div class='status-grid'><button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='hadir'>Hadir</button><button type='button' class='st-btn " + (st === "cuti_sakit" ? "on-cuti_sakit" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='cuti_sakit'>Sakit</button><button type='button' class='st-btn " + (st === "cuti_crk" ? "on-cuti_crk" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='cuti_crk'>CRK</button><button type='button' class='st-btn " + (st === "rasmi" ? "on-rasmi" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='rasmi'>Rasmi</button></div><input type='text' class='note-box' data-nkind='guru' data-id='" + g.id + "' placeholder='Catatan...' value='" + esc(rec.note || "") + "' /></div></div>";
+        }).join("") || "<p style='text-align:center;padding:14px;color:#6b7280;'>Tiada guru ditemui.</p>";
         renderKpis();
       }
 
-      function getActiveMuridList() {
-        return state.muridList.filter(function (m) { return m.status !== "berhenti"; });
-      }
+      function getActiveMuridList() { return state.muridList.filter(function (m) { return m.status !== "berhenti"; }); }
       function updateSelUI(visList) {
         var keys = Object.keys(selectedIds).filter(function (k) { return selectedIds[k]; });
         document.getElementById("dispSelCount").textContent = "(" + keys.length + ")";
-        document.getElementById("btnBulkPindah").disabled = keys.length === 0;
-        document.getElementById("btnBulkBerhenti").disabled = keys.length === 0;
-        document.getElementById("btnBulkBuang").disabled = keys.length === 0;
-        var chkAll = document.getElementById("chkAllMurid");
-        chkAll.checked = !!(visList && visList.length && visList.every(function (m) { return !!selectedIds[m.id]; }));
+        ["btnBulkPindah", "btnBulkBerhenti", "btnBulkBuang"].forEach(function (id) { document.getElementById(id).disabled = keys.length === 0; });
+        document.getElementById("chkAllMurid").checked = !!(visList && visList.length && visList.every(function (m) { return !!selectedIds[m.id]; }));
       }
 
       function renderMurid() {
         sortClasses();
-        var activeAll = getActiveMuridList();
-        var sel = document.getElementById("selClass");
-        var opts = "<option value='SEMUA'" + (activeClass === "SEMUA" ? " selected" : "") + ">📚 SEMUA KELAS (" + activeAll.length + ")</option>";
+        var activeAll = getActiveMuridList(), sel = document.getElementById("selClass");
+        var opts = "<option value='SEMUA'" + (activeClass === "SEMUA" ? " selected" : "") + ">SEMUA KELAS (" + activeAll.length + ")</option>";
         state.classes.forEach(function (c) {
           var cnt = activeAll.filter(function (m) { return m.kelas === c.name; }).length;
           opts += "<option value='" + esc(c.name) + "'" + (activeClass === c.name ? " selected" : "") + ">" + esc(c.name) + " (" + cnt + ")</option>";
         });
         sel.innerHTML = opts;
-
         var chips = "<button type='button' class='cls-chip " + (activeClass === "SEMUA" ? "active" : "") + "' data-cls='SEMUA'>Semua (" + activeAll.length + ")</button>";
         state.classes.forEach(function (c) {
           var cnt = activeAll.filter(function (m) { return m.kelas === c.name; }).length;
           chips += "<button type='button' class='cls-chip " + (activeClass === c.name ? "active" : "") + "' data-cls='" + esc(c.name) + "'>" + esc(c.name) + " (" + cnt + ")</button>";
         });
         document.getElementById("clsChipsWrap").innerHTML = chips;
-
         var cObj = state.classes.find(function (c) { return c.name === activeClass; });
         document.getElementById("dispClassTeacher").textContent = cObj && cObj.teacher ? ("Guru Kelas: " + cObj.teacher) : ("Kelas Aktif: " + activeClass);
 
-        var q = (document.getElementById("inpSearchMurid").value || "").trim().toLowerCase();
-        var dr = getDayObj();
-        var vis = activeAll.filter(function (m) {
-          return (activeClass === "SEMUA" || m.kelas === activeClass) && (!q || m.name.toLowerCase().indexOf(q) !== -1);
-        });
+        var q = (document.getElementById("inpSearchMurid").value || "").trim().toLowerCase(), dr = getDayObj();
+        var vis = activeAll.filter(function (m) { return (activeClass === "SEMUA" || m.kelas === activeClass) && (!q || m.name.toLowerCase().indexOf(q) !== -1); });
         updateSelUI(vis);
-
-        var html = vis.map(function (m, i) {
-          var rec = dr.murid[m.id] || {};
-          var st = rec.status || "";
-          var checked = !!selectedIds[m.id];
-          return "<div class='att-item'>" +
-            "<div class='att-info'>" +
-              "<input type='checkbox' class='row-chk' data-mid='" + m.id + "' " + (checked ? "checked" : "") + " style='width:20px;height:20px;margin-top:4px;flex-shrink:0;' />" +
-              "<div>" +
-                "<div class='att-name'>" + (i + 1) + ". " + esc(m.name) + "</div>" +
-                "<div class='att-meta'><span class='lv-pill'>" + esc(m.kelas) + "</span></div>" +
-              "</div>" +
-            "</div>" +
-            "<div class='att-controls'>" +
-              "<div class='st-bar'>" +
-                "<button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='hadir'>✅ Hadir</button>" +
-                "<button type='button' class='st-btn " + (st === "urusan_keluarga" ? "on-urusan_keluarga" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='urusan_keluarga'>👨‍👩‍👧‍👦 Keluarga</button>" +
-                "<button type='button' class='st-btn " + (st === "sakit" ? "on-sakit" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='sakit'>🤒 Sakit</button>" +
-                "<button type='button' class='st-btn " + (st === "tidak_hadir" ? "on-tidak_hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='tidak_hadir'>❌ T. Hadir</button>" +
-              "</div>" +
-              "<input type='text' class='note-inp' data-nkind='murid' data-id='" + m.id + "' placeholder='Catatan...' value='" + esc(rec.note || "") + "' />" +
-            "</div>" +
-          "</div>";
-        }).join("");
-
-        document.getElementById("muridListWrap").innerHTML = html || "<p style='text-align:center;padding:16px;color:#6b6480;'>Tiada pelajar dalam kelas ini.</p>";
+        document.getElementById("muridListWrap").innerHTML = vis.map(function (m, i) {
+          var rec = dr.murid[m.id] || {}, st = rec.status || "", chk = !!selectedIds[m.id];
+          return "<div class='row-card'><div class='row-left'><input type='checkbox' class='row-chk' data-mid='" + m.id + "' " + (chk ? "checked" : "") + " style='width:18px;height:18px;margin-top:4px;' /><div><div class='row-name'>" + (i + 1) + ". " + esc(m.name) + "</div><div class='row-sub'><span class='pill-info'>" + esc(m.kelas) + "</span></div></div></div><div class='row-right'><div class='status-grid'><button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='hadir'>Hadir</button><button type='button' class='st-btn " + (st === "urusan_keluarga" ? "on-urusan_keluarga" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='urusan_keluarga'>Keluarga</button><button type='button' class='st-btn " + (st === "sakit" ? "on-sakit" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='sakit'>Sakit</button><button type='button' class='st-btn " + (st === "tidak_hadir" ? "on-tidak_hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='tidak_hadir'>T. Hadir</button></div><input type='text' class='note-box' data-nkind='murid' data-id='" + m.id + "' placeholder='Catatan...' value='" + esc(rec.note || "") + "' /></div></div>";
+        }).join("") || "<p style='text-align:center;padding:14px;color:#6b7280;'>Tiada pelajar.</p>";
         renderKpis();
       }
 
       function renderCalendar() {
-        var yr = Number(state.sessionYear || 2027);
-        var mNames = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
-        var html = "";
+        var yr = Number(state.sessionYear || 2027), mNames = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"], html = "";
         for (var m = 1; m <= 12; m++) {
-          var first = new Date(yr, m - 1, 1).getDay();
-          var totalD = new Date(yr, m, 0).getDate();
-          var cells = "<tr>";
+          var first = new Date(yr, m - 1, 1).getDay(), totalD = new Date(yr, m, 0).getDate(), cells = "<tr>", col = first;
           for (var e = 0; e < first; e++) cells += "<td></td>";
-          var col = first;
           for (var d = 1; d <= totalD; d++) {
             var iso = yr + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
             var cls = (isKafaDay(iso) ? "kafa-day " : "") + (iso === activeDate ? "sel-day" : "");
             cells += "<td class='" + cls + "' data-calpick='" + iso + "'>" + d + "</td>";
-            col++;
-            if (col === 7 && d < totalD) { cells += "</tr><tr>"; col = 0; }
+            col++; if (col === 7 && d < totalD) { cells += "</tr><tr>"; col = 0; }
           }
           while (col > 0 && col < 7) { cells += "<td></td>"; col++; }
-          cells += "</tr>";
-          html += "<div class='m-card'><div class='m-head'>" + mNames[m - 1] + " " + yr + "</div><table class='m-tbl'><thead><tr><th>Ahd</th><th>Isn</th><th>Sel</th><th>Rab</th><th>Kha</th><th>Jum</th><th>Sab</th></tr></thead><tbody>" + cells + "</tbody></table></div>";
+          html += "<div class='cal-card'><div class='cal-head'>" + mNames[m - 1] + " " + yr + "</div><table class='cal-tbl'><thead><tr><th>Ahd</th><th>Isn</th><th>Sel</th><th>Rab</th><th>Kha</th><th>Jum</th><th>Sab</th></tr></thead><tbody>" + cells + "</tr></tbody></table></div>";
         }
         document.getElementById("calMonthsWrap").innerHTML = html;
       }
 
       function renderCuti() {
-        var rows = state.guruList.map(function (g, i) {
+        document.getElementById("cutiListWrap").innerHTML = "<table class='tbl'><thead><tr><th>Nama Guru</th><th>Cuti Sakit</th><th>Cuti CRK</th></tr></thead><tbody>" + state.guruList.map(function (g, i) {
           var lv = calcLeave(g);
           return "<tr><td><strong>" + (i + 1) + ". " + esc(g.name) + "</strong></td><td>" + lv.s + "/15 (Baki " + lv.rs + ")</td><td>" + lv.c + "/7 (Baki " + lv.rc + ")</td></tr>";
-        }).join("");
-        document.getElementById("cutiListWrap").innerHTML = "<table class='tbl'><thead><tr><th>Nama Guru</th><th>Cuti Sakit</th><th>Cuti CRK</th></tr></thead><tbody>" + rows + "</tbody></table>";
+        }).join("") + "</tbody></table>";
       }
 
       function renderClassModalList() {
-        sortClasses();
-        var activeAll = getActiveMuridList();
+        sortClasses(); var activeAll = getActiveMuridList();
         document.getElementById("listExistingClasses").innerHTML = state.classes.map(function (c) {
           var cnt = activeAll.filter(function (m) { return m.kelas === c.name; }).length;
-          return "<div style='display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#f8f6fc;border-radius:10px;border:1px solid #e6e1f2;'>" +
-            "<div><strong>" + esc(c.name) + "</strong> (" + cnt + ")<br><small style='color:#6b6480;'>" + esc(c.teacher || "Tiada guru kelas") + "</small></div>" +
-            "<button type='button' class='btn btn-danger' style='padding:4px 8px;min-height:30px;font-size:0.72rem;' data-delcls='" + esc(c.name) + "'>Padam</button>" +
-          "</div>";
+          return "<div style='display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--bg-muted);border-radius:8px;border:1px solid var(--line);'><div><strong>" + esc(c.name) + "</strong> (" + cnt + ")<br><small style='color:var(--ink-500);'>" + esc(c.teacher || "Tiada guru kelas") + "</small></div><button type='button' class='btn btn-danger' style='padding:4px 8px;min-height:28px;font-size:0.72rem;' data-delcls='" + esc(c.name) + "'>Padam</button></div>";
         }).join("");
       }
 
       function switchTab(t) {
         activeTab = t;
-        document.querySelectorAll(".nav-tab, .sb-btn").forEach(function (b) {
-          b.classList.toggle("active", b.getAttribute("data-tab") === t);
-        });
+        document.querySelectorAll(".nav-tab, .rail-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-tab") === t); });
         document.getElementById("panelGuru").classList.toggle("hidden", t !== "guru");
         document.getElementById("panelMurid").classList.toggle("hidden", t !== "murid");
         document.getElementById("panelKalendar").classList.toggle("hidden", t !== "kalendar");
         document.getElementById("panelCuti").classList.toggle("hidden", t !== "baki_cuti");
-        if (t === "kalendar") renderCalendar();
-        else if (t === "baki_cuti") renderCuti();
+        if (t === "kalendar") renderCalendar(); else if (t === "baki_cuti") renderCuti();
         renderKpis();
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function openMod(id) { document.getElementById(id).classList.add("open"); }
       function closeMod(id) { document.getElementById(id).classList.remove("open"); }
 
       function pushCloud() {
-        var u = getSyncUrl();
-        if (!u || typeof fetch !== "function") return;
-        fetch(u, {
-          method: "POST",
-          mode: "no-cors",
-          redirect: "follow",
-          credentials: "omit",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(state)
-        }).catch(function () {});
+        var u = getSyncUrl(); if (!u || typeof fetch !== "function") return;
+        fetch(u, { method: "POST", mode: "no-cors", redirect: "follow", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(state) }).catch(function () {});
       }
 
       var __isPulling = false;
@@ -1518,21 +859,13 @@
         if (typeof d.customLogo === "string" && d.customLogo) { state.customLogo = d.customLogo; changed = true; }
         if (typeof d.customJata === "string" && d.customJata) { state.customJata = d.customJata; changed = true; }
         if (Array.isArray(d.guruList) && d.guruList.length) { state.guruList = d.guruList; changed = true; }
-        if (Array.isArray(d.classes) && d.classes.length) {
-          state.classes = d.classes;
-          sortClasses();
-          if (!state.classes.some(function (c) { return c.name === activeClass; }) && activeClass !== "SEMUA") {
-            activeClass = state.classes[0].name;
-          }
-          changed = true;
-        }
+        if (Array.isArray(d.classes) && d.classes.length) { state.classes = d.classes; sortClasses(); if (!state.classes.some(function (c) { return c.name === activeClass; }) && activeClass !== "SEMUA") activeClass = state.classes[0].name; changed = true; }
         if (Array.isArray(d.muridList) && d.muridList.length) { state.muridList = d.muridList; changed = true; }
         if (d.records && typeof d.records === "object") {
           if (!state.records) state.records = {};
           Object.keys(d.records).forEach(function (dt) {
             if (!state.records[dt]) state.records[dt] = { guru: {}, murid: {} };
-            var rg = (d.records[dt] && d.records[dt].guru) || {};
-            var rm = (d.records[dt] && d.records[dt].murid) || {};
+            var rg = (d.records[dt] && d.records[dt].guru) || {}, rm = (d.records[dt] && d.records[dt].murid) || {};
             Object.keys(rg).forEach(function (gid) { state.records[dt].guru[gid] = rg[gid]; });
             Object.keys(rm).forEach(function (mid) { state.records[dt].murid[mid] = rm[mid]; });
           });
@@ -1544,17 +877,10 @@
       function pullViaJsonp(u) {
         return new Promise(function (resolve, reject) {
           var cbName = "__kafaCb_" + Date.now() + "_" + Math.floor(Math.random() * 99999);
-          var scr = document.createElement("script");
-          var done = false;
-          var timer = setTimeout(function () {
-            if (!done) { done = true; cleanup(); reject(new Error("Tamad masa JSONP")); }
-          }, 9000);
-          function cleanup() {
-            clearTimeout(timer);
-            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
-            if (scr && scr.parentNode) scr.parentNode.removeChild(scr);
-          }
-          window[cbName] = function (payload) { if (!done) { done = true; cleanup(); resolve(payload); } };
+          var scr = document.createElement("script"), done = false;
+          var timer = setTimeout(function () { if (!done) { done = true; cleanup(); reject(new Error("Tamad masa")); } }, 9000);
+          function cleanup() { clearTimeout(timer); try { delete window[cbName]; } catch (e) { window[cbName] = undefined; } if (scr && scr.parentNode) scr.parentNode.removeChild(scr); }
+          window[cbName] = function (p) { if (!done) { done = true; cleanup(); resolve(p); } };
           scr.onerror = function () { if (!done) { done = true; cleanup(); reject(new Error("Ralat JSONP")); } };
           var sep = u.indexOf("?") === -1 ? "?" : "&";
           scr.src = u + sep + "callback=" + encodeURIComponent(cbName) + "&t=" + Date.now();
@@ -1563,257 +889,108 @@
       }
 
       function pullCloud(showMsg) {
-        var u = getSyncUrl();
-        if (!u || __isPulling) return;
-        __isPulling = true;
-        setSyncLabel("Menyegerak...");
+        var u = getSyncUrl(); if (!u || __isPulling) return;
+        __isPulling = true; setSyncLabel("Menyegerak...");
         var sep = u.indexOf("?") === -1 ? "?" : "&";
         var p = (typeof fetch === "function")
-          ? fetch(u + sep + "t=" + Date.now(), { method: "GET", redirect: "follow", credentials: "omit" })
-              .then(function (r) { return r.text(); })
-              .then(function (t) { return JSON.parse(t); })
+          ? fetch(u + sep + "t=" + Date.now(), { method: "GET", redirect: "follow", credentials: "omit" }).then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); })
           : Promise.reject(new Error("Tiada fetch"));
         p.catch(function () { return pullViaJsonp(u); })
           .then(function (d) {
             if (d && d.empty) { setSyncLabel("Segerak Aktif"); pushCloud(); }
-            else if (mergeRemoteState(d)) {
-              persist(true);
-              renderEmblems(); renderTopMeta(); renderGuru(); renderMurid();
-              if (activeTab === "kalendar") renderCalendar();
-              else if (activeTab === "baki_cuti") renderCuti();
-              setSyncLabel("Segerak Aktif");
-              if (showMsg) toast("☁️ Data disegerakkan!");
-            } else { setSyncLabel("Segerak Aktif"); }
+            else if (mergeRemoteState(d)) { persist(true); renderEmblems(); renderTopMeta(); renderGuru(); renderMurid(); if (activeTab === "kalendar") renderCalendar(); else if (activeTab === "baki_cuti") renderCuti(); setSyncLabel("Segerak Aktif"); if (showMsg) toast("Data disegerakkan."); }
+            else setSyncLabel("Segerak Aktif");
           })
-          .catch(function () {
-            setSyncLabel("Mod Tempatan");
-            if (showMsg) toast("⚠️ Gagal sambung ke Web App.");
-          })
+          .catch(function () { setSyncLabel("Mod Tempatan"); if (showMsg) toast("Gagal sambung ke Web App."); })
           .finally(function () { __isPulling = false; });
       }
 
       function removeMuridIds(ids) {
-        if (!ids || !ids.length) return;
-        if (!confirm("Buang " + ids.length + " rekod pelajar?")) return;
-        var map = {};
-        ids.forEach(function (id) { map[id] = true; delete selectedIds[id]; });
+        if (!ids || !ids.length || !confirm("Buang " + ids.length + " rekod pelajar?")) return;
+        var map = {}; ids.forEach(function (id) { map[id] = true; delete selectedIds[id]; });
         state.muridList = state.muridList.filter(function (m) { return !map[m.id]; });
-        persist(false); renderMurid(); toast("🗑️ Pelajar dibuang.");
+        persist(false); renderMurid(); toast("Pelajar dibuang.");
       }
 
       document.addEventListener("click", function (e) {
-        var tabB = e.target.closest(".nav-tab, .sb-btn");
-        if (tabB) { switchTab(tabB.getAttribute("data-tab")); return; }
-
-        var clsB = e.target.closest("[data-close]");
-        if (clsB) { closeMod(clsB.getAttribute("data-close")); return; }
-
-        var calPick = e.target.closest("[data-calpick]");
-        if (calPick) {
-          activeDate = calPick.getAttribute("data-calpick");
-          renderTopMeta(); renderGuru(); renderMurid(); switchTab("guru");
-          toast("📅 Tarikh: " + activeDate); return;
-        }
-
+        var tabB = e.target.closest(".nav-tab, .rail-btn"); if (tabB) { switchTab(tabB.getAttribute("data-tab")); return; }
+        var clsB = e.target.closest("[data-close]"); if (clsB) { closeMod(clsB.getAttribute("data-close")); return; }
+        var calPick = e.target.closest("[data-calpick]"); if (calPick) { activeDate = calPick.getAttribute("data-calpick"); renderTopMeta(); renderGuru(); renderMurid(); switchTab("guru"); return; }
         var stBtn = e.target.closest(".st-btn");
         if (stBtn) {
-          var kind = stBtn.getAttribute("data-kind");
-          var id = stBtn.getAttribute("data-id");
-          var st = stBtn.getAttribute("data-st");
-          var dr = getDayObj();
+          var kind = stBtn.getAttribute("data-kind"), id = stBtn.getAttribute("data-id"), st = stBtn.getAttribute("data-st"), dr = getDayObj();
           if (!dr[kind][id]) dr[kind][id] = {};
-          if (dr[kind][id].status === st) { delete dr[kind][id].status; delete dr[kind][id].time; }
-          else { dr[kind][id].status = st; if (kind === "guru") dr[kind][id].time = nowStr(); }
-          persist(false);
-          if (kind === "guru") { renderGuru(); renderCuti(); } else renderMurid();
-          return;
+          if (dr[kind][id].status === st) { delete dr[kind][id].status; delete dr[kind][id].time; } else { dr[kind][id].status = st; if (kind === "guru") dr[kind][id].time = nowStr(); }
+          persist(false); if (kind === "guru") { renderGuru(); renderCuti(); } else renderMurid(); return;
         }
-
-        var clsChip = e.target.closest(".cls-chip");
-        if (clsChip) { activeClass = clsChip.getAttribute("data-cls"); selectedIds = {}; renderMurid(); return; }
-
+        var clsChip = e.target.closest(".cls-chip"); if (clsChip) { activeClass = clsChip.getAttribute("data-cls"); selectedIds = {}; renderMurid(); return; }
         var delCls = e.target.closest("[data-delcls]");
         if (delCls) {
           var cname = delCls.getAttribute("data-delcls");
-          if (state.classes.length <= 1) return toast("⚠️ Minimum 1 kelas diperlukan.");
-          if (confirm("Padam kelas " + cname + "?")) {
-            state.classes = state.classes.filter(function (c) { return c.name !== cname; });
-            if (activeClass === cname) activeClass = state.classes[0].name;
-            persist(false); renderClassModalList(); renderMurid(); toast("🗑️ Kelas dipadam.");
-          }
+          if (state.classes.length <= 1) return toast("Sekurang-kurangnya 1 kelas diperlukan.");
+          if (confirm("Padam kelas " + cname + "?")) { state.classes = state.classes.filter(function (c) { return c.name !== cname; }); if (activeClass === cname) activeClass = state.classes[0].name; persist(false); renderClassModalList(); renderMurid(); }
           return;
         }
 
-        if (e.target.closest("#btnToday")) {
-          activeDate = todayStr(); renderTopMeta(); renderGuru(); renderMurid(); toast("📅 Tarikh hari ini.");
-        } else if (e.target.closest("#btnSyncNow, #btnSaveSyncUrl")) {
-          pushCloud(); pullCloud(true);
-        } else if (e.target.closest("#sbBtnSync, #mBtnSync")) {
-          openMod("modSync");
-        } else if (e.target.closest("#btnPushNowModal")) {
-          pushCloud(); toast("⬆️ Data dihantar ke Google Sheets.");
-        } else if (e.target.closest("#btnOpenYear, #sbBtnYear, #btnCalYear")) {
-          document.getElementById("inpYearVal").value = state.sessionYear || 2027;
-          openMod("modYear");
-        } else if (e.target.closest("#btnSaveYear")) {
+        if (e.target.closest("#btnToday")) { activeDate = todayStr(); renderTopMeta(); renderGuru(); renderMurid(); }
+        else if (e.target.closest("#btnSyncNow, #btnSaveSyncUrl")) { pushCloud(); pullCloud(true); }
+        else if (e.target.closest("#railBtnSync, #mBtnSync")) { openMod("modSync"); }
+        else if (e.target.closest("#btnPushNowModal")) { pushCloud(); toast("Data dihantar."); }
+        else if (e.target.closest("#btnOpenYear, #railBtnYear, #btnCalYear")) { document.getElementById("inpYearVal").value = state.sessionYear || 2027; openMod("modYear"); }
+        else if (e.target.closest("#btnSaveYear")) {
           var yv = Number(document.getElementById("inpYearVal").value);
-          if (yv >= 2020 && yv <= 2050) {
-            state.sessionYear = yv; persist(false);
-            renderTopMeta(); renderGuru(); renderMurid(); renderCalendar(); renderCuti();
-            closeMod("modYear"); toast("📅 Sesi ditukar ke " + yv);
-          }
-        } else if (e.target.closest("#sbBtnSchool, #mBtnSchool")) {
-          document.getElementById("inpJawiVal").value = state.jawiName || "";
-          document.getElementById("inpSchoolVal").value = state.schoolName || "";
-          document.getElementById("inpAddrVal").value = state.address || "";
-          document.getElementById("inpHeadVal").value = state.headTeacher || "";
+          if (yv >= 2020 && yv <= 2050) { state.sessionYear = yv; persist(false); renderTopMeta(); renderGuru(); renderMurid(); renderCalendar(); renderCuti(); closeMod("modYear"); }
+        } else if (e.target.closest("#railBtnSchool, #mBtnSchool")) {
+          document.getElementById("inpJawiVal").value = state.jawiName || ""; document.getElementById("inpSchoolVal").value = state.schoolName || "";
+          document.getElementById("inpAddrVal").value = state.address || ""; document.getElementById("inpHeadVal").value = state.headTeacher || "";
           openMod("modSchool");
         } else if (e.target.closest("#btnSaveSchool")) {
           state.jawiName = document.getElementById("inpJawiVal").value.trim();
           state.schoolName = (document.getElementById("inpSchoolVal").value || state.schoolName).trim().toUpperCase();
           state.address = (document.getElementById("inpAddrVal").value || state.address).trim().toUpperCase();
           state.headTeacher = (document.getElementById("inpHeadVal").value || state.headTeacher).trim().toUpperCase();
-          persist(false); renderTopMeta(); closeMod("modSchool"); toast("✅ Butiran sekolah disimpan.");
-        } else if (e.target.closest("#boxLogo, #sbLogo, #btnPickLogo")) {
-          document.getElementById("inpLogoFile").click();
-        } else if (e.target.closest("#boxJata, #sbJata, #btnPickJata")) {
-          document.getElementById("inpJataFile").click();
-        } else if (e.target.closest("#btnResetEmblems")) {
-          state.customLogo = ""; state.customJata = ""; persist(false); renderEmblems(); toast("↺ Logo & jata asal dipulihkan.");
-        } else if (e.target.closest("#btnAllGuruHadir")) {
-          var drG = getDayObj();
-          state.guruList.forEach(function (g) { drG.guru[g.id] = { status: "hadir", time: nowStr(), note: (drG.guru[g.id] && drG.guru[g.id].note) || "" }; });
-          persist(false); renderGuru(); renderCuti(); toast("✅ Semua guru Hadir.");
-        } else if (e.target.closest("#btnAllMuridHadir")) {
-          var drM = getDayObj();
-          state.muridList.forEach(function (m) {
-            if (m.status !== "berhenti" && (activeClass === "SEMUA" || m.kelas === activeClass)) drM.murid[m.id] = { status: "hadir", note: (drM.murid[m.id] && drM.murid[m.id].note) || "" };
-          });
-          persist(false); renderMurid(); toast("✅ Semua pelajar Hadir.");
-        } else if (e.target.closest("#btnAddGuru")) {
-          document.getElementById("inpNewGuruNames").value = ""; openMod("modAddGuru");
-        } else if (e.target.closest("#btnConfirmAddGuru")) {
-          var lG = document.getElementById("inpNewGuruNames").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
-          var rG = (document.getElementById("inpNewGuruRole").value || "Guru KAFA").trim();
-          lG.forEach(function (nm, i) { state.guruList.push({ id: "g_" + Date.now() + "_" + i, name: nm.toUpperCase(), role: rG, initSakit: 0, initCrk: 0 }); });
-          persist(false); renderTopMeta(); renderGuru(); renderCuti(); closeMod("modAddGuru"); toast("✅ Guru ditambah.");
-        } else if (e.target.closest("#btnResetGuru")) {
-          if (confirm("Pulihkan 11 Guru KAFA asal?")) { state.guruList = DEF_GURU.slice(); persist(false); renderTopMeta(); renderGuru(); renderCuti(); toast("↺ 11 Guru dipulihkan."); }
-        } else if (e.target.closest("#btnAddMurid")) {
-          var ms = document.getElementById("inpNewMuridClass");
-          ms.innerHTML = state.classes.map(function (c) { return "<option value='" + esc(c.name) + "'>" + esc(c.name) + "</option>"; }).join("");
-          if (activeClass !== "SEMUA") ms.value = activeClass;
-          document.getElementById("inpNewMuridNames").value = ""; openMod("modAddMurid");
-        } else if (e.target.closest("#btnConfirmAddMurid")) {
-          var cM = document.getElementById("inpNewMuridClass").value;
-          var lM = document.getElementById("inpNewMuridNames").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
-          lM.forEach(function (nm, i) { state.muridList.push({ id: "m_" + Date.now() + "_" + i, name: nm.toUpperCase(), kelas: cM, status: "aktif" }); });
-          activeClass = cM; persist(false); renderMurid(); closeMod("modAddMurid"); toast("✅ Pelajar ditambah.");
-        } else if (e.target.closest("#btnAddClass")) {
-          document.getElementById("inpNewClsName").value = ""; document.getElementById("inpNewClsTeacher").value = "";
-          renderClassModalList(); openMod("modClass");
-        } else if (e.target.closest("#btnConfirmAddClass")) {
-          var ncn = document.getElementById("inpNewClsName").value.trim().toUpperCase();
-          var nct = document.getElementById("inpNewClsTeacher").value.trim().toUpperCase();
-          if (!ncn) return toast("⚠️ Masukkan nama kelas.");
-          if (!state.classes.some(function (c) { return c.name === ncn; })) {
-            state.classes.push({ name: ncn, teacher: nct }); sortClasses(); activeClass = ncn;
-            persist(false); renderClassModalList(); renderMurid(); toast("✅ Kelas ditambah.");
-          }
-        } else if (e.target.closest("#btnEditTeacher")) {
-          if (activeClass === "SEMUA") return toast("⚠️ Pilih satu kelas.");
-          var co = state.classes.find(function (c) { return c.name === activeClass; });
-          var tn = prompt("Nama Guru Kelas " + activeClass + ":", (co && co.teacher) || "");
-          if (tn !== null && co) { co.teacher = tn.trim().toUpperCase(); persist(false); renderMurid(); toast("✅ Dikemas kini."); }
-        } else if (e.target.closest("#btnSelectMode")) {
-          var vM = getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; });
-          var anyU = vM.some(function (m) { return !selectedIds[m.id]; });
-          vM.forEach(function (m) { if (anyU) selectedIds[m.id] = true; else delete selectedIds[m.id]; });
-          renderMurid();
-        } else if (e.target.closest("#btnBulkPindah")) {
-          document.getElementById("selTargetPindah").innerHTML = state.classes.map(function (c) { return "<option value='" + esc(c.name) + "'>" + esc(c.name) + "</option>"; }).join("");
-          openMod("modPindah");
-        } else if (e.target.closest("#btnConfirmPindah")) {
-          var dest = document.getElementById("selTargetPindah").value;
-          Object.keys(selectedIds).forEach(function (id) {
-            if (selectedIds[id]) { var so = state.muridList.find(function (m) { return m.id === id; }); if (so) so.kelas = dest; }
-          });
-          selectedIds = {}; activeClass = dest; persist(false); renderMurid(); closeMod("modPindah"); toast("🔀 Dipindahkan.");
-        } else if (e.target.closest("#btnBulkBerhenti")) {
-          var bIds = Object.keys(selectedIds).filter(function (id) { return selectedIds[id]; });
-          if (bIds.length && confirm("Rekod " + bIds.length + " pelajar Berhenti?")) {
-            bIds.forEach(function (id) { var so = state.muridList.find(function (m) { return m.id === id; }); if (so) so.status = "berhenti"; delete selectedIds[id]; });
-            persist(false); renderMurid(); toast("🚪 Rekod dikemas kini.");
-          }
-        } else if (e.target.closest("#btnBulkBuang")) {
-          removeMuridIds(Object.keys(selectedIds).filter(function (id) { return selectedIds[id]; }));
-        } else if (e.target.closest("#btnBuangMuridTop")) {
-          var tIds = Object.keys(selectedIds).filter(function (id) { return selectedIds[id]; });
-          if (tIds.length) removeMuridIds(tIds);
-          else {
-            var vT = getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; });
-            if (vT.length) removeMuridIds([vT[0].id]);
-          }
-        } else if (e.target.closest("#sbBtnExport, #mBtnExport")) {
-          openMod("modExport");
-        } else if (e.target.closest("#btnWaReport")) {
-          var drW = getDayObj(), hW = 0;
-          state.guruList.forEach(function (g) { if (drW.guru[g.id] && drW.guru[g.id].status === "hadir") hW++; });
-          var txt = "*" + state.schoolName + "*\nTarikh: *" + activeDate + "*\nGuru Hadir: " + hW + "/" + state.guruList.length;
-          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
-          closeMod("modExport"); toast("📲 Laporan WhatsApp disalin.");
-        } else if (e.target.closest("#btnCsvReport")) {
-          var drC = getDayObj();
-          var csv = "Tarikh,Nama,Status\n" + state.guruList.map(function (g) {
-            return '"' + activeDate + '","' + g.name + '","' + ((drC.guru[g.id] && drC.guru[g.id].status) || "Belum") + '"';
-          }).join("\n");
-          var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a"); a.href = url; a.download = "Kehadiran_" + activeDate + ".csv"; a.click();
-          URL.revokeObjectURL(url); closeMod("modExport"); toast("📊 CSV dimuat turun.");
-        } else if (e.target.closest("#btnPrintReport")) {
-          closeMod("modExport"); setTimeout(function () { window.print(); }, 100);
-        }
+          persist(false); renderTopMeta(); closeMod("modSchool");
+        } else if (e.target.closest("#boxLogo, #railLogo, #btnPickLogo")) { document.getElementById("inpLogoFile").click(); }
+        else if (e.target.closest("#boxJata, #railJata, #btnPickJata")) { document.getElementById("inpJataFile").click(); }
+        else if (e.target.closest("#btnResetEmblems")) { state.customLogo = ""; state.customJata = ""; persist(false); renderEmblems(); }
+        else if (e.target.closest("#btnAllGuruHadir")) { var drG = getDayObj(); state.guruList.forEach(function (g) { drG.guru[g.id] = { status: "hadir", time: nowStr(), note: (drG.guru[g.id] && drG.guru[g.id].note) || "" }; }); persist(false); renderGuru(); renderCuti(); }
+        else if (e.target.closest("#btnAllMuridHadir")) { var drM = getDayObj(); state.muridList.forEach(function (m) { if (m.status !== "berhenti" && (activeClass === "SEMUA" || m.kelas === activeClass)) drM.murid[m.id] = { status: "hadir", note: (drM.murid[m.id] && drM.murid[m.id].note) || "" }; }); persist(false); renderMurid(); }
+        else if (e.target.closest("#btnAddGuru")) { document.getElementById("inpNewGuruNames").value = ""; openMod("modAddGuru"); }
+        else if (e.target.closest("#btnConfirmAddGuru")) { var lG = document.getElementById("inpNewGuruNames").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean), rG = (document.getElementById("inpNewGuruRole").value || "Guru KAFA").trim(); lG.forEach(function (nm, i) { state.guruList.push({ id: "g_" + Date.now() + "_" + i, name: nm.toUpperCase(), role: rG, initSakit: 0, initCrk: 0 }); }); persist(false); renderTopMeta(); renderGuru(); renderCuti(); closeMod("modAddGuru"); }
+        else if (e.target.closest("#btnResetGuru")) { if (confirm("Pulihkan 11 Guru KAFA asal?")) { state.guruList = DEF_GURU.slice(); persist(false); renderTopMeta(); renderGuru(); renderCuti(); } }
+        else if (e.target.closest("#btnAddMurid")) { var ms = document.getElementById("inpNewMuridClass"); ms.innerHTML = state.classes.map(function (c) { return "<option value='" + esc(c.name) + "'>" + esc(c.name) + "</option>"; }).join(""); if (activeClass !== "SEMUA") ms.value = activeClass; document.getElementById("inpNewMuridNames").value = ""; openMod("modAddMurid"); }
+        else if (e.target.closest("#btnConfirmAddMurid")) { var cM = document.getElementById("inpNewMuridClass").value, lM = document.getElementById("inpNewMuridNames").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean); lM.forEach(function (nm, i) { state.muridList.push({ id: "m_" + Date.now() + "_" + i, name: nm.toUpperCase(), kelas: cM, status: "aktif" }); }); activeClass = cM; persist(false); renderMurid(); closeMod("modAddMurid"); }
+        else if (e.target.closest("#btnAddClass")) { document.getElementById("inpNewClsName").value = ""; document.getElementById("inpNewClsTeacher").value = ""; renderClassModalList(); openMod("modClass"); }
+        else if (e.target.closest("#btnConfirmAddClass")) { var ncn = document.getElementById("inpNewClsName").value.trim().toUpperCase(), nct = document.getElementById("inpNewClsTeacher").value.trim().toUpperCase(); if (ncn && !state.classes.some(function (c) { return c.name === ncn; })) { state.classes.push({ name: ncn, teacher: nct }); sortClasses(); activeClass = ncn; persist(false); renderClassModalList(); renderMurid(); } }
+        else if (e.target.closest("#btnEditTeacher")) { if (activeClass === "SEMUA") return; var co = state.classes.find(function (c) { return c.name === activeClass; }), tn = prompt("Nama Guru Kelas " + activeClass + ":", (co && co.teacher) || ""); if (tn !== null && co) { co.teacher = tn.trim().toUpperCase(); persist(false); renderMurid(); } }
+        else if (e.target.closest("#btnSelectMode")) { var vM = getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; }), anyU = vM.some(function (m) { return !selectedIds[m.id]; }); vM.forEach(function (m) { if (anyU) selectedIds[m.id] = true; else delete selectedIds[m.id]; }); renderMurid(); }
+        else if (e.target.closest("#btnBulkPindah")) { document.getElementById("selTargetPindah").innerHTML = state.classes.map(function (c) { return "<option value='" + esc(c.name) + "'>" + esc(c.name) + "</option>"; }).join(""); openMod("modPindah"); }
+        else if (e.target.closest("#btnConfirmPindah")) { var dest = document.getElementById("selTargetPindah").value; Object.keys(selectedIds).forEach(function (id) { if (selectedIds[id]) { var so = state.muridList.find(function (m) { return m.id === id; }); if (so) so.kelas = dest; } }); selectedIds = {}; activeClass = dest; persist(false); renderMurid(); closeMod("modPindah"); }
+        else if (e.target.closest("#btnBulkBerhenti")) { var bIds = Object.keys(selectedIds).filter(function (id) { return selectedIds[id]; }); if (bIds.length && confirm("Rekod " + bIds.length + " pelajar Berhenti?")) { bIds.forEach(function (id) { var so = state.muridList.find(function (m) { return m.id === id; }); if (so) so.status = "berhenti"; delete selectedIds[id]; }); persist(false); renderMurid(); } }
+        else if (e.target.closest("#btnBulkBuang")) { removeMuridIds(Object.keys(selectedIds).filter(function (id) { return selectedIds[id]; })); }
+        else if (e.target.closest("#btnBuangMuridTop")) { var tIds = Object.keys(selectedIds).filter(function (id) { return selectedIds[id]; }); if (tIds.length) removeMuridIds(tIds); else { var vT = getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; }); if (vT.length) removeMuridIds([vT[0].id]); } }
+        else if (e.target.closest("#railBtnExport, #mBtnExport")) { openMod("modExport"); }
+        else if (e.target.closest("#btnWaReport")) { var drW = getDayObj(), hW = 0; state.guruList.forEach(function (g) { if (drW.guru[g.id] && drW.guru[g.id].status === "hadir") hW++; }); var txt = "*" + state.schoolName + "*\nTarikh: *" + activeDate + "*\nGuru Hadir: " + hW + "/" + state.guruList.length; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt); closeMod("modExport"); toast("Laporan disalin."); }
+        else if (e.target.closest("#btnCsvReport")) { var drC = getDayObj(), csv = "Tarikh,Nama,Status\n" + state.guruList.map(function (g) { return '"' + activeDate + '","' + g.name + '","' + ((drC.guru[g.id] && drC.guru[g.id].status) || "Belum") + '"'; }).join("\n"); var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }); var url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "Kehadiran_" + activeDate + ".csv"; a.click(); URL.revokeObjectURL(url); closeMod("modExport"); }
+        else if (e.target.closest("#btnPrintReport")) { closeMod("modExport"); setTimeout(function () { window.print(); }, 100); }
       });
 
       document.addEventListener("change", function (e) {
         if (e.target.id === "inpDate" && e.target.value) { activeDate = e.target.value; renderTopMeta(); renderGuru(); renderMurid(); }
         else if (e.target.id === "selClass") { activeClass = e.target.value; selectedIds = {}; renderMurid(); }
-        else if (e.target.id === "chkAllMurid") {
-          var vA = getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; });
-          vA.forEach(function (m) { if (e.target.checked) selectedIds[m.id] = true; else delete selectedIds[m.id]; });
-          renderMurid();
-        } else if (e.target.classList.contains("row-chk")) {
-          var mid = e.target.getAttribute("data-mid");
-          if (e.target.checked) selectedIds[mid] = true; else delete selectedIds[mid];
-          updateSelUI(getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; }));
-        } else if (e.target.id === "inpLogoFile" && e.target.files && e.target.files[0]) {
-          var r1 = new FileReader();
-          r1.onload = function (ev) { state.customLogo = ev.target.result; persist(false); renderEmblems(); toast("🖼️ Logo dikemas kini."); };
-          r1.readAsDataURL(e.target.files[0]);
-        } else if (e.target.id === "inpJataFile" && e.target.files && e.target.files[0]) {
-          var r2 = new FileReader();
-          r2.onload = function (ev) { state.customJata = ev.target.result; persist(false); renderEmblems(); toast("🖼️ Jata dikemas kini."); };
-          r2.readAsDataURL(e.target.files[0]);
-        }
+        else if (e.target.id === "chkAllMurid") { var vA = getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; }); vA.forEach(function (m) { if (e.target.checked) selectedIds[m.id] = true; else delete selectedIds[m.id]; }); renderMurid(); }
+        else if (e.target.classList.contains("row-chk")) { var mid = e.target.getAttribute("data-mid"); if (e.target.checked) selectedIds[mid] = true; else delete selectedIds[mid]; updateSelUI(getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; })); }
+        else if (e.target.id === "inpLogoFile" && e.target.files && e.target.files[0]) { var r1 = new FileReader(); r1.onload = function (ev) { state.customLogo = ev.target.result; persist(false); renderEmblems(); }; r1.readAsDataURL(e.target.files[0]); }
+        else if (e.target.id === "inpJataFile" && e.target.files && e.target.files[0]) { var r2 = new FileReader(); r2.onload = function (ev) { state.customJata = ev.target.result; persist(false); renderEmblems(); }; r2.readAsDataURL(e.target.files[0]); }
       });
 
       document.addEventListener("input", function (e) {
         if (e.target.id === "inpSearchGuru") renderGuru();
         else if (e.target.id === "inpSearchMurid") renderMurid();
-        else if (e.target.hasAttribute("data-nkind")) {
-          var nk = e.target.getAttribute("data-nkind"), nid = e.target.getAttribute("data-id");
-          var drN = getDayObj();
-          if (!drN[nk][nid]) drN[nk][nid] = {};
-          drN[nk][nid].note = e.target.value;
-          persist(false);
-        }
+        else if (e.target.hasAttribute("data-nkind")) { var nk = e.target.getAttribute("data-nkind"), nid = e.target.getAttribute("data-id"), drN = getDayObj(); if (!drN[nk][nid]) drN[nk][nid] = {}; drN[nk][nid].note = e.target.value; persist(false); }
       });
 
-      renderEmblems();
-      renderTopMeta();
-      renderGuru();
-      renderMurid();
+      renderEmblems(); renderTopMeta(); renderGuru(); renderMurid();
       pullCloud(false);
       setInterval(function () { if (!document.hidden) pullCloud(false); }, 15000);
       document.addEventListener("visibilitychange", function () { if (!document.hidden) pullCloud(false); });
